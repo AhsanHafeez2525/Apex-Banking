@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apex Mobile Banking — Phase 2 High-Fidelity Prototype Screens (Engage)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 9mm 12mm 11mm 12mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #94A3B8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .tnum {
+      font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .page {
+      page-break-after: always;
+      break-after: page;
+      min-height: 98vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 8px;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Header styling on white paper */
+    .doc-header {
+      border-bottom: 2px solid #0F172A;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .brand-logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      background: #0F172A;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F59E0B;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .brand-title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 7.5pt;
+      color: #64748B;
+      line-height: 1.35;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 6.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-primary { background: rgba(56, 189, 248, 0.15); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-gold { background: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-blue { background: rgba(56, 189, 248, 0.12); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.25); }
+
+    /* Screen Layout Showcase (Two Phones Side-by-Side + Explanatory Rail) */
+    .screens-row {
+      display: grid;
+      grid-template-columns: 260px 260px 1fr;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    /* SLEEK MOBILE PHONE SHELL (Obsidian Dark Fintech Bezel) */
+    .phone-mockup {
+      width: 260px;
+      height: 525px;
+      background: #080D1A;
+      border: 5.5px solid #1E293B;
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+    }
+
+    .phone-mockup.dark {
+      background: #080D1A;
+      border-color: #1E293B;
+      color: #F8FAFC;
+    }
+
+    /* Notch & Status Bar */
+    .status-bar {
+      height: 28px;
+      padding: 4px 14px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      font-weight: 700;
+      z-index: 10;
+      background: #0D1627;
+      color: #F8FAFC;
+    }
+
+    .dynamic-island {
+      width: 66px;
+      height: 14px;
+      background: #000000;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .screen-content {
+      flex: 1;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(30, 58, 138, 0.28) 0%, transparent 60%),
+        radial-gradient(circle at 10% 80%, rgba(15, 23, 42, 0.4) 0%, transparent 50%),
+        linear-gradient(180deg, #0D1627 0%, #080D19 40%, #060913 100%);
+      color: #F8FAFC;
+    }
+
+    .home-bar {
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #060913;
+      padding-bottom: 2px;
+    }
+
+    .home-indicator {
+      width: 70px;
+      height: 3.5px;
+      background: #475569;
+      border-radius: 2px;
+    }
+
+    /* --- THE BEST BANKING GRADIENT & SLEEK HERO CARDS --- */
+    .gradient-balance-hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(20, 32, 54, 0.85) 0%, rgba(12, 19, 34, 0.95) 100%);
+      background-size: auto, auto, 10px 10px, auto;
+      border-radius: 18px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gradient-debit-card {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #131D31 0%, #1A2A46 50%, #0D1526 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    }
+
+    .gradient-splash {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(30, 58, 138, 0.35) 0%, transparent 60%),
+        linear-gradient(155deg, #070B14 0%, #0F172A 40%, #172554 80%, #0B1120 100%);
+      color: #FFFFFF;
+    }
+
+    /* UI Components inside phone */
+    .app-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .user-avatar-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F59E0B, #0284C7);
+      color: #090E17;
+      font-size: 8pt;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .action-btn-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .action-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #111A2E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38BDF8;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .action-label {
+      font-size: 6.2pt;
+      font-weight: 500;
+      color: #CBD5E1;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .section-heading-sm {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .see-all-link {
+      font-size: 6.8pt;
+      font-weight: 600;
+      color: #F59E0B;
+    }
+
+    .tx-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tx-icon-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tx-meta {
+      flex: 1;
+      margin-left: 8px;
+    }
+
+    .tx-title {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #F8FAFC;
+      line-height: 1.2;
+    }
+
+    .tx-time {
+      font-size: 6.5pt;
+      color: #94A3B8;
+    }
+
+    .tx-amount {
+      font-size: 8pt;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* --- FLOATING 5-TAB SLEEK GLASS DOCK --- */
+    .tab-bar-mock {
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      margin: 0 6px 6px 6px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(16px);
+      padding: 0 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .tab-item-mock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 5.8pt;
+      font-weight: 500;
+      color: #64748B;
+      gap: 2px;
+      transition: color 0.15s ease;
+    }
+
+    .tab-item-mock.active {
+      color: #F59E0B;
+      font-weight: 700;
+    }
+
+    .tab-item-mock svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+    }
+
+    /* Spec notes column on white paper canvas */
+    .spec-notes-col {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 7.8pt;
+    }
+
+    .spec-group-title {
+      font-weight: 800;
+      font-size: 8.5pt;
+      color: #0F172A;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .spec-item {
+      margin-bottom: 7px;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .spec-item strong {
+      color: #0F172A;
+    }
+
+    /* Inputs & Form Cards */
+    .input-field-mock {
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 6px 10px;
+      background: rgba(13, 22, 38, 0.65);
+      backdrop-filter: blur(8px);
+      margin-bottom: 8px;
+      color: #F8FAFC;
+    }
+
+    .input-label-mock {
+      font-size: 6pt;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .input-val-mock {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10B981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 9999px;
+      padding: 2px 6px;
+      font-size: 6pt;
+      font-weight: 700;
+    }
+
+    .btn-mock-primary {
+      background: linear-gradient(90deg, #F59E0B 0%, #38BDF8 100%);
+      color: #090E17;
+      text-align: center;
+      padding: 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 8pt;
+      letter-spacing: 0.4px;
+      margin-top: auto;
+      box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-mock-gold {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #090E17;
+      text-align: center;
+      padding: 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 8pt;
+      letter-spacing: 0.4px;
+      margin-top: auto;
+      box-shadow: 0 8px 18px -4px rgba(245, 158, 11, 0.4);
+      border: none;
+      cursor: pointer;
+    }
+
+    /* --- PROPER NATIVE BOTTOM SHEET PRESENTATION --- */
+    .sheet-scrim-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(4, 7, 14, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .underlying-screen-dimmed {
+      filter: blur(1.5px) brightness(0.65);
+      transform: scale(0.96);
+      transform-origin: top center;
+      pointer-events: none;
+    }
+
+    .proper-bottom-sheet {
+      background: linear-gradient(180deg, #131E33 0%, #0A0F1D 100%);
+      border-radius: 22px 22px 0 0;
+      padding: 10px 14px 14px 14px;
+      box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      color: #F8FAFC;
+    }
+
+    .sheet-drag-handle {
+      width: 34px;
+      height: 4px;
+      background: #475569;
+      border-radius: 2px;
+      margin: 0 auto 10px auto;
+    }
+
+    .sheet-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .sheet-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .sheet-close-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8pt;
+      color: #94A3B8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Mini debit card mockup */
+    .mini-card-mock {
+      height: 110px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .switch-indicator {
+      width: 30px;
+      height: 17px;
+      background: #10B981;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 2px;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .switch-indicator.off {
+      background: #334155;
+      justify-content: flex-start;
+      box-shadow: none;
+    }
+
+    .switch-knob {
+      width: 13px;
+      height: 13px;
+      background: #FFFFFF;
+      border-radius: 50%;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7pt;
+      color: #94A3B8;
+    }
+
+  </style>
+</head>
+<body>
+<div class="page">
+<div>
+<div class="doc-header">
+<div class="brand-logo-badge">
+<div class="brand-mark">▲</div>
+<div>
+<div class="brand-title">APEX BANKING — PHASE 2: ENGAGE</div>
+<div class="brand-subtitle">Screens 15 &amp; 16 · Savings Pots &amp; Automated Round-Ups</div>
+</div>
+</div>
+<div class="doc-meta">
+<div><strong>Theme:</strong> Daily Habit &amp; Wealth Accrual</div>
+<div><strong>Requirement:</strong> ACC-6, ACC-7, INS-5 (P1)</div>
+<div><strong>Font:</strong> Inter (Single Unified)</div>
+</div>
+</div>
+<div class="screens-row">
+<!-- SCREEN 15: Pots Hub -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; margin-bottom: 8px;">
+<div>
+<span class="badge-pill badge-primary">SAVINGS VAULTS</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">Smart Pots</h3>
+</div>
+<div style="font-size: 7.5pt; font-weight: 700; color: #38BDF8; cursor: pointer;">+ New Pot</div>
+</div>
+<!-- Total in Pots Card -->
+<div class="gradient-emerald-pot" style="border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;">
+<div style="font-size: 6.5pt; opacity: 0.85; letter-spacing: 0.5px;">TOTAL SAVED IN POTS</div>
+<div class="tnum" style="font-size: 15pt; font-weight: 800; margin: 2px 0;">₨ 1,620,000.00</div>
+<div style="display: flex; justify-content: space-between; font-size: 6.5pt; opacity: 0.9;">
+<span>Daily Profit: <strong class="tnum">+₨ 512.40</strong></span>
+<span class="badge-pill" style="background: rgba(255,255,255,0.2); color: #FFF; font-size: 5.8pt;">11.5% MUDARABAH</span>
+</div>
+</div>
+<!-- Pot Items List -->
+<div style="font-size: 7pt; font-weight: 700; color: #94A3B8; margin-bottom: 6px;">YOUR ACTIVE POTS (3/10)</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1; overflow: hidden;">
+<!-- Pot 1 -->
+<div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 7px 10px;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+<span style="font-size: 7.5pt; font-weight: 700; color: #FFFFFF;">🛡️ Emergency Reserve</span>
+<span class="tnum" style="font-size: 7.5pt; font-weight: 700; color: #10B981;">₨ 450,000</span>
+</div>
+<div style="height: 4px; background: #E2E8F0; border-radius: 2px; overflow: hidden; margin-bottom: 2px;">
+<div style="width: 90%; height: 100%; background: #059669;"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 6pt; color: #94A3B8;">
+<span>Goal: ₨ 500,000</span>
+<span>90% On Track</span>
+</div>
+</div>
+<!-- Pot 2 -->
+<div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 7px 10px;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+<span style="font-size: 7.5pt; font-weight: 700; color: #FFFFFF;">🕋 Hajj 2027 Pilgrimage</span>
+<span class="tnum" style="font-size: 7.5pt; font-weight: 700; color: #10B981;">₨ 850,000</span>
+</div>
+<div style="height: 4px; background: #E2E8F0; border-radius: 2px; overflow: hidden; margin-bottom: 2px;">
+<div style="width: 56%; height: 100%; background: #1E3A8A;"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 6pt; color: #94A3B8;">
+<span>Goal: ₨ 1,500,000</span>
+<span>56% On Track</span>
+</div>
+</div>
+<!-- Pot 3 -->
+<div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 7px 10px;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+<span style="font-size: 7.5pt; font-weight: 700; color: #FFFFFF;">🚗 Car Maintenance</span>
+<span class="tnum" style="font-size: 7.5pt; font-weight: 700; color: #10B981;">₨ 320,000</span>
+</div>
+<div style="height: 4px; background: #E2E8F0; border-radius: 2px; overflow: hidden; margin-bottom: 2px;">
+<div style="width: 80%; height: 100%; background: #F59E0B;"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 6pt; color: #94A3B8;">
+<span>Auto Round-Ups Enabled</span>
+<span>₨ 320k / ₨ 400k</span>
+</div>
+</div>
+</div>
+<div class="btn-mock-primary" style="margin-top: 6px;">
+              TRANSFER MONEY TO POT
+            </div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SCREEN 16: Automated Round-Ups Modal -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content">
+<div style="margin-top: 4px; margin-bottom: 8px;">
+<span class="badge-pill badge-primary">MICRO-SAVINGS</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">Card Round-Ups</h3>
+<p style="font-size: 7pt; color: #94A3B8;">Save spare change into pots on every debit swipe.</p>
+</div>
+<!-- Example Visual Box -->
+<div style="background: rgba(28, 44, 74, 0.5); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px;">
+<div style="font-size: 6.8pt; color: #94A3B8; margin-bottom: 2px;">HOW IT WORKS</div>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<div>
+<div style="font-size: 7.5pt; font-weight: 700; color: #FFFFFF;">Coffee: ₨ 730</div>
+<div style="font-size: 6.2pt; color: #94A3B8;">Rounded up to ₨ 800</div>
+</div>
+<div class="tnum" style="font-size: 10pt; font-weight: 800; color: #10B981;">
+                  + ₨ 70 to Pot
+                </div>
+</div>
+</div>
+<!-- Multiplier Selector -->
+<div style="margin-bottom: 10px;">
+<div style="font-size: 7pt; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">Choose Round-Up Target</div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+<div style="border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 6px; padding: 6px; text-align: center; font-size: 7pt; font-weight: 700;">Nearest ₨ 10</div>
+<div style="border: 2px solid #0F172A; background: #0F172A; color: white; border-radius: 6px; padding: 6px; text-align: center; font-size: 7pt; font-weight: 700;">Nearest ₨ 50</div>
+<div style="border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 6px; padding: 6px; text-align: center; font-size: 7pt; font-weight: 700;">Nearest ₨ 100</div>
+</div>
+</div>
+<!-- Destination Pot Select -->
+<div class="input-field-mock">
+<div class="input-label-mock">Deposit Round-Ups Into</div>
+<div class="input-val-mock" style="display: flex; justify-content: space-between;">
+<span>🛡️ Emergency Reserve</span>
+<span style="color: #10B981;">Selected</span>
+</div>
+</div>
+<!-- Auto-Pause Safeguard -->
+<div class="switch-row" style="margin-bottom: 10px;">
+<div>
+<div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF;">Low Balance Safeguard</div>
+<div style="font-size: 6.2pt; color: #94A3B8;">Pause if balance falls under ₨ 500</div>
+</div>
+<div class="switch-indicator"><div class="switch-knob"></div></div>
+</div>
+<div class="btn-mock-primary">
+              SAVE ROUND-UP PREFERENCES
+            </div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SPECIFICATION RAIL -->
+<div class="spec-notes-col">
+<div class="spec-group-title">🌱 Phase 2: Savings Pots</div>
+<div class="spec-item">
+<strong>Sub-Accounts (`ACC-6`):</strong> Up to 10 isolated pots per account. Pot balances are segregated from the primary "available to spend" balance to prevent accidental overdrafts.
+          </div>
+<div class="spec-item">
+<strong>Profit Accrual (`ACC-7`):</strong> Daily profit calculated on closing balances (Islamic Mudarabah or conventional yield), disbursed monthly.
+          </div>
+<div class="spec-item">
+<strong>Automated Round-ups (`INS-5`):</strong> Spare change rounded up to nearest ₨ 10/50/100, batched hourly. Auto-paused if checking balance &lt; ₨ 500.
+          </div>
+</div>
+</div>
+</div>
+<div class="doc-footer">
+<span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
+<span>Screens 15 &amp; 16 · Savings Pots &amp; Round-Up Mechanics</span>
+<span>Page 8 of 19</span>
+</div>
+</div>
+
+<div class="page">
+<div>
+<div class="doc-header">
+<div class="brand-logo-badge">
+<div class="brand-mark">▲</div>
+<div>
+<div class="brand-title">APEX BANKING — PHASE 2: ENGAGE</div>
+<div class="brand-subtitle">Screens 17 &amp; 18 · Raast QR Payments &amp; Request Money Link</div>
+</div>
+</div>
+<div class="doc-meta">
+<div><strong>Rails:</strong> SBP Raast QR / EMVCo Standard</div>
+<div><strong>Requirement:</strong> TRF-10, TRF-11, TRF-12 (P1)</div>
+<div><strong>Font:</strong> Inter (Single Unified)</div>
+</div>
+</div>
+<div class="screens-row">
+<!-- SCREEN 17: Scan Raast QR Code -->
+<div class="phone-mockup">
+<div class="status-bar" style="background: #0B132B; color: #FFFFFF;">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content" style="background: #0B132B; color: #FFFFFF;">
+<div style="margin-top: 4px; margin-bottom: 6px;">
+<span class="badge-pill badge-gold">RAAST MERCHANT SCAN</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">Scan &amp; Pay QR</h3>
+</div>
+<!-- Camera Viewfinder -->
+<div style="height: 160px; border: 2px solid #F59E0B; border-radius: 12px; background: rgba(255,255,255,0.05); display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; margin-bottom: 8px;">
+<div style="width: 100px; height: 100px; border: 1.5px dashed rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 28pt;">
+                ⛶
+              </div>
+<span class="verified-pill" style="position: absolute; bottom: 8px;">EMVCo CRC VALID</span>
+</div>
+<!-- Merchant Auto-Detected Box -->
+<div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 9px; padding: 7px 10px; margin-bottom: 8px;">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<div>
+<div style="font-size: 7.8pt; font-weight: 800; color: #F8FAFC;">ESPRESSO COFFEE LOUNGE</div>
+<div style="font-size: 6.2pt; color: #94A3B8;">Raast Merchant ID: PK-MER-09281</div>
+</div>
+<div class="tnum" style="font-size: 11pt; font-weight: 800; color: #F59E0B;">₨ 1,450.00</div>
+</div>
+</div>
+<div style="font-size: 6.5pt; color: #94A3B8; margin-bottom: auto;">
+              ✓ Real-time merchant title verification<br/>
+              ✓ Zero surcharge on SBP Raast QR network
+            </div>
+<div class="btn-mock-gold">
+              CONFIRM &amp; PAY (₨ 1,450.00)
+            </div>
+</div>
+<div class="home-bar" style="background: #0B132B;"><div class="home-indicator" style="background: #475569;"></div></div>
+</div>
+<!-- SCREEN 18: Show My QR & Request Money -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content" style="text-align: center;">
+<div style="margin-top: 4px; margin-bottom: 6px;">
+<span class="badge-pill badge-primary">RECEIVE MONEY</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">My Raast QR</h3>
+<p style="font-size: 7pt; color: #94A3B8;">Show this code to receive instant P2P payments.</p>
+</div>
+<!-- QR Code Card -->
+<div style="background: rgba(20, 32, 54, 0.65); border: 1.5px solid #E2E8F0; border-radius: 12px; padding: 12px; margin: 4px auto 8px auto; width: 170px;">
+<div style="width: 140px; height: 140px; background: #0F172A; border-radius: 8px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 8pt; font-family: monospace;">
+                [RAAST QR CODE]
+              </div>
+<div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF; margin-top: 6px;">HAMZA TARIQ</div>
+<div class="tnum" style="font-size: 6.2pt; color: #94A3B8;">0300 1234567</div>
+</div>
+<!-- Preset Amount Optional Input -->
+<div class="input-field-mock" style="text-align: left; margin-bottom: 6px;">
+<div class="input-label-mock">Optional Request Amount (PKR)</div>
+<div class="input-val-mock tnum">₨ 5,000.00</div>
+</div>
+<div style="display: flex; gap: 6px;">
+<div style="flex: 1; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 9999px; padding: 7px; font-size: 7pt; font-weight: 700;">
+                SHARE LINK
+              </div>
+<div style="flex: 1; background: #0F172A; color: white; border-radius: 9999px; padding: 7px; font-size: 7pt; font-weight: 700;">
+                SAVE IMAGE
+              </div>
+</div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SPECIFICATION RAIL -->
+<div class="spec-notes-col">
+<div class="spec-group-title">⚡ QR &amp; P2P Rails</div>
+<div class="spec-item">
+<strong>Merchant QR (`TRF-11`):</strong> Supports static &amp; dynamic EMVCo / SBP Raast formats. Automatic CRC checksum prevents tampered QR injection.
+          </div>
+<div class="spec-item">
+<strong>Request Money (`TRF-10`, `TRF-12`):</strong> Generates universal deep link or QR code pre-filled with amount and note; expires automatically after 7 days.
+          </div>
+<div class="spec-item">
+<strong>Zero Fees:</strong> Interoperable with all 30+ Pakistani banks on the SBP Raast switch.
+          </div>
+</div>
+</div>
+</div>
+<div class="doc-footer">
+<span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
+<span>Screens 17 &amp; 18 · Raast QR &amp; Payment Requests</span>
+<span>Page 9 of 19</span>
+</div>
+</div>
+
+<div class="page">
+<div>
+<div class="doc-header">
+<div class="brand-logo-badge">
+<div class="brand-mark">▲</div>
+<div>
+<div class="brand-title">APEX BANKING — PHASE 2: ENGAGE</div>
+<div class="brand-subtitle">Screens 19 &amp; 20 · Scheduled Payments &amp; Automated Bill Auto-Pay</div>
+</div>
+</div>
+<div class="doc-meta">
+<div><strong>Automation:</strong> Idempotent Scheduler (09:00 / 18:00)</div>
+<div><strong>Requirement:</strong> TRF-9, BIL-5 (P1)</div>
+<div><strong>Font:</strong> Inter (Single Unified)</div>
+</div>
+</div>
+<div class="screens-row">
+<!-- SCREEN 19: Scheduled Payments -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content">
+<div style="margin-top: 4px; margin-bottom: 8px;">
+<span class="badge-pill badge-primary">AUTOMATION</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">Standing Orders</h3>
+<p style="font-size: 7pt; color: #94A3B8;">Scheduled &amp; recurring interbank transfers.</p>
+</div>
+<!-- Active Schedules -->
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1; overflow: hidden; margin-bottom: 8px;">
+<div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 7px 10px;">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<div>
+<div style="font-size: 7.5pt; font-weight: 700; color: #FFFFFF;">House Rent Payment</div>
+<div style="font-size: 6.2pt; color: #94A3B8;">Tariq Mehmood (Askari Bank)</div>
+</div>
+<div class="tnum" style="font-size: 8pt; font-weight: 800; color: #FFFFFF;">₨ 75,000</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 6pt; color: #10B981; margin-top: 4px; border-top: 1px dashed #CBD5E1; padding-top: 3px;">
+<span>Recurs 1st of every month</span>
+<span>Next: 01 Dec 2026</span>
+</div>
+</div>
+<div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 7px 10px;">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<div>
+<div style="font-size: 7.5pt; font-weight: 700; color: #FFFFFF;">Driver Salary</div>
+<div style="font-size: 6.2pt; color: #94A3B8;">Muhammad Aslam (Easypaisa)</div>
+</div>
+<div class="tnum" style="font-size: 8pt; font-weight: 800; color: #FFFFFF;">₨ 35,000</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 6pt; color: #10B981; margin-top: 4px; border-top: 1px dashed #CBD5E1; padding-top: 3px;">
+<span>Recurs 5th of every month</span>
+<span>Next: 05 Dec 2026</span>
+</div>
+</div>
+</div>
+<div class="btn-mock-primary">
+              + CREATE NEW SCHEDULE
+            </div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SCREEN 20: Bill Auto-Pay with Cap -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content">
+<div style="margin-top: 4px; margin-bottom: 8px;">
+<span class="badge-pill badge-primary">SMART BILLING</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">Auto-Pay Rules</h3>
+<p style="font-size: 7pt; color: #94A3B8;">Auto-settle verified utility invoices before due date.</p>
+</div>
+<!-- Biller Target -->
+<div style="background: rgba(20, 32, 54, 0.65); border: 1.5px solid #E2E8F0; border-radius: 9px; padding: 8px 10px; margin-bottom: 8px;">
+<div style="font-size: 6.2pt; color: #94A3B8;">SELECTED BILLER</div>
+<div style="font-size: 8pt; font-weight: 800; color: #FFFFFF;">LESCO Electricity (Home)</div>
+<div class="tnum" style="font-size: 6.8pt; color: #94A3B8;">Consumer # 09281048194</div>
+</div>
+<!-- Maximum Cap Safeguard -->
+<div class="input-field-mock">
+<div class="input-label-mock">Maximum Auto-Pay Amount (Cap)</div>
+<div class="input-val-mock tnum">₨ 30,000.00</div>
+<div style="font-size: 5.8pt; color: #94A3B8; margin-top: 2px;">If bill exceeds this amount, manual biometric approval is triggered.</div>
+</div>
+<!-- Days Before Due Date -->
+<div class="input-field-mock">
+<div class="input-label-mock">Payment Schedule Trigger</div>
+<div class="input-val-mock">3 Days Before Due Date</div>
+</div>
+<div class="switch-row" style="margin-bottom: 10px;">
+<div>
+<div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF;">Push Notification Alert</div>
+<div style="font-size: 6.2pt; color: #94A3B8;">Notify 24 hours prior to auto-debit</div>
+</div>
+<div class="switch-indicator"><div class="switch-knob"></div></div>
+</div>
+<div class="btn-mock-primary">
+              ENABLE AUTO-PAY FOR LESCO
+            </div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SPECIFICATION RAIL -->
+<div class="spec-notes-col">
+<div class="spec-group-title">⏱️ Recurring Rails Specs</div>
+<div class="spec-item">
+<strong>Idempotency (`TRF-9`):</strong> Key = `schedule_id + execution_date`. Eliminates duplicate debits permanently.
+          </div>
+<div class="spec-item">
+<strong>Auto-Retry Logic:</strong> Runs at 09:00 AM; if insufficient balance, retries once at 18:00 PM with notification.
+          </div>
+<div class="spec-item">
+<strong>Auto-Pay Protection (`BIL-5`):</strong> User-defined maximum cap protects against abnormal surge bill charges.
+          </div>
+</div>
+</div>
+</div>
+<div class="doc-footer">
+<span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
+<span>Screens 19 &amp; 20 · Scheduled Standing Orders &amp; Bill Auto-Pay</span>
+<span>Page 10 of 19</span>
+</div>
+</div>
+
+<div class="page">
+<div>
+<div class="doc-header">
+<div class="brand-logo-badge">
+<div class="brand-mark">▲</div>
+<div>
+<div class="brand-title">APEX BANKING — PHASE 2: ENGAGE</div>
+<div class="brand-subtitle">Screens 21 &amp; 22 · Instant Virtual Debit Cards &amp; Advanced Locks</div>
+</div>
+</div>
+<div class="doc-meta">
+<div><strong>Wallets:</strong> Apple Pay · Google Pay · 3DS</div>
+<div><strong>Requirement:</strong> CRD-6, CRD-7, SEC-4 (P1)</div>
+<div><strong>Font:</strong> Inter (Single Unified)</div>
+</div>
+</div>
+<div class="screens-row">
+<!-- SCREEN 21: Virtual Debit Card -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content">
+<div style="margin-top: 4px; margin-bottom: 6px;">
+<span class="badge-pill badge-purple">INSTANT ISSUANCE</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">Virtual Card</h3>
+</div>
+<!-- Virtual Card Render -->
+<div class="mini-card-mock gradient-virtual-card">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<span style="font-size: 7.2pt; font-weight: 800;">▲ APEX VIRTUAL</span>
+<span class="badge-pill" style="background: rgba(255,255,255,0.2); color: white; font-size: 5.8pt;">DIGITAL ONLY</span>
+</div>
+<div>
+<div style="font-size: 6pt; opacity: 0.8;">TAP TO REVEAL CVV / PAN</div>
+<div class="tnum" style="font-size: 9.5pt; font-weight: 600; letter-spacing: 1.5px;">•••• •••• •••• 9102</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 6.5pt; opacity: 0.9;">
+<span>HAMZA TARIQ</span>
+<span class="tnum">EXP: 11/29 · CVV: •••</span>
+</div>
+</div>
+<!-- Add to Apple Wallet Mock Button -->
+<div style="background: #000000; color: white; border-radius: 8px; padding: 7px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 7.2pt; font-weight: 700; margin-bottom: 8px;">
+<span> Add to Apple Wallet</span>
+</div>
+<!-- Quick Controls -->
+<div style="display: flex; gap: 6px; margin-bottom: 8px;">
+<div style="flex: 1; border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 6px; padding: 5px; text-align: center; font-size: 6.8pt; font-weight: 700;">
+                REVEAL PAN (FACE ID)
+              </div>
+<div style="flex: 1; border: 1px solid #FEE2E2; background: #FEF2F2; color: #DC2626; border-radius: 6px; padding: 5px; text-align: center; font-size: 6.8pt; font-weight: 700;">
+                FREEZE CARD
+              </div>
+</div>
+<div style="font-size: 6.2pt; color: #94A3B8;">
+              🔒 Full PAN never leaves processor secure frame. Decided in under 1 second.
+            </div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SCREEN 22: Advanced Category Locks -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content">
+<div style="margin-top: 4px; margin-bottom: 8px;">
+<span class="badge-pill badge-primary">SECURITY POLICIES</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">Merchant Locks</h3>
+<p style="font-size: 7pt; color: #94A3B8;">Block specific categories across all issued cards.</p>
+</div>
+<div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 6px 10px; margin-bottom: 8px;">
+<!-- Gambling block -->
+<div class="switch-row">
+<div>
+<div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF;">Gambling Block (`SEC-4`)</div>
+<div style="font-size: 6pt; color: #94A3B8;">48h delay to re-enable</div>
+</div>
+<div class="switch-indicator"><div class="switch-knob"></div></div>
+</div>
+<!-- In-app purchases -->
+<div class="switch-row">
+<div>
+<div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF;">Crypto &amp; Virtual Assets</div>
+<div style="font-size: 6pt; color: #94A3B8;">Blocks unregulated exchanges</div>
+</div>
+<div class="switch-indicator"><div class="switch-knob"></div></div>
+</div>
+<!-- Foreign DCC -->
+<div class="switch-row" style="border-bottom: none;">
+<div>
+<div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF;">Dynamic Currency Conversion</div>
+<div style="font-size: 6pt; color: #94A3B8;">Prevent bad FX markup rates</div>
+</div>
+<div class="switch-indicator off"><div class="switch-knob"></div></div>
+</div>
+</div>
+<div class="btn-mock-primary">
+              UPDATE SECURITY RULES
+            </div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SPECIFICATION RAIL -->
+<div class="spec-notes-col">
+<div class="spec-group-title">💳 Digital Card Rails</div>
+<div class="spec-item">
+<strong>Virtual Cards (`CRD-6`):</strong> Instant issuance in under 30 seconds. PAN revealed exclusively in ephemeral view via Face ID.
+          </div>
+<div class="spec-item">
+<strong>Gambling Block (`SEC-4`):</strong> Declines MCC codes 7995. Turning it off enforces mandatory 48h cooling delay.
+          </div>
+<div class="spec-item">
+<strong>Apple / Google Pay:</strong> Push provisioning tokenization supported natively.
+          </div>
+</div>
+</div>
+</div>
+<div class="doc-footer">
+<span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
+<span>Screens 21 &amp; 22 · Instant Virtual Cards &amp; Merchant Locks</span>
+<span>Page 11 of 19</span>
+</div>
+</div>
+
+<div class="page">
+<div>
+<div class="doc-header">
+<div class="brand-logo-badge">
+<div class="brand-mark">▲</div>
+<div>
+<div class="brand-title">APEX BANKING — PHASE 2: ENGAGE</div>
+<div class="brand-subtitle">Screens 23 &amp; 24 · Video KYC Live Agent &amp; In-App Push Approval</div>
+</div>
+</div>
+<div class="doc-meta">
+<div><strong>Security:</strong> Cryptographic In-App Signing</div>
+<div><strong>Requirement:</strong> ONB-8, AUTH-9, SEC-1 (P1)</div>
+<div><strong>Font:</strong> Inter (Single Unified)</div>
+</div>
+</div>
+<div class="screens-row">
+<!-- SCREEN 23: Video KYC Live Call -->
+<div class="phone-mockup">
+<div class="status-bar" style="background: #000; color: #FFFFFF;">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content" style="background: #070B14; color: #FFFFFF; padding: 0;">
+<!-- Agent Video Viewport -->
+<div style="flex: 1; background: #1E293B; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; position: relative;">
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<span class="verified-pill">SECURE VIDEO KYC</span>
+<span class="tnum" style="font-size: 6.5pt; color: #A7F3D0;">02:14</span>
+</div>
+<!-- User PIP Window -->
+<div style="position: absolute; top: 12px; right: 12px; width: 60px; height: 80px; background: #334155; border: 1.5px solid #F59E0B; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16pt;">
+                👤
+              </div>
+<div style="text-align: center;">
+<div style="font-size: 8pt; font-weight: 700; color: #FFFFFF;">Agent: Sarah Malik (Compliance)</div>
+<div style="font-size: 6.5pt; color: #94A3B8;">Hold your physical CNIC next to your face</div>
+</div>
+</div>
+<!-- Call Controls Bar -->
+<div style="height: 50px; background: #0F172A; display: flex; justify-content: space-around; align-items: center; padding: 0 16px;">
+<div style="width: 32px; height: 32px; border-radius: 50%; background: #334155; display: flex; align-items: center; justify-content: center; font-size: 11pt;">📸</div>
+<div style="width: 32px; height: 32px; border-radius: 50%; background: #334155; display: flex; align-items: center; justify-content: center; font-size: 11pt;">🎤</div>
+<div style="width: 32px; height: 32px; border-radius: 50%; background: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 11pt; color: white;">📞</div>
+</div>
+</div>
+<div class="home-bar" style="background: #0F172A;"><div class="home-indicator"></div></div>
+</div>
+<!-- SCREEN 24: In-App Approval Bottom Sheet (AUTH-9) -->
+<div class="phone-mockup">
+<div class="status-bar" style="background: #0B132B; color: #FFFFFF;">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content" style="padding: 0; background: #0B132B;">
+<!-- Dimmed Background -->
+<div class="underlying-screen-dimmed" style="padding: 12px; height: 100%;">
+<div style="color: white; font-size: 11pt; font-weight: 700;">Account Activity</div>
+<div style="height: 60px; background: rgba(255,255,255,0.1); border-radius: 8px; margin: 10px 0;"></div>
+</div>
+<!-- NATIVE ELEVATED BOTTOM SHEET OVERLAY -->
+<div class="sheet-scrim-overlay">
+<div class="proper-bottom-sheet">
+<div class="sheet-drag-handle"></div>
+<div style="text-align: center; margin-bottom: 8px;">
+<div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(245, 158, 11, 0.15); color: #F59E0B; display: inline-flex; align-items: center; justify-content: center; font-size: 14pt; margin-bottom: 4px;">
+                    🛡️
+                  </div>
+<h4 style="font-size: 9pt; font-weight: 800; color: #FFFFFF;">Authorize Risky Transfer</h4>
+<div style="font-size: 6.5pt; color: #DC2626; font-weight: 700;">Scam Warning: Is someone asking you to move money?</div>
+</div>
+<div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 7px; font-size: 6.8pt; margin-bottom: 8px;">
+<div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+<span style="color: #94A3B8;">Payee</span>
+<strong>Usman Real Estate</strong>
+</div>
+<div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+<span style="color: #94A3B8;">Amount</span>
+<strong class="tnum" style="color: #FFFFFF;">₨ 250,000.00</strong>
+</div>
+<div style="display: flex; justify-content: space-between;">
+<span style="color: #94A3B8;">Approval Expires</span>
+<strong class="tnum" style="color: #DC2626;">04:32</strong>
+</div>
+</div>
+<div style="display: flex; gap: 6px;">
+<div style="flex: 1; border: 1.5px solid #FEE2E2; background: #FEF2F2; color: #DC2626; border-radius: 9999px; text-align: center; padding: 7px; font-size: 6.8pt; font-weight: 700;">
+                    DECLINE &amp; FREEZE
+                  </div>
+<div style="flex: 1; background: #0F172A; color: white; border-radius: 9999px; text-align: center; padding: 7px; font-size: 6.8pt; font-weight: 700;">
+                    APPROVE (FACE ID)
+                  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="home-bar" style="background: rgba(20, 32, 54, 0.65);"><div class="home-indicator"></div></div>
+</div>
+<!-- SPECIFICATION RAIL -->
+<div class="spec-notes-col">
+<div class="spec-group-title">🔒 Advanced Auth Specs</div>
+<div class="spec-item">
+<strong>Video KYC (`ONB-8`):</strong> WebRTC video call with bank officer for Tier 2 limits. Recording archived in S3 per SBP compliance.
+          </div>
+<div class="spec-item">
+<strong>In-App Signing (`AUTH-9`):</strong> Bound device hardware signs `challengeId + payload hash` to eliminate SMS-OTP interception.
+          </div>
+<div class="spec-item">
+<strong>Scam Interstitial (`SEC-1`):</strong> High-risk transfers trigger warning questions and offer 1-tap instant account freeze.
+          </div>
+</div>
+</div>
+</div>
+<div class="doc-footer">
+<span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
+<span>Screens 23 &amp; 24 · Video KYC &amp; In-App Push Signatures</span>
+<span>Page 12 of 19</span>
+</div>
+</div>
+
+<div class="page">
+<div>
+<div class="doc-header">
+<div class="brand-logo-badge">
+<div class="brand-mark">▲</div>
+<div>
+<div class="brand-title">APEX BANKING — PHASE 2: ENGAGE</div>
+<div class="brand-subtitle">Screens 25 &amp; 26 · 24/7 Authenticated Chat &amp; FBR PSID Tax Payments</div>
+</div>
+</div>
+<div class="doc-meta">
+<div><strong>Integration:</strong> 1LINK Government Tax Rails</div>
+<div><strong>Requirement:</strong> SUP-4, BIL-6 (P1)</div>
+<div><strong>Font:</strong> Inter (Single Unified)</div>
+</div>
+</div>
+<div class="screens-row">
+<!-- SCREEN 25: 24/7 In-App Support Chat -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content">
+<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 6px; margin-bottom: 8px;">
+<div style="display: flex; align-items: center; gap: 6px;">
+<div style="width: 24px; height: 24px; border-radius: 50%; background: #0F172A; color: #F59E0B; display: flex; align-items: center; justify-content: center; font-size: 8pt; font-weight: 700;">▲</div>
+<div>
+<div style="font-size: 7.5pt; font-weight: 700; color: #FFFFFF;">Apex Support Specialist</div>
+<div style="font-size: 6pt; color: #10B981;">● Online · Active Context Verified</div>
+</div>
+</div>
+<span class="badge-pill badge-primary">SLA: 2 MIN</span>
+</div>
+<!-- Messages Stream -->
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1; overflow: hidden; font-size: 6.8pt;">
+<div style="background: rgba(28, 44, 74, 0.5); border-radius: 8px 8px 8px 2px; padding: 6px 8px; max-width: 80%; color: #CBD5E1;">
+                Hello Hamza! I see you are inquiring about raising your daily Raast transfer limit to ₨ 1,000,000.
+              </div>
+<div style="background: #0F172A; color: white; border-radius: 8px 8px 2px 8px; padding: 6px 8px; max-width: 80%; align-self: flex-end;">
+                Yes, I need to complete a property token payment tomorrow morning.
+              </div>
+<div style="background: rgba(28, 44, 74, 0.5); border-radius: 8px 8px 8px 2px; padding: 6px 8px; max-width: 80%; color: #CBD5E1;">
+                I've initiated an automated Video KYC verification. Tap below to start your 60-second video check.
+              </div>
+</div>
+<!-- Chat input bar -->
+<div style="display: flex; gap: 4px; border-top: 1px solid #E2E8F0; padding-top: 6px;">
+<div style="flex: 1; background: rgba(28, 44, 74, 0.5); border-radius: 9999px; padding: 6px 10px; font-size: 6.8pt; color: #94A3B8;">Type your message...</div>
+<div style="width: 26px; height: 26px; border-radius: 50%; background: #0F172A; color: white; display: flex; align-items: center; justify-content: center; font-size: 8pt;">↑</div>
+</div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SCREEN 26: FBR PSID Tax Payments -->
+<div class="phone-mockup">
+<div class="status-bar">
+<span>9:41</span>
+<div class="dynamic-island"></div>
+<span>5G 98%</span>
+</div>
+<div class="screen-content">
+<div style="margin-top: 4px; margin-bottom: 8px;">
+<span class="badge-pill badge-primary">GOVERNMENT RAILS</span>
+<h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; margin-top: 2px;">FBR Tax Payment</h3>
+<p style="font-size: 7pt; color: #94A3B8;">Federal Board of Revenue (17-digit PSID)</p>
+</div>
+<!-- PSID Input -->
+<div class="input-field-mock">
+<div class="input-label-mock">17-Digit PSID / Challan Number</div>
+<div class="input-val-mock tnum">99201948102849102</div>
+</div>
+<!-- Tax Assessment Details -->
+<div style="background: rgba(20, 32, 54, 0.65); border: 1.5px solid #E2E8F0; border-radius: 9px; padding: 8px 10px; margin-bottom: 8px; font-size: 6.8pt;">
+<div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+<span style="color: #94A3B8;">Taxpayer Name</span>
+<strong>HAMZA TARIQ</strong>
+</div>
+<div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+<span style="color: #94A3B8;">Tax Period</span>
+<span>Tax Year 2026</span>
+</div>
+<div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+<span style="color: #94A3B8;">Assessment Head</span>
+<span>Income Tax (Normal)</span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 7.5pt; font-weight: 800; color: #FFFFFF; border-top: 1px solid #E2E8F0; padding-top: 4px;">
+<span>Total Tax Due</span>
+<span class="tnum" style="color: #DC2626;">₨ 42,500.00</span>
+</div>
+</div>
+<div class="btn-mock-primary">
+              PAY FBR CHALLAN (₨ 42,500.00)
+            </div>
+</div>
+<div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+<!-- SPECIFICATION RAIL -->
+<div class="spec-notes-col">
+<div class="spec-group-title">🏛️ Support &amp; Govt Rails</div>
+<div class="spec-item">
+<strong>Authenticated Chat (`SUP-4`):</strong> Support staff see verified customer KYC tier, active device ID, and transaction history.
+          </div>
+<div class="spec-item">
+<strong>FBR PSID Settlement (`BIL-6`):</strong> Direct synchronous settlement via 1LINK government switch; issues official CPR tax receipt.
+          </div>
+</div>
+</div>
+</div>
+<div class="doc-footer">
+<span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
+<span>Screens 25 &amp; 26 · 24/7 Support &amp; FBR Tax Challan Rails</span>
+<span>Page 13 of 19</span>
+</div>
+</div>
+
+
+</body>
+</html>

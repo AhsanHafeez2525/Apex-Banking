@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apex Mobile Banking — Sleek Design Showcase (Core Screens)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 9mm 12mm 11mm 12mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #94A3B8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .tnum {
+      font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .page {
+      page-break-after: always;
+      break-after: page;
+      min-height: 98vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 8px;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Header styling on white paper */
+    .doc-header {
+      border-bottom: 2px solid #0F172A;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .brand-logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      background: #0F172A;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F59E0B;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .brand-title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 7.5pt;
+      color: #64748B;
+      line-height: 1.35;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 6.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-primary { background: rgba(56, 189, 248, 0.15); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-gold { background: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-blue { background: rgba(56, 189, 248, 0.12); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.25); }
+
+    /* Screen Layout Showcase (Two Phones Side-by-Side + Explanatory Rail) */
+    .screens-row {
+      display: grid;
+      grid-template-columns: 260px 260px 1fr;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    /* SLEEK MOBILE PHONE SHELL (Obsidian Dark Fintech Bezel) */
+    .phone-mockup {
+      width: 260px;
+      height: 525px;
+      background: #080D1A;
+      border: 5.5px solid #1E293B;
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+    }
+
+    .phone-mockup.dark {
+      background: #080D1A;
+      border-color: #1E293B;
+      color: #F8FAFC;
+    }
+
+    /* Notch & Status Bar */
+    .status-bar {
+      height: 28px;
+      padding: 4px 14px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      font-weight: 700;
+      z-index: 10;
+      background: #0D1627;
+      color: #F8FAFC;
+    }
+
+    .dynamic-island {
+      width: 66px;
+      height: 14px;
+      background: #000000;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .screen-content {
+      flex: 1;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(30, 58, 138, 0.28) 0%, transparent 60%),
+        radial-gradient(circle at 10% 80%, rgba(15, 23, 42, 0.4) 0%, transparent 50%),
+        linear-gradient(180deg, #0D1627 0%, #080D19 40%, #060913 100%);
+      color: #F8FAFC;
+    }
+
+    .home-bar {
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #060913;
+      padding-bottom: 2px;
+    }
+
+    .home-indicator {
+      width: 70px;
+      height: 3.5px;
+      background: #475569;
+      border-radius: 2px;
+    }
+
+    /* --- THE BEST BANKING GRADIENT & SLEEK HERO CARDS --- */
+    .gradient-balance-hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(20, 32, 54, 0.85) 0%, rgba(12, 19, 34, 0.95) 100%);
+      background-size: auto, auto, 10px 10px, auto;
+      border-radius: 18px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gradient-debit-card {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #131D31 0%, #1A2A46 50%, #0D1526 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    }
+
+    .gradient-splash {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(30, 58, 138, 0.35) 0%, transparent 60%),
+        linear-gradient(155deg, #070B14 0%, #0F172A 40%, #172554 80%, #0B1120 100%);
+      color: #FFFFFF;
+    }
+
+    /* UI Components inside phone */
+    .app-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .user-avatar-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F59E0B, #0284C7);
+      color: #090E17;
+      font-size: 8pt;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .action-btn-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .action-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #111A2E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38BDF8;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .action-label {
+      font-size: 6.2pt;
+      font-weight: 500;
+      color: #CBD5E1;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .section-heading-sm {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .see-all-link {
+      font-size: 6.8pt;
+      font-weight: 600;
+      color: #F59E0B;
+    }
+
+    .tx-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tx-icon-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tx-meta {
+      flex: 1;
+      margin-left: 8px;
+    }
+
+    .tx-title {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #F8FAFC;
+      line-height: 1.2;
+    }
+
+    .tx-time {
+      font-size: 6.5pt;
+      color: #94A3B8;
+    }
+
+    .tx-amount {
+      font-size: 8pt;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* --- FLOATING 5-TAB SLEEK GLASS DOCK --- */
+    .tab-bar-mock {
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      margin: 0 6px 6px 6px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(16px);
+      padding: 0 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .tab-item-mock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 5.8pt;
+      font-weight: 500;
+      color: #64748B;
+      gap: 2px;
+      transition: color 0.15s ease;
+    }
+
+    .tab-item-mock.active {
+      color: #F59E0B;
+      font-weight: 700;
+    }
+
+    .tab-item-mock svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+    }
+
+    /* Spec notes column on white paper canvas */
+    .spec-notes-col {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 7.8pt;
+    }
+
+    .spec-group-title {
+      font-weight: 800;
+      font-size: 8.5pt;
+      color: #0F172A;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .spec-item {
+      margin-bottom: 7px;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .spec-item strong {
+      color: #0F172A;
+    }
+
+    /* Inputs & Form Cards */
+    .input-field-mock {
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 6px 10px;
+      background: rgba(13, 22, 38, 0.65);
+      backdrop-filter: blur(8px);
+      margin-bottom: 8px;
+      color: #F8FAFC;
+    }
+
+    .input-label-mock {
+      font-size: 6pt;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .input-val-mock {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10B981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 9999px;
+      padding: 2px 6px;
+      font-size: 6pt;
+      font-weight: 700;
+    }
+
+    .btn-mock-primary {
+      background: linear-gradient(90deg, #F59E0B 0%, #38BDF8 100%);
+      color: #090E17;
+      text-align: center;
+      padding: 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 8pt;
+      letter-spacing: 0.4px;
+      margin-top: auto;
+      box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-mock-gold {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #090E17;
+      text-align: center;
+      padding: 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 8pt;
+      letter-spacing: 0.4px;
+      margin-top: auto;
+      box-shadow: 0 8px 18px -4px rgba(245, 158, 11, 0.4);
+      border: none;
+      cursor: pointer;
+    }
+
+    /* --- PROPER NATIVE BOTTOM SHEET PRESENTATION --- */
+    .sheet-scrim-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(4, 7, 14, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .underlying-screen-dimmed {
+      filter: blur(1.5px) brightness(0.65);
+      transform: scale(0.96);
+      transform-origin: top center;
+      pointer-events: none;
+    }
+
+    .proper-bottom-sheet {
+      background: linear-gradient(180deg, #131E33 0%, #0A0F1D 100%);
+      border-radius: 22px 22px 0 0;
+      padding: 10px 14px 14px 14px;
+      box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      color: #F8FAFC;
+    }
+
+    .sheet-drag-handle {
+      width: 34px;
+      height: 4px;
+      background: #475569;
+      border-radius: 2px;
+      margin: 0 auto 10px auto;
+    }
+
+    .sheet-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .sheet-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .sheet-close-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8pt;
+      color: #94A3B8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Mini debit card mockup */
+    .mini-card-mock {
+      height: 110px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .switch-indicator {
+      width: 30px;
+      height: 17px;
+      background: #10B981;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 2px;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .switch-indicator.off {
+      background: #334155;
+      justify-content: flex-start;
+      box-shadow: none;
+    }
+
+    .switch-knob {
+      width: 13px;
+      height: 13px;
+      background: #FFFFFF;
+      border-radius: 50%;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7pt;
+      color: #94A3B8;
+    }
+
+  </style>
+</head>
+<body>
+<!-- PAGE 20: SLEEK DESIGN OVERVIEW -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">APEX BANKING — SLEEK DESIGN SHOWCASE</div>
+          <div class="brand-subtitle">Section: SLEEK DESIGN OVERVIEW · Core Screens Architecture</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Engine:</strong> sleek.design/project/j1DzyDhv1fp</div>
+        <div><strong>Aesthetic:</strong> Obsidian Midnight + Radial Amber-Cyan Mesh</div>
+        <div><strong>Font:</strong> Inter (Single Unified)</div>
+      </div>
+    </div>
+    
+    <div style="background: #080D1A; border: 1.5px solid #1E293B; border-radius: 18px; padding: 16px 20px; color: #FFFFFF; margin-bottom: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.25);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="background: rgba(56, 189, 248, 0.15); color: #38BDF8; font-size: 7.2pt; font-weight: 700; padding: 2px 8px; border-radius: 9999px; border: 1px solid rgba(56, 189, 248, 0.3);">SLEEK FINTECH SHOWCASE</span>
+        <span class="tnum" style="color: #F59E0B; font-weight: 700; font-size: 7.5pt;">BATCH 1 · COMPLETE SUITE</span>
+      </div>
+      <h2 style="font-size: 13pt; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; color: #FFFFFF;">PREMIUM UI/UX REDESIGN — HOME, TRANSFER, CARDS SECTIONS</h2>
+      <p style="font-size: 8pt; color: #94A3B8; line-height: 1.45;">
+        Redesigned with premium dark fintech aesthetic: deep slate midnight backgrounds with radial amber-cyan mesh gradients, frosted glass cards, Lucide stroke icons, Inter typography with OpenType tabular figures (<code style="color: #38BDF8;">tnum</code>), and 5-tab floating glass bottom navigation (<strong style="color: #FFFFFF;">Home, Transfer, Cards, Insights, Profile</strong>).
+      </p>
+    </div>
+    
+    <div style="text-align: center; margin-top: 4px;">
+      <img src="sleek-screens/all-screens-batch1.png" style="width: 100%; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 1px solid #E2E8F0;" alt="All Sleek Screens Batch 1">
+    </div>
+  </div>
+  
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Sleek Design Showcase</span>
+    <span>Page 20 of 24</span>
+    <span>sleek.design/project/j1DzyDhv1fp</span>
+  </div>
+</div>
+
+<!-- PAGE 21: SECTION 1: HOME DASHBOARD -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">SECTION 1: HOME DASHBOARD</div>
+          <div class="brand-subtitle">Screen 01 · Home Dashboard (User Shot &amp; Review Shot)</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Journey:</strong> App Core Hub</div>
+        <div><strong>Rail:</strong> Raast + 1LINK</div>
+        <div><strong>Font:</strong> Inter (Single Unified)</div>
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 260px 260px 1fr; gap: 16px; align-items: flex-start; margin-bottom: 8px;">
+      <div>
+        <div style="font-size: 7.5pt; font-weight: 700; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">USER SHOT (Viewport)</div>
+        <img src="sleek-screens/home-dashboard.png" style="width: 260px; border-radius: 36px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 5.5px solid #1E293B;" alt="Home Dashboard User Shot">
+      </div>
+      <div>
+        <div style="font-size: 7.5pt; font-weight: 700; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">REVIEW SHOT (Full Height)</div>
+        <img src="sleek-screens/home-dashboard-full.png" style="width: 260px; max-height: 525px; object-fit: cover; object-position: top; border-radius: 36px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 5.5px solid #1E293B;" alt="Home Dashboard Review Shot">
+      </div>
+      <div class="spec-notes-col">
+        <div class="spec-group-title"><span>🏛️</span> CORE DASHBOARD SPECS</div>
+        <div class="spec-item">
+          <strong>Balance Hero Mesh:</strong> Specular radial amber glow (<code style="color: #B45309;">#F59E0B</code>) combined with electric cyan highlight (<code style="color: #0284C7;">#38BDF8</code>) over obsidian glass with subtle dot-matrix texture.
+        </div>
+        <div class="spec-item">
+          <strong>4 Quick Actions:</strong> Send Money, Pay Bills, Top-Up, and Request with circular dark container (<code style="color: #0F172A;">#111A2E</code>) and electric cyan icons.
+        </div>
+        <div class="spec-item">
+          <strong>Titanium Debit Card Widget:</strong> Shows 1LINK network pill, active card status, masked PAN (<code style="color: #0F172A;">•••• 4829</code>), and single-tap navigation to card controls.
+        </div>
+        <div class="spec-item">
+          <strong>Recent Transactions:</strong> High-contrast ledger rows showing Raast P2P payroll credit (<code style="color: #059669;">+Rs 350,000</code>) and 1Bill electricity debit.
+        </div>
+        <div class="spec-item">
+          <strong>Floating Glass Dock:</strong> 5 primary tabs with active state highlighted in amber gold.
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Sleek Design Showcase</span>
+    <span>Page 21 of 24</span>
+    <span>sleek.design/project/j1DzyDhv1fp</span>
+  </div>
+</div>
+
+<!-- PAGE 22: SECTION 2: RAAST P2P TRANSFER -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">SECTION 2: TRANSFER FLOW</div>
+          <div class="brand-subtitle">Screen 06 · Raast P2P Transfer (Amount &amp; Title Fetch)</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Journey:</strong> Send Money Flow</div>
+        <div><strong>Rail:</strong> SBP Raast Real-time</div>
+        <div><strong>Font:</strong> Inter (Single Unified)</div>
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 260px 260px 1fr; gap: 16px; align-items: flex-start; margin-bottom: 8px;">
+      <div>
+        <div style="font-size: 7.5pt; font-weight: 700; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">USER SHOT (Viewport)</div>
+        <img src="sleek-screens/raast-transfer.png" style="width: 260px; border-radius: 36px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 5.5px solid #1E293B;" alt="Raast Transfer User Shot">
+      </div>
+      <div>
+        <div style="font-size: 7.5pt; font-weight: 700; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">REVIEW SHOT (Full Height)</div>
+        <img src="sleek-screens/raast-transfer-full.png" style="width: 260px; max-height: 525px; object-fit: cover; object-position: top; border-radius: 36px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 5.5px solid #1E293B;" alt="Raast Transfer Review Shot">
+      </div>
+      <div class="spec-notes-col">
+        <div class="spec-group-title"><span>⚡</span> RAAST P2P TRANSFER SPECS</div>
+        <div class="spec-item">
+          <strong>Verified Title Fetch:</strong> Live directory lookup verifies beneficiary name (<code style="color: #0F172A;">MUHAMMAD USMAN KHAN</code>) and bank destination before user commits funds.
+        </div>
+        <div class="spec-item">
+          <strong>Zero Fee Indicator:</strong> Highlights SBP mandatory free rail policy (<code style="color: #059669;">Transaction Fee: Rs 0.00 (Free SBP Rail)</code>).
+        </div>
+        <div class="spec-item">
+          <strong>Daily Limit Progress:</strong> High-visibility gradient track visualizing utilized vs daily cap (<code style="color: #0F172A;">Rs 120,000 / Rs 500,000</code>).
+        </div>
+        <div class="spec-item">
+          <strong>Purpose Dropdown:</strong> SBP compliance classification (<code style="color: #0F172A;">Family Support / Personal</code>) in styled dark glass container.
+        </div>
+        <div class="spec-item">
+          <strong>Primary CTA:</strong> Amber-to-cyan gradient button (<code style="color: #B45309;">REVIEW &amp; TRANSFER</code>) with glowing specular shadow.
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Sleek Design Showcase</span>
+    <span>Page 22 of 24</span>
+    <span>sleek.design/project/j1DzyDhv1fp</span>
+  </div>
+</div>
+
+<!-- PAGE 23: SECTION 2: TRANSFER SUCCESS RECEIPT -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">SECTION 2: TRANSFER SUCCESS RECEIPT</div>
+          <div class="brand-subtitle">Screen 08 · Digital Audit Receipt &amp; Share Action</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Journey:</strong> Instant Settlement Complete</div>
+        <div><strong>Rail:</strong> Raast RRN Audit Trail</div>
+        <div><strong>Font:</strong> Inter (Single Unified)</div>
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 260px 260px 1fr; gap: 16px; align-items: flex-start; margin-bottom: 8px;">
+      <div>
+        <div style="font-size: 7.5pt; font-weight: 700; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">USER SHOT (Viewport)</div>
+        <img src="sleek-screens/transfer-receipt.png" style="width: 260px; border-radius: 36px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 5.5px solid #1E293B;" alt="Transfer Receipt User Shot">
+      </div>
+      <div>
+        <div style="font-size: 7.5pt; font-weight: 700; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">REVIEW SHOT (Full Height)</div>
+        <img src="sleek-screens/transfer-receipt-full.png" style="width: 260px; max-height: 525px; object-fit: cover; object-position: top; border-radius: 36px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 5.5px solid #1E293B;" alt="Transfer Receipt Review Shot">
+      </div>
+      <div class="spec-notes-col">
+        <div class="spec-group-title"><span>🧾</span> AUDIT RECEIPT SPECS</div>
+        <div class="spec-item">
+          <strong>Animated Green Checkmark:</strong> Glowing translucent emerald aura circle (<code style="color: #059669;">#10B981</code>) confirming finalized settlement.
+        </div>
+        <div class="spec-item">
+          <strong>Immutable RRN Reference:</strong> Generates unique 12-digit Retrieval Reference Number (<code style="color: #0F172A;">602614857302</code>) for regulatory dispute audit.
+        </div>
+        <div class="spec-item">
+          <strong>Full Breakdown:</strong> Recipient name, destination bank (HBL), timestamp with PKT zone, and confirmed zero service fee.
+        </div>
+        <div class="spec-item">
+          <strong>Split Action Bar:</strong> High-priority <strong style="color: #0F172A;">DONE</strong> button with solid amber gradient alongside frosted glass <strong style="color: #0F172A;">SHARE RECEIPT</strong> action.
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Sleek Design Showcase</span>
+    <span>Page 23 of 24</span>
+    <span>sleek.design/project/j1DzyDhv1fp</span>
+  </div>
+</div>
+
+<!-- PAGE 24: SECTION 3: CARD MANAGEMENT -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">SECTION 3: CARD MANAGEMENT</div>
+          <div class="brand-subtitle">Screen 10 · Hardware-Grade Security Controls &amp; Instant Freeze</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Journey:</strong> Card Controls &amp; Limits</div>
+        <div><strong>Hardware:</strong> KeyStore / 1LINK</div>
+        <div><strong>Font:</strong> Inter (Single Unified)</div>
+      </div>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 260px 260px 1fr; gap: 16px; align-items: flex-start; margin-bottom: 8px;">
+      <div>
+        <div style="font-size: 7.5pt; font-weight: 700; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">USER SHOT (Viewport)</div>
+        <img src="sleek-screens/card-management.png" style="width: 260px; border-radius: 36px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 5.5px solid #1E293B;" alt="Card Management User Shot">
+      </div>
+      <div>
+        <div style="font-size: 7.5pt; font-weight: 700; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">REVIEW SHOT (Full Height)</div>
+        <img src="sleek-screens/card-management-full.png" style="width: 260px; max-height: 525px; object-fit: cover; object-position: top; border-radius: 36px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); border: 5.5px solid #1E293B;" alt="Card Management Review Shot">
+      </div>
+      <div class="spec-notes-col">
+        <div class="spec-group-title"><span>💳</span> TITANIUM DEBIT CARD CONTROLS</div>
+        <div class="spec-item">
+          <strong>3D Perspective Presentation:</strong> Tilted dark titanium debit card with golden EMV contact chip, 1LINK network pill, and embossed tabular card credentials.
+        </div>
+        <div class="spec-item">
+          <strong>Instant Freeze (&lt; 5s):</strong> Hardware-grade toggle locks physical and virtual card transactions globally within 5 seconds.
+        </div>
+        <div class="spec-item">
+          <strong>Granular Rails Toggles:</strong> Independent switches for E-Commerce / 3DS and International Cross-Border usage.
+        </div>
+        <div class="spec-item">
+          <strong>ATM Daily Limit:</strong> Displays active daily ATM withdrawal cap (<code style="color: #0F172A;">Rs 100,000</code>).
+        </div>
+        <div class="spec-item">
+          <strong>Critical Actions:</strong> Change PIN in frosted glass and high-visibility Report Lost button in dark red safety tint.
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Sleek Design Showcase</span>
+    <span>Page 24 of 24</span>
+    <span>sleek.design/project/j1DzyDhv1fp</span>
+  </div>
+</div>
+
+
+</body>
+</html>

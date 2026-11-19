@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apex Mobile Banking — Insights & Profile Navigation Screens (Screens 39–42)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 9mm 12mm 11mm 12mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 8pt;
+        color: #94A3B8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .tnum {
+      font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .page {
+      page-break-after: always;
+      break-after: page;
+      min-height: 98vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 8px;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Header styling on white paper */
+    .doc-header {
+      border-bottom: 2px solid #0F172A;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .brand-logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      background: #0F172A;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F59E0B;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .brand-title {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 7.5pt;
+      color: #64748B;
+      line-height: 1.35;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 6.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-primary { background: rgba(56, 189, 248, 0.15); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-gold { background: rgba(245, 158, 11, 0.15); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-blue { background: rgba(56, 189, 248, 0.12); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.25); }
+
+    /* Screen Layout Showcase (Two Phones Side-by-Side + Explanatory Rail) */
+    .screens-row {
+      display: grid;
+      grid-template-columns: 260px 260px 1fr;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    /* SLEEK MOBILE PHONE SHELL (Obsidian Dark Fintech Bezel) */
+    .phone-mockup {
+      width: 260px;
+      height: 525px;
+      background: #080D1A;
+      border: 5.5px solid #1E293B;
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+    }
+
+    .phone-mockup.dark {
+      background: #080D1A;
+      border-color: #1E293B;
+      color: #F8FAFC;
+    }
+
+    /* Notch & Status Bar */
+    .status-bar {
+      height: 28px;
+      padding: 4px 14px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      font-weight: 700;
+      z-index: 10;
+      background: #0D1627;
+      color: #F8FAFC;
+    }
+
+    .dynamic-island {
+      width: 66px;
+      height: 14px;
+      background: #000000;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .screen-content {
+      flex: 1;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(30, 58, 138, 0.28) 0%, transparent 60%),
+        radial-gradient(circle at 10% 80%, rgba(15, 23, 42, 0.4) 0%, transparent 50%),
+        linear-gradient(180deg, #0D1627 0%, #080D19 40%, #060913 100%);
+      color: #F8FAFC;
+    }
+
+    .home-bar {
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #060913;
+      padding-bottom: 2px;
+    }
+
+    .home-indicator {
+      width: 70px;
+      height: 3.5px;
+      background: #475569;
+      border-radius: 2px;
+    }
+
+    /* --- THE BEST BANKING GRADIENT & SLEEK HERO CARDS --- */
+    .gradient-balance-hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(20, 32, 54, 0.85) 0%, rgba(12, 19, 34, 0.95) 100%);
+      background-size: auto, auto, 10px 10px, auto;
+      border-radius: 18px;
+      padding: 12px 14px;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gradient-debit-card {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #131D31 0%, #1A2A46 50%, #0D1526 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    }
+
+    .gradient-splash {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(30, 58, 138, 0.35) 0%, transparent 60%),
+        linear-gradient(155deg, #070B14 0%, #0F172A 40%, #172554 80%, #0B1120 100%);
+      color: #FFFFFF;
+    }
+
+    /* UI Components inside phone */
+    .app-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .user-avatar-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F59E0B, #0284C7);
+      color: #090E17;
+      font-size: 8pt;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .action-btn-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .action-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #111A2E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38BDF8;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .action-label {
+      font-size: 6.2pt;
+      font-weight: 500;
+      color: #CBD5E1;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .section-heading-sm {
+      font-size: 8pt;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .see-all-link {
+      font-size: 6.8pt;
+      font-weight: 600;
+      color: #F59E0B;
+    }
+
+    .tx-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .tx-icon-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tx-meta {
+      flex: 1;
+      margin-left: 8px;
+    }
+
+    .tx-title {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #F8FAFC;
+      line-height: 1.2;
+    }
+
+    .tx-time {
+      font-size: 6.5pt;
+      color: #94A3B8;
+    }
+
+    .tx-amount {
+      font-size: 8pt;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    /* --- FLOATING 5-TAB SLEEK GLASS DOCK --- */
+    .tab-bar-mock {
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      margin: 0 6px 6px 6px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(16px);
+      padding: 0 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .tab-item-mock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 5.8pt;
+      font-weight: 500;
+      color: #64748B;
+      gap: 2px;
+      transition: color 0.15s ease;
+    }
+
+    .tab-item-mock.active {
+      color: #F59E0B;
+      font-weight: 700;
+    }
+
+    .tab-item-mock svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+    }
+
+    /* Spec notes column on white paper canvas */
+    .spec-notes-col {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 7.8pt;
+    }
+
+    .spec-group-title {
+      font-weight: 800;
+      font-size: 8.5pt;
+      color: #0F172A;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .spec-item {
+      margin-bottom: 7px;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .spec-item strong {
+      color: #0F172A;
+    }
+
+    /* Inputs & Form Cards */
+    .input-field-mock {
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 6px 10px;
+      background: rgba(13, 22, 38, 0.65);
+      backdrop-filter: blur(8px);
+      margin-bottom: 8px;
+      color: #F8FAFC;
+    }
+
+    .input-label-mock {
+      font-size: 6pt;
+      font-weight: 700;
+      color: #94A3B8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .input-val-mock {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #10B981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 9999px;
+      padding: 2px 6px;
+      font-size: 6pt;
+      font-weight: 700;
+    }
+
+    .btn-mock-primary {
+      background: linear-gradient(90deg, #F59E0B 0%, #38BDF8 100%);
+      color: #090E17;
+      text-align: center;
+      padding: 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 8pt;
+      letter-spacing: 0.4px;
+      margin-top: auto;
+      box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.35);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-mock-gold {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #090E17;
+      text-align: center;
+      padding: 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 8pt;
+      letter-spacing: 0.4px;
+      margin-top: auto;
+      box-shadow: 0 8px 18px -4px rgba(245, 158, 11, 0.4);
+      border: none;
+      cursor: pointer;
+    }
+
+    /* --- PROPER NATIVE BOTTOM SHEET PRESENTATION --- */
+    .sheet-scrim-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(4, 7, 14, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .underlying-screen-dimmed {
+      filter: blur(1.5px) brightness(0.65);
+      transform: scale(0.96);
+      transform-origin: top center;
+      pointer-events: none;
+    }
+
+    .proper-bottom-sheet {
+      background: linear-gradient(180deg, #131E33 0%, #0A0F1D 100%);
+      border-radius: 22px 22px 0 0;
+      padding: 10px 14px 14px 14px;
+      box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      color: #F8FAFC;
+    }
+
+    .sheet-drag-handle {
+      width: 34px;
+      height: 4px;
+      background: #475569;
+      border-radius: 2px;
+      margin: 0 auto 10px auto;
+    }
+
+    .sheet-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .sheet-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .sheet-close-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8pt;
+      color: #94A3B8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Mini debit card mockup */
+    .mini-card-mock {
+      height: 110px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .switch-indicator {
+      width: 30px;
+      height: 17px;
+      background: #10B981;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 2px;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .switch-indicator.off {
+      background: #334155;
+      justify-content: flex-start;
+      box-shadow: none;
+    }
+
+    .switch-knob {
+      width: 13px;
+      height: 13px;
+      background: #FFFFFF;
+      border-radius: 50%;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7pt;
+      color: #94A3B8;
+    }
+
+  </style>
+</head>
+<body>
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">APEX BANKING — INSIGHTS &amp; ANALYTICS</div>
+          <div class="brand-subtitle">Screens 39 &amp; 40 · Monthly Spend Donut &amp; Smart Budgets</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Journey:</strong> Spending Insights &amp; Feed</div>
+        <div><strong>Requirement:</strong> INS-1, INS-2 (P0) · Phase 2 Preview (INS-3 to 7) · DI-20</div>
+        <div><strong>Font:</strong> Inter (Single Unified)</div>
+      </div>
+    </div>
+    <div class="screens-row">
+      <!-- SCREEN 39: Monthly Spending Analytics & Category Donut (Insights Tab) -->
+<div class="phone-mockup">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="dynamic-island"></div>
+    <span>5G 98%</span>
+  </div>
+  <div class="screen-content">
+    <!-- Header -->
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px; margin-bottom: 8px;">
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <span style="font-size: 13pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px;">Insights</span>
+        <span style="background: rgba(56, 189, 248, 0.15); color: #38BDF8; font-size: 5.5pt; font-weight: 700; padding: 2px 6px; border-radius: 9999px; border: 1px solid rgba(56, 189, 248, 0.3);">NOV 2026</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.08); font-size: 6.5pt; color: #CBD5E1; cursor: pointer;">
+        <span>November</span>
+        <span style="font-size: 7pt; color: #94A3B8;">▾</span>
+      </div>
+    </div>
+
+    <!-- Total Spend Hero Card with Dot Matrix -->
+    <div style="background: linear-gradient(135deg, rgba(20, 32, 54, 0.85) 0%, rgba(12, 19, 34, 0.95) 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; position: relative; background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px); background-size: 10px 10px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+        <span style="font-size: 6pt; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.6px;">TOTAL SPENT THIS MONTH</span>
+        <span style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-size: 5.5pt; font-weight: 700; padding: 1px 5px; border-radius: 9999px;">↓ -12.4% vs Oct</span>
+      </div>
+      <div class="tnum" style="font-size: 17pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.5px;">
+        <span style="font-size: 9.5pt; color: #94A3B8; font-weight: 600;">Rs</span> 248,500<span style="color: #94A3B8; font-size: 11pt;">.00</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 6.2pt; color: #94A3B8; margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.05);">
+        <span>Inflow: <strong class="tnum" style="color: #10B981;">+Rs 420,000</strong></span>
+        <span>Net Saved: <strong class="tnum" style="color: #38BDF8;">Rs 171,500 (40.8%)</strong></span>
+      </div>
+    </div>
+
+    <!-- Spending by Category Donut Chart Visual -->
+    <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 8px 10px; margin-bottom: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <span style="font-size: 6.8pt; font-weight: 700; color: #FFFFFF;">Top Spend Categories</span>
+        <span style="font-size: 5.8pt; color: #F59E0B; font-weight: 600;">Full Report ›</span>
+      </div>
+      
+      <!-- Accessible Visual Segmented Bar with Text Labels & Percentages (DI-20) -->
+      <div style="display: flex; height: 10px; border-radius: 4px; overflow: hidden; gap: 2px; margin-bottom: 6px;">
+        <div style="width: 42%; background: #F59E0B; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 5pt; font-weight: 800; color: #090E17;">42%</div>
+        <div style="width: 24%; background: #38BDF8; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 5pt; font-weight: 800; color: #090E17;">24%</div>
+        <div style="width: 18%; background: #818CF8; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 5pt; font-weight: 800; color: #090E17;">18%</div>
+        <div style="width: 11%; background: #10B981; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 5pt; font-weight: 800; color: #090E17;">11%</div>
+        <div style="width: 5%; background: #94A3B8; border-radius: 2px;"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 5.2pt; color: #94A3B8; margin-bottom: 6px;">
+        <span>Groceries 42%</span> · <span>Bills 24%</span> · <span>Shop 18%</span> · <span>Fuel 11%</span>
+      </div>
+
+      <!-- Categories Mini Rows -->
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 6.5pt;">
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B;"></div>
+            <span style="color: #FFFFFF; font-weight: 600;">Groceries &amp; Dining</span>
+            <span style="color: #94A3B8;">(42%)</span>
+          </div>
+          <span class="tnum" style="color: #FFFFFF; font-weight: 700;">Rs 104,370</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 6.5pt;">
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: #38BDF8;"></div>
+            <span style="color: #FFFFFF; font-weight: 600;">Utilities &amp; Bills</span>
+            <span style="color: #94A3B8;">(24%)</span>
+          </div>
+          <span class="tnum" style="color: #FFFFFF; font-weight: 700;">Rs 59,640</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 6.5pt;">
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: #818CF8;"></div>
+            <span style="color: #FFFFFF; font-weight: 600;">Shopping &amp; E-Commerce</span>
+            <span style="color: #94A3B8;">(18%)</span>
+          </div>
+          <span class="tnum" style="color: #FFFFFF; font-weight: 700;">Rs 44,730</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 6.5pt;">
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: #10B981;"></div>
+            <span style="color: #FFFFFF; font-weight: 600;">Transport &amp; Fuel</span>
+            <span style="color: #94A3B8;">(11%)</span>
+          </div>
+          <span class="tnum" style="color: #FFFFFF; font-weight: 700;">Rs 27,335</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Month-over-Month Cashflow Trend -->
+    <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <div style="font-size: 6pt; color: #94A3B8;">MONTHLY SAVINGS PACE</div>
+        <div class="tnum" style="font-size: 8pt; font-weight: 800; color: #10B981;">+Rs 35,200 vs Last Month</div>
+      </div>
+      <div style="text-align: right;">
+        <span style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-size: 5.5pt; font-weight: 700; padding: 2px 6px; border-radius: 9999px;">EXCELLENT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating 5-Tab Glass Dock (INSIGHTS ACTIVE) -->
+  <div class="tab-bar-mock">
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+      <span>Transfer</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+      <span>Cards</span>
+    </div>
+    <div class="tab-item-mock active">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></svg>
+      <span>Insights</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Profile</span>
+    </div>
+  </div>
+  <div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+      <!-- SCREEN 40: Smart Budgets & Proactive AI Insights Feed (Insights Tab) -->
+<div class="phone-mockup">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="dynamic-island"></div>
+    <span>5G 98%</span>
+  </div>
+  <div class="screen-content">
+    <!-- Header -->
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px; margin-bottom: 8px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
+          <h3 style="font-size: 12pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px;">Budgets &amp; Feed</h3>
+          <span style="background: rgba(245, 158, 11, 0.2); color: #F59E0B; font-size: 5.2pt; font-weight: 700; padding: 1px 5px; border-radius: 9999px; border: 1px solid rgba(245, 158, 11, 0.4);">PHASE 2 PREVIEW</span>
+        </div>
+        <p style="font-size: 6.2pt; color: #94A3B8;">Predictive AI alerts &amp; smart allocations (Roadmap Feature · DI-20)</p>
+      </div>
+      <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.3); color: #F59E0B; padding: 3px 8px; border-radius: 9999px; font-size: 6.2pt; font-weight: 700; cursor: pointer;">
+        + Set Budget
+      </div>
+    </div>
+
+    <!-- Category Budget Trackers -->
+    <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 8px 10px; margin-bottom: 8px;">
+      <div style="font-size: 6.5pt; font-weight: 700; color: #CBD5E1; margin-bottom: 6px;">MONTHLY BUDGET CAPS</div>
+      
+      <!-- Budget 1: Dining Out (Warning State 84%) -->
+      <div style="margin-bottom: 6px;">
+        <div style="display: flex; justify-content: space-between; font-size: 6.5pt; margin-bottom: 2px;">
+          <span style="color: #FFFFFF; font-weight: 600;">Dining Out &amp; Cafes</span>
+          <span class="tnum" style="color: #F59E0B; font-weight: 700;">Rs 38,000 / Rs 45,000 (84%)</span>
+        </div>
+        <div style="height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;">
+          <div style="width: 84%; height: 100%; background: linear-gradient(90deg, #F59E0B, #EF4444); border-radius: 3px;"></div>
+        </div>
+        <div style="font-size: 5.5pt; color: #F59E0B; margin-top: 2px;">⚠️ Rs 7,000 remaining for next 11 days</div>
+      </div>
+
+      <!-- Budget 2: Groceries (Healthy 73%) -->
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 6.5pt; margin-bottom: 2px;">
+          <span style="color: #FFFFFF; font-weight: 600;">Groceries &amp; Household</span>
+          <span class="tnum" style="color: #10B981; font-weight: 700;">Rs 66,370 / Rs 90,000 (73%)</span>
+        </div>
+        <div style="height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;">
+          <div style="width: 73%; height: 100%; background: #10B981; border-radius: 3px;"></div>
+        </div>
+        <div style="font-size: 5.5pt; color: #10B981; margin-top: 2px;">✓ On track · Rs 23,630 cushion</div>
+      </div>
+    </div>
+
+    <!-- Proactive AI Insights Feed (INS-7) -->
+    <div style="font-size: 6.8pt; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">Proactive AI Insights</div>
+    <div style="display: flex; flex-direction: column; gap: 6px; flex: 1; overflow: hidden;">
+      
+      <!-- Card 1: Bill Alert -->
+      <div style="background: linear-gradient(135deg, rgba(20, 32, 54, 0.70) 0%, rgba(12, 19, 34, 0.85) 100%); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 12px; padding: 7px 9px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+          <div style="display: flex; align-items: center; gap: 4px;">
+            <span style="font-size: 8pt;">⚡</span>
+            <span style="font-size: 6.8pt; font-weight: 700; color: #FFFFFF;">LESCO Bill Due Soon</span>
+          </div>
+          <span style="font-size: 5.5pt; color: #F59E0B; font-weight: 700;">IN 3 DAYS</span>
+        </div>
+        <p style="font-size: 6.2pt; color: #94A3B8; margin-bottom: 4px;">Due amount of <strong style="color: #FFFFFF;">Rs 18,450</strong> matches available funds.</p>
+        <div style="background: linear-gradient(90deg, #F59E0B 0%, #38BDF8 100%); color: #090E17; font-size: 6pt; font-weight: 700; padding: 4px; border-radius: 6px; text-align: center; cursor: pointer;">
+          1-TAP SCHEDULE PAYMENT
+        </div>
+      </div>
+
+      <!-- Card 2: Price Jump Alert -->
+      <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 6px 9px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1px;">
+          <div style="display: flex; align-items: center; gap: 4px;">
+            <span style="font-size: 8pt;">💡</span>
+            <span style="font-size: 6.8pt; font-weight: 700; color: #FFFFFF;">Netflix Price Increase</span>
+          </div>
+          <span style="font-size: 5.5pt; color: #38BDF8; font-weight: 700;">DETECTED</span>
+        </div>
+        <p style="font-size: 6pt; color: #94A3B8;">Subscription rose by Rs 250 this cycle (now Rs 1,350/mo).</p>
+      </div>
+
+      <!-- Card 3: Fuel Savings Milestone -->
+      <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 6px 9px;">
+        <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 1px;">
+          <span style="font-size: 8pt;">📈</span>
+          <span style="font-size: 6.8pt; font-weight: 700; color: #FFFFFF;">Fuel Spend Reduced 18%</span>
+        </div>
+        <p style="font-size: 6pt; color: #94A3B8;">Saved Rs 6,100 on PSO vs Oct · Auto-allocated to Hajj Pot.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating 5-Tab Glass Dock (INSIGHTS ACTIVE) -->
+  <div class="tab-bar-mock">
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+      <span>Transfer</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+      <span>Cards</span>
+    </div>
+    <div class="tab-item-mock active">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></svg>
+      <span>Insights</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Profile</span>
+    </div>
+  </div>
+  <div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+      <!-- SPECIFICATION RAIL -->
+      <div class="spec-notes-col">
+        <div class="spec-group-title"><span>📊</span> INSIGHTS &amp; ANALYTICS SPECS</div>
+        <div class="spec-item">
+          <strong>Auto Categorization (INS-1):</strong> Transaction postings automatically parsed against Merchant Category Codes (MCC) and merchant heuristic rules. Customer overrides remembered persistently per merchant ID.
+        </div>
+        <div class="spec-item">
+          <strong>Category Donut Breakdown (INS-2):</strong> Visual segmented analytics displaying monthly category distribution (Groceries 42%, Utilities 24%, Shopping 18%, Fuel 11%), loaded sub-1s from rollup views.
+        </div>
+        <div class="spec-item">
+          <strong>Cashflow Savings Rate:</strong> Real-time comparison between monthly Inflows (<code style="color: #059669;">+Rs 420,000</code>) and Outflows (<code style="color: #DC2626;">-Rs 248,500</code>), showing net savings rate (40.8%).
+        </div>
+        <div class="spec-item">
+          <strong>Payday-Linked Budgets (INS-3):</strong> Category spending caps cycle automatically on the customer's designated salary date, with threshold warnings triggered at 80% and 100%.
+        </div>
+        <div class="spec-item">
+          <strong>Proactive AI Insights (INS-7):</strong> Predictive event-driven feed cards detecting upcoming utility bills, subscription jumps, and fuel conservation milestones with 1-tap resolution.
+        </div>
+        <div class="spec-item">
+          <strong>Outbox Event Consumer:</strong> Analytics computations isolated in <code style="color: #0F172A;">InsightsModule</code> Kafka/outbox consumers, ensuring zero latency impact on core payment processing.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Master Prototype</span>
+    <span>Part 20 · Insights Tab (Screens 39 &amp; 40)</span>
+    <span>Page 20 of 26</span>
+  </div>
+</div>
+
+<!-- PAGE 21: PROFILE & SECURITY TAB (SCREENS 41 & 42) -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">APEX BANKING — PROFILE &amp; SECURITY SETTINGS</div>
+          <div class="brand-subtitle">Screens 41 &amp; 42 · Customer 360, KYC Tiers &amp; Hardware Security</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Journey:</strong> Account Hub &amp; Enclave</div>
+        <div><strong>Requirement:</strong> ADM-2, AUTH-2, ONB-7, SBP Tier 1/2 · DI-11, DI-21, DI-30, DI-32, DI-33, DI-34</div>
+        <div><strong>Font:</strong> Inter (Single Unified)</div>
+      </div>
+    </div>
+    <div class="screens-row">
+      <!-- SCREEN 41: Account Profile, KYC Tier & Limits Hub (Profile Tab) -->
+<div class="phone-mockup">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="dynamic-island"></div>
+    <span>5G 98%</span>
+  </div>
+  <div class="screen-content">
+    <!-- Header -->
+    <div style="margin-top: 4px; margin-bottom: 8px;">
+      <h3 style="font-size: 13pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px;">Profile</h3>
+      <p style="font-size: 6.5pt; color: #94A3B8;">Verified account &amp; limits</p>
+    </div>
+
+    <!-- User Header Card with Dot Matrix -->
+    <div style="background: linear-gradient(135deg, rgba(20, 32, 54, 0.85) 0%, rgba(12, 19, 34, 0.95) 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; position: relative; background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px); background-size: 10px 10px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #F59E0B, #0284C7); display: flex; align-items: center; justify-content: center; color: #090E17; font-weight: 800; font-size: 9.5pt; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+          HT
+        </div>
+        <div style="flex: 1;">
+          <div style="font-size: 8.5pt; font-weight: 800; color: #FFFFFF;">Hamza Tariq</div>
+          <div style="font-size: 6.2pt; color: #94A3B8;">0300-1234567 · Verified</div>
+        </div>
+        <span style="background: rgba(56, 189, 248, 0.15); color: #38BDF8; font-size: 5.5pt; font-weight: 700; padding: 2px 6px; border-radius: 9999px; border: 1px solid rgba(56, 189, 248, 0.3);">TIER 1</span>
+      </div>
+      
+      <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.05); display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 6pt; color: #94A3B8;">CNIC: 42101-*******-3 (NADRA)</span>
+        <span style="font-size: 5.5pt; color: #38BDF8; font-weight: 600;">Upgrade Tier 2 (Video KYC · Phase 2/3 Roadmap)</span>
+      </div>
+    </div>
+
+    <!-- IBAN & Raast ID Box -->
+    <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 7px 10px; margin-bottom: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+        <span style="font-size: 6pt; font-weight: 700; color: #94A3B8;">APEX IBAN NUMBER</span>
+        <span style="color: #38BDF8; font-size: 6pt; font-weight: 600; cursor: pointer;">Copy</span>
+      </div>
+      <div class="tnum" style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF; letter-spacing: 0.5px;">
+        PK36 SCBL 0000 0011 2345 6702
+      </div>
+    </div>
+
+    <!-- Limits & Quotas Dashboard -->
+    <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 8px 10px; margin-bottom: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+        <span style="font-size: 6.5pt; font-weight: 700; color: #FFFFFF;">Daily Regulatory Limits (Dynamic GET /v1/limits)</span>
+        <span style="font-size: 5.5pt; color: #10B981;">API Live</span>
+      </div>
+      
+      <!-- Raast Send Limit -->
+      <div style="margin-bottom: 5px;">
+        <div style="display: flex; justify-content: space-between; font-size: 6pt; margin-bottom: 2px;">
+          <span style="color: #94A3B8;">Raast Outward Cap</span>
+          <span class="tnum" style="color: #FFFFFF; font-weight: 700;">Rs 120,000 / Rs 500,000</span>
+        </div>
+        <div style="height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden;">
+          <div style="width: 24%; height: 100%; background: linear-gradient(90deg, #F59E0B, #38BDF8); border-radius: 2px;"></div>
+        </div>
+      </div>
+
+      <!-- ATM Cash Limit -->
+      <div>
+        <div style="display: flex; justify-content: space-between; font-size: 6pt; margin-bottom: 2px;">
+          <span style="color: #94A3B8;">Daily ATM Withdrawal</span>
+          <span class="tnum" style="color: #FFFFFF; font-weight: 700;">Rs 100,000 / Rs 200,000</span>
+        </div>
+        <div style="height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden;">
+          <div style="width: 50%; height: 100%; background: #38BDF8; border-radius: 2px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Action Menu Rows (SVGs per DI-28, Scope per DI-21) -->
+    <div style="display: flex; flex-direction: column; gap: 4px; flex: 1;">
+      <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
+          <span style="font-size: 6.8pt; color: #FFFFFF; font-weight: 600;">E-Statements &amp; Tax Cert</span>
+        </div>
+        <span style="color: #94A3B8; font-size: 8pt;">›</span>
+      </div>
+      <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          <span style="font-size: 6.8pt; color: #FFFFFF; font-weight: 600;">Switch to SME Business</span>
+          <span style="background: rgba(245, 158, 11, 0.15); color: #F59E0B; font-size: 4.8pt; font-weight: 700; padding: 1px 4px; border-radius: 3px;">PHASE 3</span>
+        </div>
+        <span style="color: #94A3B8; font-size: 8pt;">›</span>
+      </div>
+      <!-- Log Out of All Devices Action (TC-AUTH-10, DI-21) -->
+      <div style="background: rgba(220, 38, 38, 0.12); border: 1px solid rgba(220, 38, 38, 0.3); border-radius: 10px; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+          <span style="font-size: 6.5pt; color: #FCA5A5; font-weight: 700;">Log Out of All Devices</span>
+        </div>
+        <span style="color: #FCA5A5; font-size: 7.5pt;">›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating 5-Tab Glass Dock (PROFILE ACTIVE) -->
+  <div class="tab-bar-mock">
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+      <span>Transfer</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+      <span>Cards</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></svg>
+      <span>Insights</span>
+    </div>
+    <div class="tab-item-mock active">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Profile</span>
+    </div>
+  </div>
+  <div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+      <!-- SCREEN 42: Security, Hardware Biometrics & Preferences (Profile Tab) -->
+<div class="phone-mockup">
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="dynamic-island"></div>
+    <span>5G 98%</span>
+  </div>
+  <div class="screen-content" style="justify-content: space-between;">
+    <div>
+      <!-- Header -->
+      <div style="margin-top: 4px; margin-bottom: 8px;">
+        <h3 style="font-size: 13pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px;">Security</h3>
+        <p style="font-size: 6.5pt; color: #94A3B8;">Hardware enclave &amp; preferences</p>
+      </div>
+
+      <!-- Hardware Security Card -->
+      <div style="background: linear-gradient(135deg, rgba(20, 32, 54, 0.70) 0%, rgba(12, 19, 34, 0.85) 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 4px 10px; margin-bottom: 8px;">
+        
+        <!-- Face ID Toggle -->
+        <div class="switch-row">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(56, 189, 248, 0.15); display: flex; align-items: center; justify-content: center; color: #38BDF8;">
+              <svg fill="none" height="12" stroke="#38BDF8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div>
+              <div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF;">Biometric Authentication (Face ID / Fingerprint)</div>
+              <div style="font-size: 5.8pt; color: #94A3B8;">Instant biometric unlock</div>
+            </div>
+          </div>
+          <div class="switch-indicator"><div class="switch-knob"></div></div>
+        </div>
+
+        <!-- Secure Enclave KeyStore -->
+        <div class="switch-row">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); display: flex; align-items: center; justify-content: center; color: #10B981;">
+              <svg fill="none" height="12" stroke="#10B981" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="12"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <div>
+              <div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF;">Secure KeyStore Binding</div>
+              <div style="font-size: 5.8pt; color: #94A3B8;">iPhone 16 Pro Enclave</div>
+            </div>
+          </div>
+          <span style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-size: 5.5pt; font-weight: 700; padding: 2px 6px; border-radius: 4px;">ACTIVE</span>
+        </div>
+
+        <!-- Change PIN Row -->
+        <div class="switch-row" style="border-bottom: none; cursor: pointer;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(245, 158, 11, 0.15); display: flex; align-items: center; justify-content: center; color: #F59E0B;">
+              <svg fill="none" height="12" stroke="#F59E0B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+            </div>
+            <div>
+              <div style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF;">Change 6-Digit App PIN</div>
+              <div style="font-size: 5.8pt; color: #94A3B8;">Last changed 42 days ago</div>
+            </div>
+          </div>
+          <span style="color: #64748B; font-size: 8pt;">›</span>
+        </div>
+      </div>
+
+      <!-- App Preferences & Localization Card -->
+      <div style="background: rgba(20, 32, 54, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 8px 10px; margin-bottom: 8px;">
+        <div style="font-size: 6.5pt; font-weight: 700; color: #CBD5E1; margin-bottom: 6px;">APP PREFERENCES</div>
+        
+        <!-- Language Switcher -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <div>
+            <div style="font-size: 7pt; font-weight: 600; color: #FFFFFF;">Language / زبان</div>
+            <div style="font-size: 5.5pt; color: #94A3B8;">Noto Nastaliq Urdu support</div>
+          </div>
+          <div style="display: flex; background: rgba(11, 18, 32, 0.8); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 2px;">
+            <div style="background: #F59E0B; color: #090E17; font-weight: 700; font-size: 6pt; padding: 2px 6px; border-radius: 4px;">English</div>
+            <div style="color: #94A3B8; font-weight: 600; font-size: 6pt; padding: 2px 6px;">اردو</div>
+          </div>
+        </div>
+
+        <!-- SMS & Push Alerts -->
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-size: 7pt; font-weight: 600; color: #FFFFFF;">Real-time Push &amp; SMS</div>
+            <div style="font-size: 5.5pt; color: #94A3B8;">Mandatory SBP 10s rule</div>
+          </div>
+          <span style="background: rgba(56, 189, 248, 0.15); color: #38BDF8; font-size: 5.5pt; font-weight: 700; padding: 2px 6px; border-radius: 4px;">ALWAYS ON</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regulatory Disclosure & Logout -->
+    <div>
+      <div style="font-size: 5.4pt; color: #94A3B8; text-align: center; margin-bottom: 5px; line-height: 1.35;">
+        Banking services provided by [Partner Bank Ltd], licensed by the State Bank of Pakistan.<br>
+        Apex Mobile Banking App v2.4.0 (Build 4829) · Deposit protection per SBP DPC regulations
+      </div>
+      <div style="background: rgba(220, 38, 38, 0.16); border: 1px solid rgba(220, 38, 38, 0.35); border-radius: 12px; padding: 8px; text-align: center; font-size: 7pt; font-weight: 700; color: #FCA5A5; cursor: pointer;">
+        LOG OUT OF APEX
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating 5-Tab Glass Dock (PROFILE ACTIVE) -->
+  <div class="tab-bar-mock">
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+      <span>Transfer</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+      <span>Cards</span>
+    </div>
+    <div class="tab-item-mock">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"></line><line x1="12" x2="12" y1="20" y2="4"></line><line x1="6" x2="6" y1="20" y2="14"></line></svg>
+      <span>Insights</span>
+    </div>
+    <div class="tab-item-mock active">
+      <svg fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Profile</span>
+    </div>
+  </div>
+  <div class="home-bar"><div class="home-indicator"></div></div>
+</div>
+      <!-- SPECIFICATION RAIL -->
+      <div class="spec-notes-col">
+        <div class="spec-group-title"><span>🛡️</span> PROFILE &amp; SECURITY SPECS</div>
+        <div class="spec-item">
+          <strong>Customer 360 (ADM-2):</strong> Comprehensive profile view featuring masked CNIC (<code style="color: #0F172A;">42101-*******-3</code>), contact credentials, and verified onboarding status.
+        </div>
+        <div class="spec-item">
+          <strong>SBP KYC Tier Progression:</strong> Visualizes active Tier 1 Branchless limit (Rs 500,000/day). Video KYC Tier 2 upgrade is designated for Phase 2/3 roadmap (DI-21).
+        </div>
+        <div class="spec-item">
+          <strong>KeyStore Enclave Binding (AUTH-2, ONB-7):</strong> Asymmetric hardware key pair in device Secure Enclave. Phase 1 relies on Biometric/PIN + SMS OTP step-up (TRF-6).
+        </div>
+        <div class="spec-item">
+          <strong>Regulatory Limits Dashboard:</strong> Real-time progress meters for SBP Raast transfer quotas, ATM withdrawal caps, and POS e-commerce daily thresholds.
+        </div>
+        <div class="spec-item">
+          <strong>Bilingual Localization:</strong> Dynamic switch between English and Urdu (اردو) typography powered by native Noto Nastaliq Urdu rendering.
+        </div>
+        <div class="spec-item">
+          <strong>Tax &amp; E-Statement Hub:</strong> Instant export of SBP-compliant signed PDF account statements and annual FBR withholding tax deduction certificates.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Master Prototype</span>
+    <span>Part 21 · Profile &amp; Security Tab (Screens 41 &amp; 42)</span>
+    <span>Page 21 of 26</span>
+  </div>
+</div>
+
+<!-- ========================================================================================
+     PAGES 22-26: SLEEK DESIGN SHOWCASE (HIGH-RESOLUTION SLEEK ENGINE RENDERS)
+     ======================================================================================== -->
+
+<!-- PAGE 22: SLEEK DESIGN OVERVIEW -->
+
+</body>
+</html>

@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apex Mobile Banking — Design System & Visual Specification (Inter Unified)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm 15mm 15mm 15mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Inter', sans-serif;
+        font-size: 9pt;
+        color: #94A3B8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+
+    .tnum {
+      font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .page {
+      page-break-after: always;
+      break-after: page;
+      min-height: 98vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 20px;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Header styling */
+    .doc-header {
+      border-bottom: 2px solid #0F172A;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .brand-logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      background: #0F172A;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F59E0B;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-size: 18pt;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 8pt;
+      color: #64748B;
+      line-height: 1.4;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-primary { background: #0F172A; color: #FFFFFF; }
+    .badge-gold { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+
+    /* Section Headings */
+    h2.section-title {
+      font-size: 13pt;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.3px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 4px solid #F59E0B;
+      padding-left: 10px;
+    }
+
+    p.section-desc {
+      font-size: 9pt;
+      color: #475569;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    /* Cards */
+    .card-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    /* Swatches */
+    .swatch-card {
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .swatch-color {
+      height: 48px;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 6px;
+    }
+
+    .swatch-info {
+      padding: 8px 10px;
+    }
+
+    .swatch-name {
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: #0F172A;
+      margin-bottom: 2px;
+    }
+
+    .swatch-hex {
+      font-size: 8pt;
+      color: #64748B;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .swatch-role {
+      font-size: 7.5pt;
+      color: #94A3B8;
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    .swatch-badge {
+      font-size: 7pt;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.9);
+      color: #0F172A;
+    }
+
+    /* Realistic Bank Cards */
+    .bank-card {
+      width: 100%;
+      height: 140px;
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      overflow: hidden;
+    }
+
+    .bank-card::after {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-bank-name {
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .card-tier-label {
+      font-size: 7pt;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.18);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-chip {
+      width: 28px;
+      height: 20px;
+      background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%);
+      border-radius: 4px;
+      border: 1px solid rgba(0,0,0,0.2);
+      margin-top: 6px;
+    }
+
+    .card-number {
+      font-size: 11pt;
+      letter-spacing: 2px;
+      font-weight: 600;
+      margin: 8px 0 4px 0;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .card-holder {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .card-expiry {
+      font-size: 8pt;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    /* Gradients */
+    .bg-titanium {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0B1120 100%);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .bg-vault-gold {
+      background: linear-gradient(135deg, #1C1917 0%, #451A03 50%, #78350F 100%);
+      border: 1px solid #F59E0B40;
+    }
+
+    .bg-emerald-vault {
+      background: linear-gradient(135deg, #064E3B 0%, #065F46 55%, #022C22 100%);
+      border: 1px solid #10B98140;
+    }
+
+    .bg-platinum {
+      background: linear-gradient(135deg, #1E293B 0%, #334155 50%, #475569 100%);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      margin-bottom: 12px;
+    }
+
+    table.data-table th {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: left;
+      padding: 6px 10px;
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    table.data-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      color: #334155;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    .font-sample-cell {
+      font-size: 8.5pt;
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    /* Code Snippet Box */
+    .code-box {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 7.5pt;
+      line-height: 1.45;
+      overflow-x: hidden;
+      margin-bottom: 10px;
+    }
+
+    .code-keyword { color: #F59E0B; font-weight: 600; }
+    .code-string { color: #34D399; }
+    .code-comment { color: #64748B; font-style: italic; }
+    .code-prop { color: #38BDF8; }
+
+    /* Footer */
+    .doc-footer {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.5pt;
+      color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: COVER & EXECUTIVE VISION -->
+  <div class="page">
+    <div>
+      <div class="doc-header">
+        <div class="brand-logo-badge">
+          <div class="brand-mark">▲</div>
+          <div>
+            <div class="brand-title">APEX BANKING</div>
+            <div class="brand-subtitle">Design System · Inter Unified (#1 Standard)</div>
+          </div>
+        </div>
+        <div class="doc-meta">
+          <div><strong>Doc ID:</strong> DS-APEX-2026-V1.1</div>
+          <div><strong>Font Strategy:</strong> Single Family — Inter (100% Unified)</div>
+          <div><strong>Engine:</strong> React Native / Expo NativeWind</div>
+        </div>
+      </div>
+
+      <div style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%); border-radius: 12px; padding: 22px; color: #FFFFFF; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px;">
+          <span class="badge-pill badge-gold">Single Unified Typography</span>
+          <span style="font-size: 8pt; opacity: 0.8; font-weight: 600;">Inter System Release 1.1</span>
+        </div>
+        <h1 style="font-size: 20pt; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; line-height: 1.2;">
+          Modern Retail Banking with Institutional Trust
+        </h1>
+        <p style="font-size: 9.5pt; opacity: 0.9; max-width: 680px; line-height: 1.5;">
+          A precision-crafted mobile interface system built for high-security transactions, instant Raast/IBFT rails, biometric verification, and personal financial management. Powered exclusively by the <strong>Inter font family</strong> (World #1 Digital UI Typeface) utilizing native OpenType Tabular Figures (<code style="color: #FCD34D;">tnum</code>) for mathematical decimal alignment.
+        </p>
+      </div>
+
+      <h2 class="section-title">Why Inter is the Undisputed #1 Font Family for Fintech</h2>
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="card-box">
+          <div style="font-size: 16pt; margin-bottom: 6px;">⚡</div>
+          <div style="font-weight: 700; font-size: 10pt; color: #0F172A; margin-bottom: 4px;">Zero Bundle Bloat</div>
+          <p style="font-size: 8pt; color: #475569; line-height: 1.4;">
+            Loading a single font family saves bundle weight, prevents multi-font loading race conditions, and guarantees zero flash-of-invisible-text (FOIT) on mobile boot.
+          </p>
+        </div>
+        <div class="card-box">
+          <div style="font-size: 16pt; margin-bottom: 6px;">📐</div>
+          <div style="font-weight: 700; font-size: 10pt; color: #0F172A; margin-bottom: 4px;">Native Tabular Figures</div>
+          <p style="font-size: 8pt; color: #475569; line-height: 1.4;">
+            Inter's built-in <code style="color: #0F172A; font-weight: 600;">tnum</code> feature turns numerals into equal-width characters. Every decimal point and digit aligns perfectly without awkward monospace fonts.
+          </p>
+        </div>
+        <div class="card-box">
+          <div style="font-size: 16pt; margin-bottom: 6px;">🏆</div>
+          <div style="font-weight: 700; font-size: 10pt; color: #0F172A; margin-bottom: 4px;">Fintech Gold Standard</div>
+          <p style="font-size: 8pt; color: #475569; line-height: 1.4;">
+            Chosen by Stripe, Revolut, Wise, Linear, and Coinbase for its unmatched legibility, neutral precision, and seamless compatibility with Apple & Android display hardware.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title">System Architecture Overview</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Architecture Layer</th>
+            <th>Specification</th>
+            <th>Primary Value / Token</th>
+            <th>Compliance / Standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Unified Font Family</strong></td>
+            <td>Inter (100% of App)</td>
+            <td>Weights: 400, 500, 600, 700, 800</td>
+            <td>Native OpenType <code class="tnum">tnum</code> Support</td>
+          </tr>
+          <tr>
+            <td><strong>Color Foundation</strong></td>
+            <td>Deep Navy & Vault Gold</td>
+            <td><span class="font-sample-cell">#0F172A</span> / <span class="font-sample-cell">#B45309</span></td>
+            <td>16.2:1 (AAA) text contrast on canvas</td>
+          </tr>
+          <tr>
+            <td><strong>Debit Card Mesh</strong></td>
+            <td>Titanium Slate & 24K Gold</td>
+            <td><span class="font-sample-cell">CardGradients.titaniumNavy</span></td>
+            <td>Premium tactile elevation with EMV chip</td>
+          </tr>
+          <tr>
+            <td><strong>Touch Target</strong></td>
+            <td>iOS HIG / Material 3</td>
+            <td><span class="font-sample-cell">minHeight: 44, minWidth: 44</span></td>
+            <td>Strict hitSlop for single-hand reachability</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="doc-footer">
+      <span>Apex Mobile Banking · Design System & Visual Tokens</span>
+      <span>Single Unified Typography Architecture (Inter)</span>
+      <span>Page 1 of 5</span>
+    </div>
+  </div>
+
+  <!-- PAGE 2: COLOR SYSTEM (LIGHT & DARK MODES) -->
+  <div class="page">
+    <div>
+      <div class="doc-header">
+        <div class="brand-logo-badge">
+          <div class="brand-mark">▲</div>
+          <div class="brand-title">APEX COLOR ARCHITECTURE</div>
+        </div>
+        <div class="doc-meta">
+          <div><strong>Section 02:</strong> Color Matrix & WCAG 2.1 Audit</div>
+          <div><strong>Typography:</strong> Inter (Universal)</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Light Theme Foundation (Default Canvas)</h2>
+      <p class="section-desc">
+        Light mode utilizes warm slate neutrals to eliminate stark blinding glare while preserving crisp separation between background and elevated cards.
+      </p>
+
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #0F172A;">
+            <span class="swatch-badge">16.2:1 AAA</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Brand Primary</div>
+            <div class="swatch-hex">#0F172A</div>
+            <div class="swatch-role">Slate Navy · Headers, Primary Actions</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #1E3A8A;">
+            <span class="swatch-badge">10.4:1 AAA</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Brand Secondary</div>
+            <div class="swatch-hex">#1E3A8A</div>
+            <div class="swatch-role">Deep Cobalt · Active States, Badges</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #B45309;">
+            <span class="swatch-badge">4.8:1 AA</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Vault Gold (CTA)</div>
+            <div class="swatch-hex">#B45309</div>
+            <div class="swatch-role">Amber Accent · Primary CTA, Goals</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
+            <span class="swatch-badge" style="background: #0F172A; color: #FFF;">Base</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Surface Canvas</div>
+            <div class="swatch-hex">#F8FAFC</div>
+            <div class="swatch-role">Light Slate · Viewport Background</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Dark Mode Architecture (OLED Midnight Deep)</h2>
+      <p class="section-desc">
+        Engineered with navy-charcoal undertones rather than raw pitch `#000000` to prevent smearing during high-refresh OLED scrolling and maintain crisp card elevation.
+      </p>
+
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="swatch-card" style="background: #131B2E; border-color: #222F4C;">
+          <div class="swatch-color" style="background: #090D16;">
+            <span class="swatch-badge" style="background: #FFF; color: #000;">Canvas</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name" style="color: #F8FAFC;">Dark Canvas</div>
+            <div class="swatch-hex" style="color: #94A3B8;">#090D16</div>
+            <div class="swatch-role" style="color: #64748B;">Obsidian Base · OLED optimized</div>
+          </div>
+        </div>
+        <div class="swatch-card" style="background: #131B2E; border-color: #222F4C;">
+          <div class="swatch-color" style="background: #131B2E;">
+            <span class="swatch-badge" style="background: #FFF; color: #000;">Surface</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name" style="color: #F8FAFC;">Dark Card Surface</div>
+            <div class="swatch-hex" style="color: #94A3B8;">#131B2E</div>
+            <div class="swatch-role" style="color: #64748B;">Card container, lists, sheets</div>
+          </div>
+        </div>
+        <div class="swatch-card" style="background: #131B2E; border-color: #222F4C;">
+          <div class="swatch-color" style="background: #1C263D;">
+            <span class="swatch-badge" style="background: #FFF; color: #000;">Elevated</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name" style="color: #F8FAFC;">Elevated Card</div>
+            <div class="swatch-hex" style="color: #94A3B8;">#1C263D</div>
+            <div class="swatch-role" style="color: #64748B;">Modals, floating actions, popups</div>
+          </div>
+        </div>
+        <div class="swatch-card" style="background: #131B2E; border-color: #222F4C;">
+          <div class="swatch-color" style="background: #F59E0B;">
+            <span class="swatch-badge" style="background: #000; color: #FFF;">11.2:1 AAA</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name" style="color: #F8FAFC;">Dark Accent</div>
+            <div class="swatch-hex" style="color: #94A3B8;">#F59E0B</div>
+            <div class="swatch-role" style="color: #64748B;">Amber Gold · High-contrast CTA</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Financial Transaction Semantics (Income vs. Expense)</h2>
+      <div class="grid-4">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #059669; color: white;">
+            <span class="swatch-badge">+ PKR</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Incoming / Credit</div>
+            <div class="swatch-hex">#059669</div>
+            <div class="swatch-role">Salary, Raast received, Cashback</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #DC2626; color: white;">
+            <span class="swatch-badge">- PKR</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Outgoing / Debit</div>
+            <div class="swatch-hex">#DC2626</div>
+            <div class="swatch-role">POS purchases, utility bills, fees</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #D97706; color: white;">
+            <span class="swatch-badge">HOLD</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Pending / Warning</div>
+            <div class="swatch-hex">#D97706</div>
+            <div class="swatch-role">Clearing cheque, limit warning</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #2563EB; color: white;">
+            <span class="swatch-badge">INFO</span>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Info / Security</div>
+            <div class="swatch-hex">#2563EB</div>
+            <div class="swatch-role">NADRA OTP, 3DS authentication</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-footer">
+      <span>Apex Mobile Banking · Design System & Visual Tokens</span>
+      <span>Color Specification & Accessibility Matrix</span>
+      <span>Page 2 of 5</span>
+    </div>
+  </div>
+
+  <!-- PAGE 3: GRADIENTS & REALISTIC BANK CARDS -->
+  <div class="page">
+    <div>
+      <div class="doc-header">
+        <div class="brand-logo-badge">
+          <div class="brand-mark">▲</div>
+          <div class="brand-title">FINANCIAL GRADIENTS & CARD TIERS</div>
+        </div>
+        <div class="doc-meta">
+          <div><strong>Section 03:</strong> Mesh Gradients & Physical/Virtual Cards</div>
+          <div><strong>Typography:</strong> Inter Tabular Figures</div>
+        </div>
+      </div>
+
+      <p class="section-desc">
+        Banking card gradients are engineered with subtle lighting angles (135°) to simulate matte titanium, embossed gold foil, and deep emerald vault textures. Overly saturated or rainbow neon gradients are strictly rejected to maintain institutional credibility.
+      </p>
+
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <!-- Card 1 -->
+        <div>
+          <div class="bank-card bg-titanium">
+            <div class="card-top">
+              <span class="card-bank-name">▲ APEX TITANIUM</span>
+              <span class="card-tier-label">DEBIT · 1LINK</span>
+            </div>
+            <div>
+              <div class="card-chip"></div>
+              <div class="card-number tnum">•••• •••• •••• 4829</div>
+            </div>
+            <div class="card-bottom">
+              <span class="card-holder">HAMZA TARIQ</span>
+              <span class="card-expiry tnum">09/29</span>
+            </div>
+          </div>
+          <div style="margin-top: 8px; font-size: 8pt; color: #475569;">
+            <strong>Everyday Checking Tier:</strong> LinearGradient <span class="font-sample-cell">['#0F172A', '#1E293B', '#0B1120']</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div>
+          <div class="bank-card bg-vault-gold">
+            <div class="card-top">
+              <span class="card-bank-name">▲ APEX VAULT GOLD</span>
+              <span class="card-tier-label" style="background: rgba(245,158,11,0.3); color: #FDE68A;">WEALTH TIER</span>
+            </div>
+            <div>
+              <div class="card-chip" style="background: linear-gradient(135deg, #FFF 0%, #F59E0B 100%);"></div>
+              <div class="card-number tnum">•••• •••• •••• 8831</div>
+            </div>
+            <div class="card-bottom">
+              <span class="card-holder">ZAINAB AHMED</span>
+              <span class="card-expiry tnum">12/30</span>
+            </div>
+          </div>
+          <div style="margin-top: 8px; font-size: 8pt; color: #475569;">
+            <strong>Wealth & Priority Tier:</strong> LinearGradient <span class="font-sample-cell">['#1C1917', '#451A03', '#78350F']</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <!-- Card 3 -->
+        <div>
+          <div class="bank-card bg-emerald-vault">
+            <div class="card-top">
+              <span class="card-bank-name">▲ APEX SAVINGS POT</span>
+              <span class="card-tier-label" style="background: rgba(16,185,129,0.3); color: #A7F3D0;">VAULT LOCKER</span>
+            </div>
+            <div>
+              <div class="card-chip" style="background: linear-gradient(135deg, #A7F3D0 0%, #059669 100%);"></div>
+              <div class="card-number tnum">PK72 APEX 0092 1042</div>
+            </div>
+            <div class="card-bottom">
+              <span class="card-holder">CAR EXPEDITION 2027</span>
+              <span class="card-expiry tnum">TARGET: ₨ 2.5M</span>
+            </div>
+          </div>
+          <div style="margin-top: 8px; font-size: 8pt; color: #475569;">
+            <strong>Savings & Growth Vault:</strong> LinearGradient <span class="font-sample-cell">['#064E3B', '#065F46', '#022C22']</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div>
+          <div class="bank-card bg-platinum">
+            <div class="card-top">
+              <span class="card-bank-name">▲ APEX EXECUTIVE</span>
+              <span class="card-tier-label" style="background: rgba(255,255,255,0.25);">CORPORATE</span>
+            </div>
+            <div>
+              <div class="card-chip" style="background: linear-gradient(135deg, #E2E8F0 0%, #64748B 100%);"></div>
+              <div class="card-number tnum">•••• •••• •••• 9920</div>
+            </div>
+            <div class="card-bottom">
+              <span class="card-holder">CORP DISBURSEMENT</span>
+              <span class="card-expiry tnum">04/28</span>
+            </div>
+          </div>
+          <div style="margin-top: 8px; font-size: 8pt; color: #475569;">
+            <strong>Corporate & Commercial:</strong> LinearGradient <span class="font-sample-cell">['#1E293B', '#334155', '#475569']</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Expo LinearGradient Code Implementation</h2>
+      <div class="code-box">
+<span class="code-keyword">import</span> { LinearGradient } <span class="code-keyword">from</span> <span class="code-string">'expo-linear-gradient'</span>;
+<span class="code-keyword">import</span> { View, Text, StyleSheet } <span class="code-keyword">from</span> <span class="code-string">'react-native'</span>;
+
+<span class="code-keyword">export const</span> <span class="code-prop">DebitCard</span> = ({ tier = <span class="code-string">'titanium'</span>, pan, name, expiry }) =&gt; (
+  &lt;<span class="code-keyword">LinearGradient</span>
+    colors={[<span class="code-string">'#0F172A'</span>, <span class="code-string">'#1E293B'</span>, <span class="code-string">'#0B1120'</span>]}
+    start={{ x: 0, y: 0 }}
+    end={{ x: 1, y: 1 }}
+    style={styles.cardContainer}
+  &gt;
+    &lt;<span class="code-keyword">View</span> style={styles.topRow}&gt;
+      &lt;<span class="code-keyword">Text</span> style={styles.bankTitle}&gt;▲ APEX TITANIUM&lt;/<span class="code-keyword">Text</span>&gt;
+      &lt;<span class="code-keyword">Text</span> style={styles.badge}&gt;DEBIT&lt;/<span class="code-keyword">Text</span>&gt;
+    &lt;/<span class="code-keyword">View</span>&gt;
+    &lt;<span class="code-keyword">Text</span> style={[styles.panNumber, { fontVariant: [<span class="code-string">'tabular-nums'</span>] }]}&gt;{pan}&lt;/<span class="code-keyword">Text</span>&gt;
+    &lt;<span class="code-keyword">View</span> style={styles.bottomRow}&gt;
+      &lt;<span class="code-keyword">Text</span> style={styles.name}&gt;{name}&lt;/<span class="code-keyword">Text</span>&gt;
+      &lt;<span class="code-keyword">Text</span> style={[styles.expiry, { fontVariant: [<span class="code-string">'tabular-nums'</span>] }]}&gt;{expiry}&lt;/<span class="code-keyword">Text</span>&gt;
+    &lt;/<span class="code-keyword">View</span>&gt;
+  &lt;/<span class="code-keyword">LinearGradient</span>&gt;
+);
+      </div>
+    </div>
+
+    <div class="doc-footer">
+      <span>Apex Mobile Banking · Design System & Visual Tokens</span>
+      <span>Card Gradients & Physical/Virtual Tiers</span>
+      <span>Page 3 of 5</span>
+    </div>
+  </div>
+
+  <!-- PAGE 4: TYPOGRAPHY SYSTEM (INTER UNIFIED) -->
+  <div class="page">
+    <div>
+      <div class="doc-header">
+        <div class="brand-logo-badge">
+          <div class="brand-mark">▲</div>
+          <div class="brand-title">UNIFIED INTER TYPOGRAPHY SYSTEM</div>
+        </div>
+        <div class="doc-meta">
+          <div><strong>Section 04:</strong> Single Font Family · Inter Hierarchy</div>
+          <div><strong>OpenType Feature:</strong> font-variant-numeric: tabular-nums</div>
+        </div>
+      </div>
+
+      <div style="background: #F1F5F9; border-left: 4px solid #1E3A8A; padding: 12px 14px; border-radius: 6px; margin-bottom: 16px;">
+        <strong style="color: #0F172A; font-size: 9pt;">Single Font Family with Native Tabular Figures:</strong>
+        <p style="font-size: 8.5pt; color: #475569; margin-top: 2px;">
+          By standardizing 100% of the UI on <strong>Inter</strong> and activating OpenType tabular figures (<code class="tnum">tnum</code>), the application gets uniform typographic harmony across headings, body text, buttons, and monetary amounts—with zero layout shift or extra font downloads.
+        </p>
+      </div>
+
+      <h2 class="section-title">Inter Hierarchy & Weight Scale</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Weight & Style</th>
+            <th>Size / LineHeight</th>
+            <th>Visual Preview (Inter Only)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Balance Hero</strong></td>
+            <td>Inter Bold (700)</td>
+            <td>34pt / 40pt</td>
+            <td><span class="tnum" style="font-size: 16pt; font-weight: 700; color: #0F172A;">₨ 1,849,250.00</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen Title 1</strong></td>
+            <td>Inter ExtraBold (800)</td>
+            <td>26pt / 32pt</td>
+            <td><span style="font-size: 14pt; font-weight: 800; color: #0F172A; letter-spacing: -0.5px;">Send Money (Raast)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Section Header 2</strong></td>
+            <td>Inter Bold (700)</td>
+            <td>20pt / 26pt</td>
+            <td><span style="font-size: 12pt; font-weight: 700; color: #0F172A;">Recent Transactions</span></td>
+          </tr>
+          <tr>
+            <td><strong>Card Headline</strong></td>
+            <td>Inter SemiBold (600)</td>
+            <td>17pt / 22pt</td>
+            <td><span style="font-size: 10.5pt; font-weight: 600; color: #0F172A;">Al-Fatah Supermarket</span></td>
+          </tr>
+          <tr>
+            <td><strong>Body Large / Input</strong></td>
+            <td>Inter Medium (500)</td>
+            <td>16pt / 24pt</td>
+            <td><span style="font-size: 10pt; font-weight: 500; color: #334155;">Enter recipient CNIC or mobile number</span></td>
+          </tr>
+          <tr>
+            <td><strong>Body Regular</strong></td>
+            <td>Inter Regular (400)</td>
+            <td>14pt / 20pt</td>
+            <td><span style="font-size: 9pt; font-weight: 400; color: #475569;">Instant transfer verified via NADRA bio-rails.</span></td>
+          </tr>
+          <tr>
+            <td><strong>Caption / Micro</strong></td>
+            <td>Inter SemiBold (600)</td>
+            <td>11pt / 14pt</td>
+            <td><span class="badge-pill badge-primary">FEE: ₨ 0.00 · VERIFIED</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title">Live Transaction Ledger Preview (Inter Tabular Decimals)</h2>
+      <div class="card-box" style="margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #E2E8F0;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 34px; height: 34px; border-radius: 8px; background: #D1FAE5; display: flex; align-items: center; justify-content: center; color: #065F46; font-weight: 800;">↓</div>
+            <div>
+              <div style="font-weight: 700; font-size: 9pt; color: #0F172A;">Monthly Payroll Credit</div>
+              <div style="font-size: 7.5pt; color: #64748B;">Systems Ltd · Raast P2P · Today, 09:30 AM</div>
+            </div>
+          </div>
+          <div class="tnum" style="font-size: 11pt; font-weight: 700; color: #059669; text-align: right;">
+            + ₨ 350,000.00
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #E2E8F0;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 34px; height: 34px; border-radius: 8px; background: #FEE2E2; display: flex; align-items: center; justify-content: center; color: #991B1B; font-weight: 800;">↑</div>
+            <div>
+              <div style="font-weight: 700; font-size: 9pt; color: #0F172A;">LESCO Electricity Bill</div>
+              <div style="font-size: 7.5pt; color: #64748B;">Consumer # 09281048194 · Paid</div>
+            </div>
+          </div>
+          <div class="tnum" style="font-size: 11pt; font-weight: 700; color: #DC2626; text-align: right;">
+            - ₨  18,450.00
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 34px; height: 34px; border-radius: 8px; background: #FEF3C7; display: flex; align-items: center; justify-content: center; color: #92400E; font-weight: 800;">⏳</div>
+            <div>
+              <div style="font-weight: 700; font-size: 9pt; color: #0F172A;">Interbank Transfer (IBFT)</div>
+              <div style="font-size: 7.5pt; color: #64748B;">Meezan Bank · Settlement in Progress</div>
+            </div>
+          </div>
+          <div class="tnum" style="font-size: 11pt; font-weight: 700; color: #D97706; text-align: right;">
+            - ₨  50,000.00
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-footer">
+      <span>Apex Mobile Banking · Design System & Visual Tokens</span>
+      <span>Inter Single-Family Hierarchy & Tabular Precision</span>
+      <span>Page 4 of 5</span>
+    </div>
+  </div>
+
+  <!-- PAGE 5: SPATIAL SYSTEM, ERGONOMICS & PRE-DELIVERY QA -->
+  <div class="page">
+    <div>
+      <div class="doc-header">
+        <div class="brand-logo-badge">
+          <div class="brand-mark">▲</div>
+          <div class="brand-title">SPATIAL RHYTHM & PRE-DELIVERY QA</div>
+        </div>
+        <div class="doc-meta">
+          <div><strong>Section 05:</strong> Ergonomics, Touch Targets & Production QA</div>
+          <div><strong>Framework:</strong> 8-Point Spatial Grid · React Native Safe Areas</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 16px;">
+        <div>
+          <h2 class="section-title">8-Point Spatial Rhythm</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Token</th><th>Size</th><th>Usage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="font-sample-cell">space-1</span></td><td>4dp</td><td>Micro badge gap, hairline padding</td></tr>
+              <tr><td><span class="font-sample-cell">space-2</span></td><td>8dp</td><td>Icon-to-text gap, compact chips</td></tr>
+              <tr><td><span class="font-sample-cell">space-4</span></td><td>16dp</td><td>Default screen gutter, card insets</td></tr>
+              <tr><td><span class="font-sample-cell">space-6</span></td><td>24dp</td><td>Section separation, hero cards</td></tr>
+              <tr><td><span class="font-sample-cell">space-8</span></td><td>32dp</td><td>Major functional blocks</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h2 class="section-title">Corner Radii Tokens</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Token</th><th>Radius</th><th>Applied Primitives</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="font-sample-cell">radius-sm</span></td><td>6dp</td><td>Status tags, filter chips</td></tr>
+              <tr><td><span class="font-sample-cell">radius-md</span></td><td>10dp</td><td>Text inputs, secondary action buttons</td></tr>
+              <tr><td><span class="font-sample-cell">radius-lg</span></td><td>16dp</td><td>Transaction cards, list items</td></tr>
+              <tr><td><span class="font-sample-cell">radius-xl</span></td><td>24dp</td><td>Debit cards, bottom sheets, modals</td></tr>
+              <tr><td><span class="font-sample-cell">radius-full</span></td><td>9999dp</td><td>Primary CTA pill buttons, avatars</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 class="section-title">Mobile Ergonomics (Strict Banking Guardrails)</h2>
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <div class="card-box" style="border-top: 3px solid #059669;">
+          <div style="font-weight: 700; font-size: 9pt; color: #0F172A; margin-bottom: 4px;">Touch Target Compliance</div>
+          <p style="font-size: 8pt; color: #475569; line-height: 1.4;">
+            Every interactive touchpoint satisfies ≥ 44×44pt (iOS) / ≥ 48×48dp (Android). Small icons expand their hitbox via <code>hitSlop</code> to eliminate tap misfires during urgent transfers.
+          </p>
+        </div>
+        <div class="card-box" style="border-top: 3px solid #2563EB;">
+          <div style="font-weight: 700; font-size: 9pt; color: #0F172A; margin-bottom: 4px;">Dynamic Safe Areas</div>
+          <p style="font-size: 8pt; color: #475569; line-height: 1.4;">
+            Sticky action buttons and bottom tab bars respect device safe area insets (iOS home indicator clearance and Android gesture navigation bar).
+          </p>
+        </div>
+        <div class="card-box" style="border-top: 3px solid #F59E0B;">
+          <div style="font-weight: 700; font-size: 9pt; color: #0F172A; margin-bottom: 4px;">Zero Emoji Icons</div>
+          <p style="font-size: 8pt; color: #475569; line-height: 1.4;">
+            No emojis (e.g. 💳, 💰, 🔒) are permitted in production controls. Vector icons (Lucide / @expo/vector-icons) ensure exact stroke weight (1.75px) across light and dark modes.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Canonical Pre-Delivery QA Checklist</h2>
+      <div class="card-box" style="background: #F8FAFC;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 8pt; color: #334155;">
+          <div>☑ <strong>Single Font Inter:</strong> 100% of text and numbers use Inter with tabular nums.</div>
+          <div>☑ <strong>Contrast Audit:</strong> ≥ 4.5:1 text contrast verified in both light & dark themes.</div>
+          <div>☑ <strong>Haptic Feedback:</strong> ImpactFeedback applied to PIN keys & swipe-to-send.</div>
+          <div>☑ <strong>Currency Formatting:</strong> Formatted with explicit thousand commas (₨ 1,250.00).</div>
+          <div>☑ <strong>No Layout Jitter:</strong> Active button press uses opacity/scale, never margin shifts.</div>
+          <div>☑ <strong>Security Scrim:</strong> Modal backdrop blur preserves foreground readability.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-footer">
+      <span>Apex Mobile Banking · Design System & Visual Tokens</span>
+      <span>Spatial Ergonomics & Production Checklist</span>
+      <span>Page 5 of 5</span>
+    </div>
+  </div>
+
+</body>
+</html>
