@@ -10,7 +10,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { CreditCard, ShieldCheck, Zap } from 'lucide-react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop, Polygon } from 'react-native-svg';
-import { colors, radius, spacing } from '@/theme';
 
 interface WelcomeScreenProps {
   partnerBankName?: string;
@@ -40,15 +39,15 @@ export function WelcomeScreen({
             <RadialGradient
               id="ambientGlow"
               cx="50%"
-              cy="16%"
-              rx="60%"
-              ry="26%"
+              cy="20%"
+              rx="65%"
+              ry="28%"
               fx="50%"
-              fy="16%"
+              fy="20%"
               gradientUnits="userSpaceOnUse"
             >
-              <Stop offset="0%" stopColor="#F59E0B" stopOpacity="0.28" />
-              <Stop offset="45%" stopColor="#F59E0B" stopOpacity="0.08" />
+              <Stop offset="0%" stopColor="#F59E0B" stopOpacity="0.32" />
+              <Stop offset="45%" stopColor="#F59E0B" stopOpacity="0.10" />
               <Stop offset="85%" stopColor="#080D1A" stopOpacity="0.0" />
             </RadialGradient>
           </Defs>
@@ -58,14 +57,14 @@ export function WelcomeScreen({
 
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.container}>
-          {/* Header Branding */}
+          {/* Header Branding with generous top spacing */}
           <View style={styles.brandSection}>
-            {/* Specular Aura Logo Badge */}
+            {/* Prominent Specular Aura Logo Badge */}
             <View style={styles.logoBadgeContainer}>
               <View style={styles.logoBadge}>
-                <Svg width={28} height={28} viewBox="0 0 24 24">
-                  <Polygon points="12,3 22,20 2,20" fill="#F59E0B" />
-                </Svg>
+                  <Svg width={36} height={36} viewBox="0 0 24 24">
+                    <Polygon points="12,3 22,20 2,20" fill="#F59E0B" />
+                  </Svg>
               </View>
             </View>
 
@@ -75,12 +74,12 @@ export function WelcomeScreen({
             </Text>
           </View>
 
-          {/* Value Propositions Cards */}
+          {/* Value Propositions Cards with increased height and typography */}
           <View style={styles.cardsSection}>
             {/* Card 1: Instant Raast */}
             <View style={styles.featureCard}>
               <View style={[styles.iconBox, styles.iconBoxAmber]}>
-                <Zap size={18} color="#F59E0B" strokeWidth={2.4} />
+                <Zap size={22} color="#F59E0B" strokeWidth={2.4} />
               </View>
               <View style={styles.cardTextCol}>
                 <Text style={styles.cardTitle}>Instant Raast P2P Rails</Text>
@@ -93,7 +92,7 @@ export function WelcomeScreen({
             {/* Card 2: NADRA Biometric */}
             <View style={styles.featureCard}>
               <View style={[styles.iconBox, styles.iconBoxEmerald]}>
-                <ShieldCheck size={18} color="#10B981" strokeWidth={2.4} />
+                <ShieldCheck size={22} color="#10B981" strokeWidth={2.4} />
               </View>
               <View style={styles.cardTextCol}>
                 <Text style={styles.cardTitle}>NADRA Biometric Onboarding</Text>
@@ -106,7 +105,7 @@ export function WelcomeScreen({
             {/* Card 3: Debit Card Controls */}
             <View style={styles.featureCard}>
               <View style={[styles.iconBox, styles.iconBoxCyan]}>
-                <CreditCard size={18} color="#38BDF8" strokeWidth={2.4} />
+                <CreditCard size={22} color="#38BDF8" strokeWidth={2.4} />
               </View>
               <View style={styles.cardTextCol}>
                 <Text style={styles.cardTitle}>Debit Card Controls</Text>
@@ -164,69 +163,69 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    paddingHorizontal: 22,
-    paddingTop: 18,
+    paddingHorizontal: 20,
+    paddingTop: 12,
     paddingBottom: 16,
     justifyContent: 'space-between',
   },
   brandSection: {
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 24, // Generous top spacing from dynamic island
   },
   logoBadgeContainer: {
-    marginBottom: 18,
+    marginBottom: 20,
     shadowColor: '#F59E0B',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.55,
-    shadowRadius: 24,
-    elevation: 10,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.65,
+    shadowRadius: 30,
+    elevation: 12,
   },
   logoBadge: {
-    width: 68,
-    height: 68,
-    borderRadius: 20,
-    backgroundColor: 'rgba(28, 22, 16, 0.88)',
-    borderWidth: 1.5,
-    borderColor: 'rgba(245, 158, 11, 0.75)',
+    width: 82, // Increased logo size
+    height: 82,
+    borderRadius: 24,
+    backgroundColor: 'rgba(28, 22, 16, 0.90)',
+    borderWidth: 1.8,
+    borderColor: 'rgba(245, 158, 11, 0.85)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandTitle: {
-    fontSize: 24,
-    lineHeight: 28,
+    fontSize: 27, // Increased title size
+    lineHeight: 33,
     fontWeight: '900',
     color: '#FFFFFF',
-    letterSpacing: 0.3,
+    letterSpacing: 0.4,
     textAlign: 'center',
   },
   brandSubtitle: {
-    fontSize: 13.5,
-    lineHeight: 19,
+    fontSize: 15, // Increased desc size
+    lineHeight: 21,
     fontWeight: '500',
     color: '#94A3B8',
     textAlign: 'center',
-    marginTop: 6,
-    paddingHorizontal: 16,
+    marginTop: 8,
+    paddingHorizontal: 12,
   },
   cardsSection: {
-    gap: 11,
-    marginVertical: 18,
+    gap: 12,
+    marginVertical: 14,
   },
   featureCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    backgroundColor: 'rgba(16, 26, 46, 0.82)',
+    gap: 15,
+    backgroundColor: 'rgba(16, 26, 46, 0.85)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 14,
-    paddingVertical: 13,
-    paddingHorizontal: 14,
+    borderRadius: 16,
+    paddingVertical: 16, // Increased card height
+    paddingHorizontal: 16,
   },
   iconBox: {
-    width: 42,
-    height: 42,
-    borderRadius: 10,
+    width: 46, // Increased icon box
+    height: 46,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -248,34 +247,34 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   cardTitle: {
-    fontSize: 14.5,
-    lineHeight: 18,
+    fontSize: 16, // Increased card title
+    lineHeight: 20,
     fontWeight: '700',
     color: '#FFFFFF',
   },
   cardSubtitle: {
-    fontSize: 12,
-    lineHeight: 16,
+    fontSize: 13, // Increased card subtitle
+    lineHeight: 17,
     fontWeight: '400',
     color: '#94A3B8',
-    marginTop: 2,
+    marginTop: 3,
   },
   actionSection: {
     alignItems: 'center',
     width: '100%',
-    paddingBottom: 4,
+    paddingBottom: 2,
   },
   primaryButton: {
     width: '100%',
-    height: 52,
+    height: 54, // Full CTA height
     backgroundColor: '#F59E0B',
-    borderRadius: 14,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#F59E0B',
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.48,
-    shadowRadius: 18,
+    shadowOpacity: 0.50,
+    shadowRadius: 20,
     elevation: 8,
   },
   primaryButtonPressed: {
@@ -283,17 +282,17 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.99 }],
   },
   primaryButtonText: {
-    fontSize: 14.5,
-    fontWeight: '800',
+    fontSize: 15,
+    fontWeight: '900',
     color: '#090E17',
     letterSpacing: 0.6,
   },
   loginRow: {
-    paddingVertical: 12,
+    paddingVertical: 14,
     alignItems: 'center',
   },
   loginTextRegular: {
-    fontSize: 13,
+    fontSize: 14.5, // Increased already have account text
     color: '#CBD5E1',
     fontWeight: '500',
   },
@@ -303,9 +302,9 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   regulatoryText: {
-    fontSize: 10.5,
-    lineHeight: 15,
-    color: '#64748B',
+    fontSize: 11.8, // Increased Banking services text
+    lineHeight: 17,
+    color: '#718096',
     textAlign: 'center',
     marginTop: 4,
   },

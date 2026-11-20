@@ -77,6 +77,7 @@ These come before speed, style, or convenience. If a change would break one, sto
 
 ## Conventions
 
+- **UI & Design Prompts:** Whenever working on UI, UX, screens, frontend styling, or components, **`ui-ux-pro-max`** and **`expo-ui`** skills **MUST** be loaded and applied alongside `expo-design-system`.
 - TypeScript strict mode everywhere. No `any` in domain code.
 - Backend module shape: `x.controller.ts`, `x.service.ts`, `x.repository.ts`, `dto/`, `events/`, `x.module.ts`.
 - Mobile: routes in `src/app/` only; logic lives in `src/features/<feature>/` (`api/`, `components/`, `hooks/`, `schemas.ts`).

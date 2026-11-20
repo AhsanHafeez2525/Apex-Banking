@@ -35,7 +35,18 @@ Skills provide procedural runbooks, design guidelines, and framework best practi
 
 ---
 
-## 3. Directory Structure
+## 3. Mandatory UI & Design Prompt Rules
+
+Whenever a user request, prompt, or task involves **UI, UX, frontend design, screen layout, mobile components, or styling**:
+
+1. **`ui-ux-pro-max`** (`.agents/skills/ui-ux-pro-max/SKILL.md`) **MUST** be loaded and applied for design intelligence, Fintech color palettes, typography scales, 4-point spacing grids, and pixel-perfect visual fidelity.
+2. **`expo-ui`** (`.agents/skills/expo-ui/SKILL.md`) **MUST** be loaded and applied when building or modifying screens, bottom sheets, native primitives, pickers, toggles, and form controls.
+3. Combine with **`expo-design-system`** for design token contracts and anti-slop guidelines.
+4. Always reference and mirror the visual specifications in `docs/design/` (ambient gradients, glow, corner radii, typography hierarchy, and spacing).
+
+---
+
+## 4. Directory Structure
 
 ```text
 .
@@ -46,6 +57,8 @@ Skills provide procedural runbooks, design guidelines, and framework best practi
 │   │   ├── senior-backend.md
 │   │   ├── senior-qa.md
 │   │   └── senior-devops.md
+│   ├── rules/                  # Workspace enforcement rules
+│   │   └── ui-prompts.md       # Mandatory UI skill loading rule
 │   └── skills/                 # On-demand runbooks & procedural knowledge
 │       ├── expo-design-system/
 │       │   └── SKILL.md
@@ -65,6 +78,7 @@ Skills provide procedural runbooks, design guidelines, and framework best practi
 │           └── SKILL.md
 ├── .claude/                    # Symlinks for Claude Code & Cursor compatibility
 │   ├── agents -> ../.agents/agents
+│   ├── rules -> ../.agents/rules
 │   └── skills -> ../.agents/skills
 ├── AGENTS.md                   # This registry & guide
 └── CLAUDE.md                   # Core project instructions & banking rules
