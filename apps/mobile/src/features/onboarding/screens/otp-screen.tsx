@@ -1,0 +1,320 @@
+import React, { useEffect } from 'react';
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { ArrowLeft, CheckCircle2, RefreshCw } from 'lucide-react-native';
+import { colors, radius, spacing, typography } from '@/theme';
+import { StepBadge } from '../components/step-badge';
+import { OtpInput } from '../components/otp-input';
+import { CountdownText } from '../components/countdown-text';
+import { maskPhoneNumber, useOtpFlow } from '../hooks/use-otp-flow';
+
+export function OtpScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams<{ phone?: string }>();
+  const phone = params.phone || '3001234567';
+
+  const {
+    state,
+    session,
+    otpCode,
+    errorMessage,
+    setOtpCode,
+    requestOtp,
+    resendOtp,
+    verifyOtp,
+  } = useOtpFlow(phone);
+
+  useEffect(() => {
+    // Start initial session
+    requestOtp(phone);
+  }, [phone]);
+
+  useEffect(() => {
+    if (state === 'locked') {
+      router.replace('/(onboarding)/otp-locked' as any);
+    }
+  }, [state, router]);
+
+  const handleComplete = async (code: string) => {
+    const success = await verifyOtp(code);
+    if (success) {
+      // Mock navigation to Next step (Phase 1 Screen 04: CNIC Scan)
+      router.push('/(onboarding)/phone' as any);
+    }
+  };
+
+  const handleResend = async () => {
+    if (session.resendCooldownSeconds > 0) return;
+    await resendOtp();
+  };
+
+  const handleChangeNumber = () => {
+    router.back();
+  };
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar style="light" />
+
+      <KeyboardAvoidingView
+        style={styles.keyboardAvoid}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+        >
+          {/* Top Bar Navigation */}
+          <View style={styles.navBar}>
+            <Pressable
+              onPress={() => router.back()}
+              style={styles.backButton}
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              hitSlop={8}
+            >
+              <ArrowLeft size={18} color={colors.textPrimary} />
+            </Pressable>
+
+            <StepBadge step={2} totalSteps={5} label="Verify Mobile" />
+          </View>
+
+          {/* Heading */}
+          <View style={styles.headingSection}>
+            <Text style={styles.title}>Verify Your Mobile</Text>
+            <Text style={styles.subtitle}>
+              Enter 6-digit code sent to{' '}
+              <Text style={styles.phoneHighlight}>
+                {maskPhoneNumber(phone)}
+              </Text>{' '}
+              ·{' '}
+              <Text
+                style={styles.changeLink}
+                onPress={handleChangeNumber}
+                accessibilityRole="button"
+              >
+                Change
+              </Text>
+            </Text>
+          </View>
+
+          {/* 6-Digit OTP Cells */}
+          <OtpInput
+            value={otpCode}
+            onChangeCode={setOtpCode}
+            onComplete={handleComplete}
+            error={errorMessage}
+            disabled={state === 'verifying'}
+          />
+
+          {/* Timer & Attempts Left */}
+          <View style={styles.metaRow}>
+            <CountdownText
+              secondsRemaining={session.expiresInSeconds}
+              prefix="Expires in"
+              warningThresholdSeconds={30}
+            />
+
+            <Text style={styles.attemptsText}>
+              {session.attemptsRemaining}{' '}
+              {session.attemptsRemaining === 1 ? 'attempt' : 'attempts'} remaining
+            </Text>
+          </View>
+
+          {/* Resend Action */}
+          <View style={styles.resendContainer}>
+            {session.resendCooldownSeconds > 0 ? (
+              <Text style={styles.resendCooldownText}>
+                Resend code in {session.resendCooldownSeconds}s
+              </Text>
+            ) : (
+              <Pressable
+                onPress={handleResend}
+                style={styles.resendBtn}
+                accessibilityRole="button"
+                accessibilityLabel="Resend verification code"
+              >
+                <RefreshCw size={13} color={colors.accentCyan} />
+                <Text style={styles.resendBtnText}>Resend code</Text>
+              </Pressable>
+            )}
+          </View>
+
+          {/* Autofill & Security Policy Card (DI-02, DI-05) */}
+          <View style={styles.securityCard}>
+            <View style={styles.securityHeader}>
+              <CheckCircle2 size={14} color={colors.success} />
+              <Text style={styles.autofillText}>
+                iOS oneTimeCode & Android SMS Retriever autofill enabled
+              </Text>
+            </View>
+
+            <Text style={styles.policyText}>
+              <Text style={styles.policyBold}>Security Rule: </Text>
+              15-min lockout after 3 consecutive failed attempts (ONB-1). Device
+              registered securely.
+            </Text>
+          </View>
+
+          {/* Spacer & Verifying Indicator */}
+          <View style={styles.spacer}>
+            {state === 'verifying' && (
+              <View style={styles.verifyingIndicator}>
+                <ActivityIndicator size="small" color={colors.accentCyan} />
+                <Text style={styles.verifyingText}>Verifying code...</Text>
+              </View>
+            )}
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  keyboardAvoid: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.lg,
+  },
+  navBar: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: spacing.lg,
+  },
+  backButton: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.pill,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headingSection: {
+    marginBottom: spacing.lg,
+  },
+  title: {
+    ...typography.title1,
+    color: colors.foreground,
+  },
+  subtitle: {
+    ...typography.subhead,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
+    lineHeight: 18,
+  },
+  phoneHighlight: {
+    ...typography.tnum,
+    color: colors.foreground,
+    fontWeight: '700',
+  },
+  changeLink: {
+    color: colors.accentGold,
+    fontWeight: '700',
+    textDecorationLine: 'underline',
+  },
+  metaRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginVertical: spacing.sm,
+    paddingHorizontal: spacing.xxs,
+  },
+  attemptsText: {
+    ...typography.footnote,
+    color: colors.accentGold,
+    fontWeight: '700',
+  },
+  resendContainer: {
+    alignItems: 'center',
+    marginVertical: spacing.md,
+  },
+  resendCooldownText: {
+    ...typography.subhead,
+    color: colors.textTertiary,
+  },
+  resendBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.sm,
+  },
+  resendBtnText: {
+    ...typography.subhead,
+    color: colors.accentCyan,
+    fontWeight: '700',
+  },
+  securityCard: {
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    gap: spacing.xs,
+    marginTop: spacing.sm,
+  },
+  securityHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  autofillText: {
+    ...typography.footnote,
+    color: colors.success,
+    fontWeight: '600',
+  },
+  policyText: {
+    ...typography.caption,
+    color: colors.textSecondary,
+    lineHeight: 15,
+  },
+  policyBold: {
+    color: colors.foreground,
+    fontWeight: '700',
+  },
+  spacer: {
+    flex: 1,
+    minHeight: spacing.xxl,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  verifyingIndicator: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    backgroundColor: colors.cardElevated,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.cardBorderElevated,
+  },
+  verifyingText: {
+    ...typography.subhead,
+    color: colors.accentCyan,
+    fontWeight: '600',
+  },
+});
