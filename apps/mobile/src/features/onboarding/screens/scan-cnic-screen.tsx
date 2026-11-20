@@ -148,8 +148,15 @@ export function ScanCnicScreen() {
 
   const handleProceedNext = () => {
     setIsSuccessModalOpen(false);
-    // Proceed forward
-    router.replace('/(auth)/welcome' as any);
+    router.push({
+      pathname: '/(onboarding)/liveness-pin' as any,
+      params: {
+        phone: params.phone || '3001234567',
+        cnic: verificationResult?.citizen?.cnic || cnicCamera.extractedData.cnic,
+        name: verificationResult?.citizen?.fullName || cnicCamera.extractedData.name,
+        iban: verificationResult?.citizen?.iban || 'PK36 SCBL 0000 0011 2345 6702',
+      },
+    });
   };
 
   const getCtaText = () => {
@@ -458,7 +465,7 @@ export function ScanCnicScreen() {
         <View style={styles.modalOverlay}>
           <View style={styles.successModalCard}>
             <View style={styles.successIconBadge}>
-              <ShieldCheck size={36} color="#10B981" />
+              <ShieldCheck size={42} color="#10B981" />
             </View>
 
             <Text style={styles.successTitle}>NADRA Verisys Matched</Text>
@@ -486,13 +493,13 @@ export function ScanCnicScreen() {
               <View style={styles.citizenRow}>
                 <Text style={styles.citizenLabel}>Provisioned IBAN</Text>
                 <Text style={styles.citizenValIban}>
-                  {verificationResult?.citizen?.iban || 'PK36BANK0000001123456702'}
+                  {verificationResult?.citizen?.iban || 'PK36 SCBL 0000 0011 2345 6702'}
                 </Text>
               </View>
             </View>
 
             <Pressable onPress={handleProceedNext} style={styles.proceedBtn}>
-              <Text style={styles.proceedBtnText}>PROCEED TO PIN SETUP →</Text>
+              <Text style={styles.proceedBtnText}>PROCEED TO PIN SETUP</Text>
             </Pressable>
           </View>
         </View>
@@ -855,11 +862,12 @@ const styles = StyleSheet.create({
   successModalCard: {
     backgroundColor: '#0F1A2E',
     borderWidth: 1.5,
-    borderColor: 'rgba(16, 185, 129, 0.4)',
-    borderRadius: 20,
-    padding: 20,
+    borderColor: 'rgba(16, 185, 129, 0.45)',
+    borderRadius: 24,
+    padding: 24,
     alignItems: 'center',
-    gap: 10,
+    gap: 14,
+    width: '100%',
     shadowColor: '#10B981',
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.35,
@@ -867,36 +875,37 @@ const styles = StyleSheet.create({
     elevation: 12,
   },
   successIconBadge: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    backgroundColor: 'rgba(16, 185, 129, 0.15)',
-    borderWidth: 1.5,
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+    backgroundColor: 'rgba(16, 185, 129, 0.16)',
+    borderWidth: 2,
     borderColor: '#10B981',
     alignItems: 'center',
     justifyContent: 'center',
     marginVertical: 4,
   },
   successTitle: {
-    fontSize: 19,
+    fontSize: 23,
     fontWeight: '800',
     color: '#FFFFFF',
     textAlign: 'center',
   },
   successSubtitle: {
-    fontSize: 12,
+    fontSize: 13.5,
     color: '#94A3B8',
     textAlign: 'center',
-    lineHeight: 17,
+    lineHeight: 19,
+    paddingHorizontal: 8,
   },
   citizenProfileCard: {
     width: '100%',
     backgroundColor: 'rgba(20, 32, 54, 0.85)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 12,
-    padding: 12,
-    gap: 8,
+    borderRadius: 14,
+    padding: 16,
+    gap: 12,
     marginVertical: 6,
   },
   citizenRow: {
@@ -905,39 +914,45 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   citizenLabel: {
-    fontSize: 11,
+    fontSize: 13,
     color: '#94A3B8',
+    fontWeight: '600',
   },
   citizenVal: {
-    fontSize: 12,
+    fontSize: 15,
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontWeight: '800',
   },
   citizenValTnum: {
-    fontSize: 12,
+    fontSize: 15,
     color: '#38BDF8',
-    fontWeight: '700',
+    fontWeight: '800',
     ...typography.tnum,
   },
   citizenValIban: {
-    fontSize: 11,
+    fontSize: 13.5,
     color: '#F59E0B',
-    fontWeight: '700',
+    fontWeight: '800',
     ...typography.tnum,
   },
   proceedBtn: {
     width: '100%',
+    height: 56,
     backgroundColor: '#10B981',
-    borderRadius: 12,
-    paddingVertical: 14,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 6,
+    marginTop: 8,
+    shadowColor: '#10B981',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    elevation: 6,
   },
   proceedBtnText: {
     color: '#090E17',
-    fontSize: 13.5,
+    fontSize: 15,
     fontWeight: '900',
-    letterSpacing: 0.5,
+    letterSpacing: 0.6,
   },
 });

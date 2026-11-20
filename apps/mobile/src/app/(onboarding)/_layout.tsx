@@ -15,6 +15,7 @@ export default function OnboardingLayout() {
       <Stack.Screen name="otp" />
       <Stack.Screen name="otp-locked" options={{ gestureEnabled: false }} />
       <Stack.Screen name="scan-cnic" />
+      <Stack.Screen name="liveness-pin" />
     </Stack>
   );
 }

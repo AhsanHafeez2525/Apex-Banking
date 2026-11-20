@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, radius, spacing, typography } from '@/theme';
 
 interface StepBadgeProps {
-  step: number;
+  step: number | string;
   totalSteps?: number;
   label?: string;
   variant?: 'primary' | 'gold' | 'warning';

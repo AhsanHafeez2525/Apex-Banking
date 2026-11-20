@@ -7,3 +7,4 @@ export * from './components/biometric-button';
 export * from './screens/login-screen';
 export * from './screens/forgot-password-screen';
 export * from './screens/change-password-screen';
+export * from './screens/biometric-lock-screen';
