@@ -208,7 +208,7 @@ export function LoginScreen() {
                 accessibilityLabel="Sign in with mobile number"
               >
                 <Smartphone
-                  size={14}
+                  size={16}
                   color={authMode === 'phone' ? colors.foreground : colors.textSecondary}
                 />
                 <Text
@@ -228,7 +228,7 @@ export function LoginScreen() {
                 accessibilityLabel="Sign in with CNIC number"
               >
                 <User
-                  size={14}
+                  size={16}
                   color={authMode === 'cnic' ? colors.foreground : colors.textSecondary}
                 />
                 <Text
@@ -462,20 +462,20 @@ const styles = StyleSheet.create({
   toggleRow: {
     flexDirection: 'row',
     backgroundColor: 'rgba(20, 32, 54, 0.60)',
-    borderRadius: radius.md,
-    padding: 3,
+    borderRadius: 12,
+    padding: 4,
     marginBottom: spacing.md,
     borderWidth: 1,
     borderColor: colors.cardBorder,
   },
   toggleTab: {
     flex: 1,
+    height: 44,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 8,
-    borderRadius: radius.sm,
+    gap: 8,
+    borderRadius: 9,
   },
   toggleTabActive: {
     backgroundColor: 'rgba(28, 44, 74, 0.95)',
@@ -486,7 +486,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   toggleTabText: {
-    fontSize: 12,
+    fontSize: 13.5,
     fontWeight: '600',
     color: colors.textSecondary,
   },

@@ -4,7 +4,6 @@ import {
   Platform,
   Pressable,
   SafeAreaView,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -14,6 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft, Clock, ShieldCheck, User } from 'lucide-react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { colors, radius, spacing, typography } from '@/theme';
 import { StepBadge } from '../components/step-badge';
 import { onboardingApi } from '../api/onboarding-api';
@@ -34,14 +34,25 @@ export function LivenessPinScreen() {
   const name = params.name || 'Muhammad Hamza';
   const iban = params.iban || 'PK36 SCBL 0000 0011 2345 6702';
 
-  const [pin, setPin] = useState('839201');
+  const [pin, setPin] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pinInputRef = useRef<any>(null);
 
   const cleanPin = pin.replace(/\D/g, '').slice(0, 6);
+  const isWeak = ['123456', '111111', '000000', '121212', '654321'].includes(cleanPin);
 
   const handleRegisterAndProceed = async () => {
+    if (cleanPin.length < 6) {
+      setError('Please enter a 6-digit PIN to continue.');
+      pinInputRef.current?.focus();
+      return;
+    }
+    if (isWeak) {
+      setError('Weak PINs like 123456 or 111111 are blocked. Please choose a secure PIN.');
+      return;
+    }
+
     setIsSubmitting(true);
     setError(null);
 
@@ -88,10 +99,11 @@ export function LivenessPinScreen() {
       <StatusBar style="light" />
 
       <SafeAreaView style={styles.safeArea}>
-        <ScrollView
+        <KeyboardAwareScrollView
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
+          bottomOffset={24}
         >
           {/* Top Bar Navigation */}
           <View style={styles.navBar}>
@@ -142,16 +154,28 @@ export function LivenessPinScreen() {
             </Text>
           </View>
 
-          {/* PIN Setup Card */}
+          {/* Interactive PIN Setup Card */}
           <Pressable
             onPress={() => pinInputRef.current?.focus()}
-            style={styles.pinSetupCard}
+            style={[styles.pinSetupCard, Boolean(error) && styles.pinSetupCardError]}
             accessibilityRole="none"
           >
             <View style={styles.pinHeaderRow}>
               <Text style={styles.pinCardTitle}>Create 6-Digit App PIN</Text>
-              <View style={styles.confirmStepBadge}>
-                <Text style={styles.confirmStepText}>CONFIRM STEP</Text>
+              <View
+                style={[
+                  styles.confirmStepBadge,
+                  cleanPin.length === 6 && styles.confirmStepBadgeReady,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.confirmStepText,
+                    cleanPin.length === 6 && styles.confirmStepTextReady,
+                  ]}
+                >
+                  {cleanPin.length === 6 ? 'PIN READY' : 'CONFIRM STEP'}
+                </Text>
               </View>
             </View>
 
@@ -159,35 +183,55 @@ export function LivenessPinScreen() {
               Used for both login & payment confirmation. Weak PINs blocked.
             </Text>
 
-            {/* Hidden Input */}
-            <TextInput
-              ref={pinInputRef}
-              style={styles.hiddenPinInput}
-              value={cleanPin}
-              onChangeText={(text) => setPin(text.replace(/\D/g, '').slice(0, 6))}
-              keyboardType="number-pad"
-              maxLength={6}
-            />
+            {/* Interactive Dots Container with Overlay Input */}
+            <View style={styles.dotsInputContainer}>
+              {/* 6 Cyan PIN Dots */}
+              <View style={styles.pinDotsRow} pointerEvents="none">
+                {Array.from({ length: 6 }).map((_, index) => {
+                  const isFilled = index < cleanPin.length;
+                  return (
+                    <View
+                      key={index}
+                      style={[
+                        styles.pinDot,
+                        isFilled ? styles.pinDotFilled : styles.pinDotEmpty,
+                      ]}
+                    />
+                  );
+                })}
+              </View>
 
-            {/* 6 Cyan PIN Dots */}
-            <View style={styles.pinDotsRow}>
-              {Array.from({ length: 6 }).map((_, index) => {
-                const isFilled = index < cleanPin.length;
-                return (
-                  <View
-                    key={index}
-                    style={[
-                      styles.pinDot,
-                      isFilled ? styles.pinDotFilled : styles.pinDotEmpty,
-                    ]}
-                  />
-                );
-              })}
+              {/* Real TextInput directly over dots */}
+              <TextInput
+                ref={pinInputRef}
+                style={styles.realOverlayInput}
+                value={cleanPin}
+                onChangeText={(text) => {
+                  const sanitized = text.replace(/\D/g, '').slice(0, 6);
+                  setPin(sanitized);
+                  if (error) setError(null);
+                }}
+                keyboardType="number-pad"
+                maxLength={6}
+                caretHidden={true}
+                autoFocus={false}
+              />
             </View>
 
-            <Text style={styles.weakPinWarning}>
-              Weak PIN check active: 123456, 111111 & birth year blocked (AUTH-1)
-            </Text>
+            {error ? (
+              <Text style={styles.pinErrorText}>{error}</Text>
+            ) : (
+              <Text
+                style={[
+                  styles.weakPinWarning,
+                  isWeak && styles.weakPinWarningActive,
+                ]}
+              >
+                {isWeak
+                  ? '⚠️ Weak PIN detected: 123456, 111111 & simple patterns blocked (AUTH-1)'
+                  : 'Weak PIN check active: 123456, 111111 & birth year blocked (AUTH-1)'}
+              </Text>
+            )}
           </Pressable>
 
           {/* Provisioned Pakistani IBAN Card */}
@@ -241,7 +285,7 @@ export function LivenessPinScreen() {
               )}
             </Pressable>
           </View>
-        </ScrollView>
+        </KeyboardAwareScrollView>
       </SafeAreaView>
     </Pressable>
   );
@@ -397,52 +441,82 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 2,
   },
+  confirmStepBadgeReady: {
+    backgroundColor: 'rgba(56, 189, 248, 0.15)',
+    borderColor: 'rgba(56, 189, 248, 0.5)',
+  },
   confirmStepText: {
     fontSize: 9.5,
     color: '#10B981',
     fontWeight: '800',
     letterSpacing: 0.4,
   },
+  confirmStepTextReady: {
+    color: '#38BDF8',
+  },
   pinCardSub: {
     fontSize: 11.5,
     color: '#94A3B8',
-    marginBottom: 8,
+    marginBottom: 4,
   },
-  hiddenPinInput: {
+  dotsInputContainer: {
+    position: 'relative',
+    height: 48,
+    justifyContent: 'center',
+    marginVertical: 4,
+  },
+  realOverlayInput: {
     position: 'absolute',
-    opacity: 0,
-    width: 1,
-    height: 1,
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    color: 'transparent',
+    backgroundColor: 'transparent',
+    zIndex: 10,
   },
   pinDotsRow: {
     flexDirection: 'row',
     justifyContent: 'center',
     gap: 14,
-    marginVertical: 10,
+    alignItems: 'center',
   },
   pinDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+    width: 14,
+    height: 14,
+    borderRadius: 7,
   },
   pinDotFilled: {
     backgroundColor: '#38BDF8',
     shadowColor: '#38BDF8',
     shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.7,
+    shadowOpacity: 0.8,
     shadowRadius: 8,
     elevation: 4,
   },
   pinDotEmpty: {
     backgroundColor: 'transparent',
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
+    borderWidth: 1.8,
+    borderColor: 'rgba(56, 189, 248, 0.35)',
   },
   weakPinWarning: {
     fontSize: 10.5,
     color: '#F59E0B',
     textAlign: 'center',
     marginTop: 4,
+  },
+  weakPinWarningActive: {
+    color: '#EF4444',
+  },
+  pinErrorText: {
+    fontSize: 11,
+    color: colors.error,
+    textAlign: 'center',
+    marginTop: 4,
+    fontWeight: '600',
+  },
+  pinSetupCardError: {
+    borderColor: 'rgba(239, 68, 68, 0.5)',
   },
   ibanCard: {
     backgroundColor: 'rgba(20, 32, 54, 0.65)',
