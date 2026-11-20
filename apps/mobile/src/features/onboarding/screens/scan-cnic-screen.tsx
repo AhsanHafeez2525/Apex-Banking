@@ -17,40 +17,53 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   AlertCircle,
   ArrowLeft,
+  Camera,
   Check,
   CheckCircle2,
+  QrCode,
   ShieldCheck,
   User,
   X,
 } from 'lucide-react-native';
 import { colors, radius, spacing, typography } from '@/theme';
 import { StepBadge } from '../components/step-badge';
+import { CnicCameraModal } from '../components/cnic-camera-modal';
+import { useCnicCamera } from '../hooks/use-cnic-camera';
 import { onboardingApi, VerifyNadraResponse } from '../api/onboarding-api';
 
 export function ScanCnicScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ phone?: string }>();
 
-  // CNIC and KYC State
+  // Custom Camera Hook
+  const cnicCamera = useCnicCamera({
+    name: 'Muhammad Hamza',
+    cnic: '42101-1234567-1',
+    dob: '1995-08-14',
+    expiryDate: '2030-08-14',
+    fatherName: 'Tariq Mehmood',
+    chipDetected: true,
+  });
+
+  // KYC Verification Case State
   const [caseId, setCaseId] = useState<string>('');
   const [isInitializing, setIsInitializing] = useState(true);
   const [isVerifying, setIsVerifying] = useState(false);
-  const [legalName, setLegalName] = useState('HAMZA TARIQ');
-  const [cnicNumber, setCnicNumber] = useState('35201-1234567-9');
-  const [dob, setDob] = useState('14-08-1994');
-  const [expiryDate, setExpiryDate] = useState('14-08-2032');
   const [verificationResult, setVerificationResult] = useState<VerifyNadraResponse | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Edit Modal State
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
-  const [tempName, setTempName] = useState(legalName);
-  const [tempCnic, setTempCnic] = useState(cnicNumber);
-  const [tempDob, setTempDob] = useState(dob);
-  const [tempExpiry, setTempExpiry] = useState(expiryDate);
+  const [tempName, setTempName] = useState(cnicCamera.extractedData.name);
+  const [tempCnic, setTempCnic] = useState(cnicCamera.extractedData.cnic);
+  const [tempDob, setTempDob] = useState(cnicCamera.extractedData.dob);
+  const [tempExpiry, setTempExpiry] = useState(cnicCamera.extractedData.expiryDate);
 
   // Success Modal State
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+
+  // Active side view in the card preview
+  const [viewSide, setViewSide] = useState<'front' | 'back'>('front');
 
   // Initialize KYC Case on Screen Load
   useEffect(() => {
@@ -62,19 +75,6 @@ export function ScanCnicScreen() {
         const kycCase = await onboardingApi.initKyc();
         if (isMounted && kycCase?.caseId) {
           setCaseId(kycCase.caseId);
-        }
-
-        // Run OCR simulation/extraction
-        try {
-          const ocrRes = await onboardingApi.runOcr();
-          if (isMounted && ocrRes) {
-            if (ocrRes.name) setLegalName(ocrRes.name);
-            if (ocrRes.cnic) setCnicNumber(ocrRes.cnic);
-            if (ocrRes.dob) setDob(ocrRes.dob);
-            if (ocrRes.expiryDate) setExpiryDate(ocrRes.expiryDate);
-          }
-        } catch {
-          // Keep defaults if OCR fallback is used
         }
       } catch (err: any) {
         console.warn('⚠️ [Init KYC] Fallback caseId created locally:', err.message);
@@ -93,22 +93,24 @@ export function ScanCnicScreen() {
   }, []);
 
   const handleOpenEditModal = () => {
-    setTempName(legalName);
-    setTempCnic(cnicNumber);
-    setTempDob(dob);
-    setTempExpiry(expiryDate);
+    setTempName(cnicCamera.extractedData.name);
+    setTempCnic(cnicCamera.extractedData.cnic);
+    setTempDob(cnicCamera.extractedData.dob);
+    setTempExpiry(cnicCamera.extractedData.expiryDate);
     setIsEditModalOpen(true);
   };
 
   const handleSaveEdit = () => {
-    setLegalName(tempName.trim() || 'HAMZA TARIQ');
-    setCnicNumber(tempCnic.trim() || '35201-1234567-9');
-    setDob(tempDob.trim() || '14-08-1994');
-    setExpiryDate(tempExpiry.trim() || '14-08-2032');
+    cnicCamera.updateExtractedData({
+      name: tempName.trim() || 'Muhammad Hamza',
+      cnic: tempCnic.trim() || '42101-1234567-1',
+      dob: tempDob.trim() || '1995-08-14',
+      expiryDate: tempExpiry.trim() || '2030-08-14',
+    });
     setIsEditModalOpen(false);
   };
 
-  const handleCaptureAndContinue = async () => {
+  const handleVerifyNadra = async () => {
     try {
       setIsVerifying(true);
       setErrorMsg(null);
@@ -116,10 +118,10 @@ export function ScanCnicScreen() {
       // Verify against Mock NADRA Service
       const res = await onboardingApi.verifyNadra({
         caseId: caseId || `kyc-auto-${Date.now()}`,
-        cnic: cnicNumber,
-        name: legalName,
-        dob: dob,
-        issueDate: '2022-08-14',
+        cnic: cnicCamera.extractedData.cnic,
+        name: cnicCamera.extractedData.name,
+        dob: cnicCamera.extractedData.dob,
+        issueDate: '2020-08-14',
       });
 
       console.log('✅ [NADRA Verification Result]:', res);
@@ -133,10 +135,27 @@ export function ScanCnicScreen() {
     }
   };
 
+  const handleCtaPress = () => {
+    if (!cnicCamera.isFrontCaptured) {
+      cnicCamera.openCamera('front');
+    } else if (!cnicCamera.isBackCaptured) {
+      cnicCamera.openCamera('back');
+    } else {
+      handleVerifyNadra();
+    }
+  };
+
   const handleProceedNext = () => {
     setIsSuccessModalOpen(false);
-    // Proceed to Step 4 & 5 or Auth flow
+    // Proceed forward
     router.replace('/(auth)/welcome' as any);
+  };
+
+  const getCtaText = () => {
+    if (isVerifying) return 'VERIFYING WITH NADRA...';
+    if (!cnicCamera.isFrontCaptured) return 'CAPTURE CNIC FRONT';
+    if (!cnicCamera.isBackCaptured) return 'CAPTURE CNIC BACK & CONTINUE';
+    return 'CONFIRM & VERIFY WITH NADRA';
   };
 
   return (
@@ -171,33 +190,84 @@ export function ScanCnicScreen() {
           </Text>
         </View>
 
-        {/* Viewfinder Box with Dashed Gold Border */}
-        <View style={styles.viewfinderCard}>
+        {/* Viewfinder Box with Dashed Gold Border (Interactive Tap to Open Camera) */}
+        <Pressable
+          onPress={() => cnicCamera.openCamera(viewSide)}
+          style={({ pressed }) => [
+            styles.viewfinderCard,
+            pressed && styles.viewfinderCardPressed,
+          ]}
+          accessibilityRole="button"
+          accessibilityLabel="Tap to open camera scanner"
+        >
           {/* Card Top Row */}
           <View style={styles.cardHeaderRow}>
-            <Text style={styles.govTitle}>GOVERNMENT OF PAKISTAN</Text>
-            <View style={styles.chipPill}>
-              <Text style={styles.chipPillText}>CHIP DETECTED</Text>
+            <Text style={styles.govTitle}>
+              {viewSide === 'front' ? 'GOVERNMENT OF PAKISTAN' : 'AUTHORITY OF PAKISTAN'}
+            </Text>
+
+            <View style={styles.statusPillsRow}>
+              {cnicCamera.bothSidesCaptured ? (
+                <View style={styles.chipPill}>
+                  <Check size={11} color="#10B981" />
+                  <Text style={styles.chipPillText}>BOTH SIDES READY</Text>
+                </View>
+              ) : cnicCamera.isFrontCaptured && viewSide === 'front' ? (
+                <View style={styles.chipPill}>
+                  <Check size={11} color="#10B981" />
+                  <Text style={styles.chipPillText}>FRONT SCANNED</Text>
+                </View>
+              ) : (
+                <View style={styles.scanPromptPill}>
+                  <Camera size={11} color="#F59E0B" />
+                  <Text style={styles.scanPromptText}>TAP TO SCAN</Text>
+                </View>
+              )}
             </View>
           </View>
 
           {/* Card Middle Row with User Avatar & Info */}
-          <View style={styles.cardIdentityRow}>
-            <View style={styles.avatarBox}>
-              <User size={30} color="#94A3B8" />
+          {viewSide === 'front' ? (
+            <View style={styles.cardIdentityRow}>
+              <View style={styles.avatarBox}>
+                <User size={30} color="#94A3B8" />
+              </View>
+              <View style={styles.identityDetails}>
+                <Text style={styles.identityName}>{cnicCamera.extractedData.name}</Text>
+                <Text style={styles.identityCnic}>{cnicCamera.extractedData.cnic}</Text>
+              </View>
             </View>
-            <View style={styles.identityDetails}>
-              <Text style={styles.identityName}>{legalName}</Text>
-              <Text style={styles.identityCnic}>{cnicNumber}</Text>
+          ) : (
+            <View style={styles.cardIdentityRow}>
+              <View style={styles.avatarBox}>
+                <QrCode size={30} color="#94A3B8" />
+              </View>
+              <View style={styles.identityDetails}>
+                <Text style={styles.identityName}>SMART CNIC BACK</Text>
+                <Text style={styles.identityCnic}>Barcode & Security Seal</Text>
+              </View>
             </View>
-          </View>
+          )}
 
           {/* Card Bottom Row */}
           <View style={styles.cardFooterRow}>
-            <Text style={styles.cardFooterText}>EXPIRY: {expiryDate}</Text>
-            <Text style={styles.cardFooterText}>DIRECT S3 UPLOAD</Text>
+            <Text style={styles.cardFooterText}>
+              EXPIRY: {cnicCamera.extractedData.expiryDate}
+            </Text>
+
+            <Pressable
+              onPress={(e) => {
+                e.stopPropagation();
+                setViewSide(viewSide === 'front' ? 'back' : 'front');
+              }}
+              hitSlop={8}
+            >
+              <Text style={styles.flipSideLink}>
+                {viewSide === 'front' ? 'Flip to Back ↺' : 'Flip to Front ↺'}
+              </Text>
+            </Pressable>
           </View>
-        </View>
+        </Pressable>
 
         {/* OCR Review & Edit Card */}
         <View style={styles.ocrReviewCard}>
@@ -217,22 +287,22 @@ export function ScanCnicScreen() {
             <View style={styles.ocrCol}>
               <View style={styles.fieldBox}>
                 <Text style={styles.fieldLabel}>LEGAL NAME</Text>
-                <Text style={styles.fieldValueBold}>{legalName}</Text>
+                <Text style={styles.fieldValueBold}>{cnicCamera.extractedData.name}</Text>
               </View>
               <View style={styles.fieldBox}>
                 <Text style={styles.fieldLabel}>DATE OF BIRTH</Text>
-                <Text style={styles.fieldValueNumber}>{dob}</Text>
+                <Text style={styles.fieldValueNumber}>{cnicCamera.extractedData.dob}</Text>
               </View>
             </View>
 
             <View style={styles.ocrCol}>
               <View style={styles.fieldBox}>
                 <Text style={styles.fieldLabel}>CNIC NUMBER</Text>
-                <Text style={styles.fieldValueBold}>{cnicNumber}</Text>
+                <Text style={styles.fieldValueBold}>{cnicCamera.extractedData.cnic}</Text>
               </View>
               <View style={styles.fieldBox}>
                 <Text style={styles.fieldLabel}>EXPIRY DATE</Text>
-                <Text style={styles.fieldValueNumber}>{expiryDate}</Text>
+                <Text style={styles.fieldValueNumber}>{cnicCamera.extractedData.expiryDate}</Text>
               </View>
             </View>
           </View>
@@ -257,7 +327,7 @@ export function ScanCnicScreen() {
         {/* Bottom CTA Action Button */}
         <View style={styles.ctaContainer}>
           <Pressable
-            onPress={handleCaptureAndContinue}
+            onPress={handleCtaPress}
             disabled={isVerifying || isInitializing}
             style={({ pressed }) => [
               styles.ctaButton,
@@ -265,21 +335,35 @@ export function ScanCnicScreen() {
               pressed && styles.ctaButtonPressed,
             ]}
             accessibilityRole="button"
-            accessibilityLabel="Capture CNIC Back and Continue"
+            accessibilityLabel={getCtaText()}
           >
             {isVerifying ? (
               <View style={styles.verifyingRow}>
                 <ActivityIndicator size="small" color="#090E17" />
-                <Text style={styles.ctaButtonText}>VERIFYING WITH NADRA...</Text>
+                <Text style={styles.ctaButtonText}>{getCtaText()}</Text>
               </View>
             ) : (
-              <Text style={styles.ctaButtonText}>
-                CAPTURE CNIC BACK & CONTINUE
-              </Text>
+              <Text style={styles.ctaButtonText}>{getCtaText()}</Text>
             )}
           </Pressable>
         </View>
       </ScrollView>
+
+      {/* Camera Capture Modal (Front & Back) */}
+      <CnicCameraModal
+        visible={cnicCamera.isCameraOpen}
+        activeSide={cnicCamera.activeSide}
+        captureStep={cnicCamera.captureStep}
+        flashMode={cnicCamera.flashMode}
+        isShutterActive={cnicCamera.isShutterActive}
+        isProcessingOcr={cnicCamera.isProcessingOcr}
+        onClose={cnicCamera.closeCamera}
+        onSwitchSide={cnicCamera.switchSide}
+        onToggleFlash={cnicCamera.toggleFlash}
+        onTakePhoto={cnicCamera.takePhoto}
+        onRetake={cnicCamera.retakePhoto}
+        onConfirm={cnicCamera.confirmPhoto}
+      />
 
       {/* Edit Details Modal */}
       <Modal
@@ -314,7 +398,7 @@ export function ScanCnicScreen() {
                 style={styles.textInput}
                 value={tempName}
                 onChangeText={setTempName}
-                placeholder="HAMZA TARIQ"
+                placeholder="Muhammad Hamza"
                 placeholderTextColor="#64748B"
               />
             </View>
@@ -325,7 +409,7 @@ export function ScanCnicScreen() {
                 style={styles.textInput}
                 value={tempCnic}
                 onChangeText={setTempCnic}
-                placeholder="35201-1234567-9"
+                placeholder="42101-1234567-1"
                 placeholderTextColor="#64748B"
                 keyboardType="numeric"
               />
@@ -338,7 +422,7 @@ export function ScanCnicScreen() {
                   style={styles.textInput}
                   value={tempDob}
                   onChangeText={setTempDob}
-                  placeholder="14-08-1994"
+                  placeholder="1995-08-14"
                   placeholderTextColor="#64748B"
                 />
               </View>
@@ -349,7 +433,7 @@ export function ScanCnicScreen() {
                   style={styles.textInput}
                   value={tempExpiry}
                   onChangeText={setTempExpiry}
-                  placeholder="14-08-2032"
+                  placeholder="2030-08-14"
                   placeholderTextColor="#64748B"
                 />
               </View>
@@ -384,17 +468,17 @@ export function ScanCnicScreen() {
             <View style={styles.citizenProfileCard}>
               <View style={styles.citizenRow}>
                 <Text style={styles.citizenLabel}>Verified Citizen</Text>
-                <Text style={styles.citizenVal}>{verificationResult?.citizen?.fullName || legalName}</Text>
+                <Text style={styles.citizenVal}>{verificationResult?.citizen?.fullName || cnicCamera.extractedData.name}</Text>
               </View>
 
               <View style={styles.citizenRow}>
                 <Text style={styles.citizenLabel}>CNIC Number</Text>
-                <Text style={styles.citizenValTnum}>{verificationResult?.citizen?.cnic || cnicNumber}</Text>
+                <Text style={styles.citizenValTnum}>{verificationResult?.citizen?.cnic || cnicCamera.extractedData.cnic}</Text>
               </View>
 
               <View style={styles.citizenRow}>
                 <Text style={styles.citizenLabel}>Father Name</Text>
-                <Text style={styles.citizenVal}>{verificationResult?.citizen?.fatherName || 'Muhammad Tariq'}</Text>
+                <Text style={styles.citizenVal}>{verificationResult?.citizen?.fatherName || cnicCamera.extractedData.fatherName || 'Tariq Mehmood'}</Text>
               </View>
 
               <View style={styles.citizenRow}>
@@ -469,6 +553,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginBottom: spacing.lg,
   },
+  viewfinderCardPressed: {
+    opacity: 0.92,
+    transform: [{ scale: 0.995 }],
+  },
   cardHeaderRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -480,7 +568,15 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     letterSpacing: 0.8,
   },
+  statusPillsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
   chipPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     backgroundColor: 'rgba(16, 185, 129, 0.15)',
     borderWidth: 1,
     borderColor: 'rgba(16, 185, 129, 0.4)',
@@ -492,6 +588,23 @@ const styles = StyleSheet.create({
     color: '#10B981',
     fontSize: 10.5,
     fontWeight: '800',
+  },
+  scanPromptPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: 'rgba(245, 158, 11, 0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(245, 158, 11, 0.45)',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  scanPromptText: {
+    color: '#F59E0B',
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.4,
   },
   cardIdentityRow: {
     flexDirection: 'row',
@@ -534,6 +647,11 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
     fontWeight: '600',
     letterSpacing: 0.2,
+  },
+  flipSideLink: {
+    color: '#F59E0B',
+    fontSize: 11.5,
+    fontWeight: '700',
   },
   ocrReviewCard: {
     backgroundColor: 'rgba(20, 32, 54, 0.85)',
