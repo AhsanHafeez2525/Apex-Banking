@@ -160,18 +160,7 @@ export function ScanCnicScreen() {
             <ArrowLeft size={18} color={colors.textPrimary} />
           </Pressable>
 
-          <View style={styles.navRightGroup}>
-            <StepBadge step={3} totalSteps={5} label="Scan ID" variant="gold" />
-
-            <View style={styles.scanStatusGroup}>
-              <View style={styles.frontPill}>
-                <Text style={styles.frontPillText}>FRONT ✓</Text>
-              </View>
-              <View style={styles.backPill}>
-                <Text style={styles.backPillText}>BACK 📷</Text>
-              </View>
-            </View>
-          </View>
+          <StepBadge step={3} totalSteps={5} variant="gold" />
         </View>
 
         {/* Heading */}
@@ -195,7 +184,7 @@ export function ScanCnicScreen() {
           {/* Card Middle Row with User Avatar & Info */}
           <View style={styles.cardIdentityRow}>
             <View style={styles.avatarBox}>
-              <User size={22} color="#94A3B8" />
+              <User size={30} color="#94A3B8" />
             </View>
             <View style={styles.identityDetails}>
               <Text style={styles.identityName}>{legalName}</Text>
@@ -251,7 +240,7 @@ export function ScanCnicScreen() {
 
         {/* Blur & Glare Quality Rejection Guidance */}
         <View style={styles.qualityCheckCard}>
-          <AlertCircle size={15} color="#F59E0B" />
+          <AlertCircle size={17} color="#F59E0B" />
           <Text style={styles.qualityCheckText}>
             <Text style={styles.qualityCheckBold}>Quality Check: </Text>
             Hold steady, avoid light reflections & align all 4 corners.
@@ -285,7 +274,7 @@ export function ScanCnicScreen() {
               </View>
             ) : (
               <Text style={styles.ctaButtonText}>
-                CAPTURE CNIC BACK & CONTINUE →
+                CAPTURE CNIC BACK & CONTINUE
               </Text>
             )}
           </Pressable>
@@ -454,66 +443,31 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  navRightGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  scanStatusGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  frontPill: {
-    backgroundColor: 'rgba(16, 185, 129, 0.2)',
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.4)',
-    borderRadius: 4,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-  },
-  frontPillText: {
-    color: '#10B981',
-    fontSize: 9.5,
-    fontWeight: '700',
-  },
-  backPill: {
-    backgroundColor: 'rgba(245, 158, 11, 0.2)',
-    borderWidth: 1,
-    borderColor: 'rgba(245, 158, 11, 0.4)',
-    borderRadius: 4,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-  },
-  backPillText: {
-    color: '#F59E0B',
-    fontSize: 9.5,
-    fontWeight: '700',
-  },
   headingSection: {
     marginBottom: spacing.md,
   },
   title: {
-    ...typography.title1,
+    fontSize: 24,
+    lineHeight: 30,
     color: '#FFFFFF',
     fontWeight: '800',
   },
   subtitle: {
-    ...typography.subhead,
+    fontSize: 14,
+    lineHeight: 20,
     color: '#94A3B8',
     marginTop: 4,
-    lineHeight: 18,
   },
   viewfinderCard: {
-    minHeight: 145,
+    minHeight: 205,
     borderWidth: 2,
     borderStyle: 'dashed',
     borderColor: '#F59E0B',
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: 'rgba(20, 32, 54, 0.65)',
-    padding: 12,
+    padding: 16,
     justifyContent: 'space-between',
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
   },
   cardHeaderRow: {
     flexDirection: 'row',
@@ -521,34 +475,34 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   govTitle: {
-    fontSize: 10,
-    fontWeight: '600',
+    fontSize: 12,
+    fontWeight: '700',
     color: '#94A3B8',
-    letterSpacing: 0.5,
+    letterSpacing: 0.8,
   },
   chipPill: {
     backgroundColor: 'rgba(16, 185, 129, 0.15)',
     borderWidth: 1,
     borderColor: 'rgba(16, 185, 129, 0.4)',
-    borderRadius: 4,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
   },
   chipPillText: {
     color: '#10B981',
-    fontSize: 9,
-    fontWeight: '700',
+    fontSize: 10.5,
+    fontWeight: '800',
   },
   cardIdentityRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    marginVertical: 8,
+    gap: 16,
+    marginVertical: 14,
   },
   avatarBox: {
-    width: 38,
-    height: 46,
-    borderRadius: 6,
+    width: 52,
+    height: 64,
+    borderRadius: 8,
     backgroundColor: 'rgba(255, 255, 255, 0.08)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.12)',
@@ -556,17 +510,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   identityDetails: {
-    gap: 2,
+    gap: 4,
   },
   identityName: {
-    fontSize: 14.5,
-    fontWeight: '700',
+    fontSize: 18.5,
+    fontWeight: '800',
     color: '#F8FAFC',
     letterSpacing: 0.2,
   },
   identityCnic: {
-    fontSize: 12,
-    color: '#94A3B8',
+    fontSize: 15,
+    color: '#CBD5E1',
+    fontWeight: '600',
     ...typography.tnum,
   },
   cardFooterRow: {
@@ -575,61 +530,63 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardFooterText: {
-    fontSize: 9.5,
+    fontSize: 11.5,
     color: '#94A3B8',
-    fontWeight: '500',
+    fontWeight: '600',
+    letterSpacing: 0.2,
   },
   ocrReviewCard: {
     backgroundColor: 'rgba(20, 32, 54, 0.85)',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.10)',
-    borderRadius: 10,
-    padding: 12,
-    marginBottom: spacing.md,
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: spacing.lg,
   },
   ocrHeaderRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 14,
   },
   ocrTitle: {
-    fontSize: 10.5,
-    fontWeight: '700',
+    fontSize: 12.5,
+    fontWeight: '800',
     color: '#38BDF8',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.6,
   },
   editLink: {
-    fontSize: 11,
+    fontSize: 13,
     color: '#F59E0B',
     fontWeight: '700',
   },
   ocrGrid: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    gap: spacing.md,
+    gap: spacing.lg,
   },
   ocrCol: {
     flex: 1,
-    gap: 8,
+    gap: 12,
   },
   fieldBox: {
-    gap: 2,
+    gap: 3,
   },
   fieldLabel: {
-    fontSize: 9.5,
-    fontWeight: '600',
+    fontSize: 11,
+    fontWeight: '700',
     color: '#94A3B8',
+    letterSpacing: 0.4,
   },
   fieldValueBold: {
-    fontSize: 13,
-    fontWeight: '700',
+    fontSize: 15.5,
+    fontWeight: '800',
     color: '#FFFFFF',
   },
   fieldValueNumber: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 15.5,
+    fontWeight: '700',
     color: '#FFFFFF',
     ...typography.tnum,
   },
@@ -637,21 +594,21 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(245, 158, 11, 0.12)',
     borderWidth: 1,
     borderColor: 'rgba(245, 158, 11, 0.3)',
-    borderRadius: 8,
-    padding: 10,
+    borderRadius: 10,
+    padding: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
     marginBottom: spacing.lg,
   },
   qualityCheckText: {
-    fontSize: 11,
+    fontSize: 12.5,
     color: '#F8FAFC',
     flex: 1,
-    lineHeight: 16,
+    lineHeight: 18,
   },
   qualityCheckBold: {
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#F59E0B',
   },
   errorBanner: {
@@ -676,8 +633,8 @@ const styles = StyleSheet.create({
   },
   ctaButton: {
     backgroundColor: '#F59E0B',
-    borderRadius: 14,
-    height: 52,
+    borderRadius: 16,
+    height: 56,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#F59E0B',
@@ -694,7 +651,7 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   ctaButtonText: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontWeight: '900',
     color: '#090E17',
     letterSpacing: 0.6,
