@@ -1,11 +1,9 @@
 import React, { useEffect } from 'react';
 import {
   ActivityIndicator,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   SafeAreaView,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -13,7 +11,9 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft, CheckCircle2, RefreshCw } from 'lucide-react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { colors, radius, spacing, typography } from '@/theme';
+import { useKeyboard } from '@/hooks';
 import { StepBadge } from '../components/step-badge';
 import { OtpInput } from '../components/otp-input';
 import { CountdownText } from '../components/countdown-text';
@@ -21,6 +21,7 @@ import { maskPhoneNumber, useOtpFlow } from '../hooks/use-otp-flow';
 
 export function OtpScreen() {
   const router = useRouter();
+  const { dismiss } = useKeyboard();
   const params = useLocalSearchParams<{ phone?: string; challengeId?: string; debugCode?: string }>();
   const phone = params.phone || '3001234567';
 
@@ -75,16 +76,14 @@ export function OtpScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <Pressable style={styles.safeArea} onPress={dismiss} accessible={false}>
       <StatusBar style="light" />
 
-      <KeyboardAvoidingView
-        style={styles.keyboardAvoid}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <ScrollView
+      <SafeAreaView style={styles.safeAreaInner}>
+        <KeyboardAwareScrollView
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
+          bottomOffset={20}
         >
           {/* Top Bar Navigation */}
           <View style={styles.navBar}>
@@ -197,9 +196,9 @@ export function OtpScreen() {
               </View>
             )}
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        </KeyboardAwareScrollView>
+      </SafeAreaView>
+    </Pressable>
   );
 }
 
@@ -207,6 +206,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  safeAreaInner: {
+    flex: 1,
   },
   keyboardAvoid: {
     flex: 1,

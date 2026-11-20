@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ActivityIndicator,
-  Keyboard,
   Platform,
   Pressable,
   SafeAreaView,
@@ -13,26 +12,23 @@ import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Lock } from 'lucide-react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { colors, radius, spacing } from '@/theme';
+import { useKeyboard } from '@/hooks';
 import { onboardingApi } from '../api/onboarding-api';
 import { StepBadge } from '../components/step-badge';
 import { formatPakistaniMobile, PhoneInput } from '../components/phone-input';
 import { ConsentCheckbox } from '../components/consent-checkbox';
-import { NumericKeypad } from '../components/numeric-keypad';
 
 export function PhoneScreen() {
   const router = useRouter();
+  const { dismiss } = useKeyboard();
 
   const [rawPhone, setRawPhone] = useState('3');
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [nadraAccepted, setNadraAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // Dismiss native keyboard on mount to prevent system keyboard from popping up
-  useEffect(() => {
-    Keyboard.dismiss();
-  }, []);
 
   // Validation: Pakistani mobile numbers are 10 digits starting with 3 (e.g. 3001234567)
   const isPhoneValid = /^3\d{9}$/.test(rawPhone);
@@ -41,25 +37,6 @@ export function PhoneScreen() {
   const handlePhoneChange = (raw: string) => {
     setRawPhone(raw);
     if (error) setError(null);
-  };
-
-  const handleKeyPress = (key: string) => {
-    if (key === '+') {
-      // Pakistani numbers are prefixed with +92 by default
-      return;
-    }
-    if (rawPhone.length < 10) {
-      const next = rawPhone + key;
-      setRawPhone(next);
-      if (error) setError(null);
-    }
-  };
-
-  const handleBackspace = () => {
-    if (rawPhone.length > 1) {
-      setRawPhone((prev) => prev.slice(0, -1));
-      if (error) setError(null);
-    }
   };
 
   const handleSendCode = async () => {
@@ -93,7 +70,7 @@ export function PhoneScreen() {
   };
 
   return (
-    <View style={styles.root}>
+    <Pressable style={styles.root} onPress={dismiss} accessible={false}>
       <StatusBar style="light" />
 
       {/* Subtle Ambient Radial Glow */}
@@ -120,7 +97,12 @@ export function PhoneScreen() {
       </View>
 
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.content}>
+        <KeyboardAwareScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          bottomOffset={24}
+        >
           {/* Top Bar Navigation */}
           <View style={styles.navBar}>
             <Pressable
@@ -136,7 +118,7 @@ export function PhoneScreen() {
               <ArrowLeft size={18} color="#FFFFFF" />
             </Pressable>
 
-            {/* Step badge with only "STEP 1 OF 5" as requested */}
+            {/* Step badge with only "STEP 1 OF 5" */}
             <StepBadge step={1} totalSteps={5} />
           </View>
 
@@ -155,7 +137,6 @@ export function PhoneScreen() {
             value={rawPhone}
             onChangePhone={handlePhoneChange}
             error={error}
-            onPress={() => Keyboard.dismiss()}
           />
 
           {/* Device Binding Security Notice (DI-05) */}
@@ -190,44 +171,37 @@ export function PhoneScreen() {
             />
           </View>
 
-          {/* Spacer */}
-          <View style={styles.spacer} />
-
-          {/* Primary Action Button - arrow removed as requested */}
-          <Pressable
-            onPress={handleSendCode}
-            disabled={!canSubmit}
-            style={({ pressed }) => [
-              styles.submitBtn,
-              !canSubmit && styles.submitBtnDisabled,
-              pressed && canSubmit && styles.submitBtnPressed,
-            ]}
-            accessibilityRole="button"
-            accessibilityLabel="Accept terms and send verification code"
-            accessibilityState={{ disabled: !canSubmit, busy: isSubmitting }}
-          >
-            {isSubmitting ? (
-              <ActivityIndicator color="#090E17" size="small" />
-            ) : (
-              <Text
-                style={[
-                  styles.submitBtnText,
-                  !canSubmit && styles.submitBtnTextDisabled,
-                ]}
-              >
-                ACCEPT & SEND VERIFICATION CODE
-              </Text>
-            )}
-          </Pressable>
-
-          {/* Integrated Numeric Keypad matching Image 1 */}
-          <NumericKeypad
-            onKeyPress={handleKeyPress}
-            onBackspace={handleBackspace}
-          />
-        </View>
+          {/* Primary Action Button */}
+          <View style={styles.submitContainer}>
+            <Pressable
+              onPress={handleSendCode}
+              disabled={!canSubmit}
+              style={({ pressed }) => [
+                styles.submitBtn,
+                !canSubmit && styles.submitBtnDisabled,
+                pressed && canSubmit && styles.submitBtnPressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel="Accept terms and send verification code"
+              accessibilityState={{ disabled: !canSubmit, busy: isSubmitting }}
+            >
+              {isSubmitting ? (
+                <ActivityIndicator color="#090E17" size="small" />
+              ) : (
+                <Text
+                  style={[
+                    styles.submitBtnText,
+                    !canSubmit && styles.submitBtnTextDisabled,
+                  ]}
+                >
+                  ACCEPT & SEND VERIFICATION CODE
+                </Text>
+              )}
+            </Pressable>
+          </View>
+        </KeyboardAwareScrollView>
       </SafeAreaView>
-    </View>
+    </Pressable>
   );
 }
 
@@ -240,9 +214,10 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: Platform.OS === 'ios' ? 10 : 16,
   },
-  content: {
-    flex: 1,
+  scrollContent: {
+    flexGrow: 1,
     paddingHorizontal: 16,
+    paddingBottom: 24,
     justifyContent: 'space-between',
   },
   navBar: {
@@ -308,10 +283,10 @@ const styles = StyleSheet.create({
   },
   consentsSection: {
     gap: 6,
-    marginBottom: 10,
+    marginBottom: 16,
   },
-  spacer: {
-    flex: 1,
+  submitContainer: {
+    marginTop: 16,
   },
   submitBtn: {
     backgroundColor: '#0284C7',
@@ -324,7 +299,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.45,
     shadowRadius: 10,
     elevation: 4,
-    marginBottom: 2,
   },
   submitBtnDisabled: {
     backgroundColor: '#142033',

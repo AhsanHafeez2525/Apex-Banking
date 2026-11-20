@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   SafeAreaView,
-  ScrollView,
   StyleSheet,
   Switch,
   Text,
@@ -16,7 +14,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Check, Lock, ShieldCheck, Smartphone, User } from 'lucide-react-native';
 import Svg, { Defs, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { colors, radius, spacing } from '@/theme';
+import { useKeyboard } from '@/hooks';
 import { authApi } from '../api/auth-api';
 import { ApiError } from '@/services/api-client';
 import { PinDotsInput } from '../components/pin-dots-input';
@@ -27,6 +27,7 @@ import { formatCNIC } from '../utils/validation';
 
 export function LoginScreen() {
   const router = useRouter();
+  const { dismiss } = useKeyboard();
 
   const [authMode, setAuthMode] = useState<'phone' | 'cnic'>('phone');
   const [phone, setPhone] = useState('3001234567');
@@ -136,7 +137,7 @@ export function LoginScreen() {
   };
 
   return (
-    <View style={styles.root}>
+    <Pressable style={styles.root} onPress={dismiss} accessible={false}>
       <StatusBar style="light" />
 
       {/* Ambient Top Glow Gradient matching Design Specs */}
@@ -163,14 +164,12 @@ export function LoginScreen() {
       </View>
 
       <SafeAreaView style={styles.safeArea}>
-        <KeyboardAvoidingView
-          style={styles.keyboardAvoid}
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        <KeyboardAwareScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+          bottomOffset={20}
         >
-          <ScrollView
-            contentContainerStyle={styles.scrollContent}
-            keyboardShouldPersistTaps="handled"
-          >
             {/* Top Navigation */}
             <View style={styles.navBar}>
               <Pressable
@@ -376,10 +375,9 @@ export function LoginScreen() {
                 Protected with Argon2id hardware security.
               </Text>
             </View>
-          </ScrollView>
-        </KeyboardAvoidingView>
-      </SafeAreaView>
-    </View>
+          </KeyboardAwareScrollView>
+        </SafeAreaView>
+      </Pressable>
   );
 }
 

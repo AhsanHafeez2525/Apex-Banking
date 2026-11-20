@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useRef } from 'react';
 import {
   Pressable,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
@@ -13,6 +14,7 @@ interface PhoneInputProps {
   onChangePhone: (raw: string, formatted: string) => void;
   error?: string | null;
   onPress?: () => void;
+  autoFocus?: boolean;
 }
 
 export function formatPakistaniMobile(digits: string): string {
@@ -61,23 +63,26 @@ export function PhoneInput({
   onChangePhone,
   error,
   onPress,
+  autoFocus = false,
 }: PhoneInputProps) {
-  const [cursorVisible, setCursorVisible] = useState(true);
+  const inputRef = useRef<any>(null);
 
-  // Blinking cursor effect matching Image 1
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCursorVisible((prev) => !prev);
-    }, 600);
-    return () => clearInterval(timer);
-  }, []);
+  const handleContainerPress = () => {
+    inputRef.current?.focus();
+    onPress?.();
+  };
+
+  const handleTextChange = (text: string) => {
+    const rawDigits = cleanPhoneInput(text);
+    onChangePhone(rawDigits, formatPakistaniMobile(rawDigits));
+  };
 
   const formattedValue = formatPakistaniMobile(value);
 
   return (
     <View style={styles.wrapper}>
       <Pressable
-        onPress={onPress}
+        onPress={handleContainerPress}
         style={[
           styles.container,
           Boolean(error) && styles.containerError,
@@ -97,37 +102,20 @@ export function PhoneInput({
           {/* Vertical Divider */}
           <View style={styles.divider} />
 
-          {/* Formatted Number Display with Electric Cyan Cursor */}
+          {/* Native TextInput with Tabular Nums & Electric Cyan Selection */}
           <View style={styles.numberContainer}>
-            {value.length > 0 ? (
-              <View style={styles.valueRow}>
-                <Text style={styles.numberText}>{formattedValue}</Text>
-                <Text
-                  style={[
-                    styles.cursor,
-                    { opacity: cursorVisible ? 1 : 0 },
-                  ]}
-                >
-                  |
-                </Text>
-                {value.length === 1 && (
-                  <Text style={styles.placeholder}>00 1234567</Text>
-                )}
-              </View>
-            ) : (
-              <View style={styles.valueRow}>
-                <Text style={styles.numberText}>3</Text>
-                <Text
-                  style={[
-                    styles.cursor,
-                    { opacity: cursorVisible ? 1 : 0 },
-                  ]}
-                >
-                  |
-                </Text>
-                <Text style={styles.placeholder}>00 1234567</Text>
-              </View>
-            )}
+            <TextInput
+              ref={inputRef}
+              style={styles.nativeTextInput}
+              value={formattedValue}
+              onChangeText={handleTextChange}
+              keyboardType="phone-pad"
+              maxLength={12} // 10 digits + space
+              placeholder="300 1234567"
+              placeholderTextColor="#334155"
+              selectionColor="#0284C7"
+              autoFocus={autoFocus}
+            />
           </View>
         </View>
       </Pressable>
@@ -206,6 +194,15 @@ const styles = StyleSheet.create({
   numberContainer: {
     flex: 1,
     justifyContent: 'center',
+  },
+  nativeTextInput: {
+    fontSize: 21,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    fontVariant: ['tabular-nums'],
+    letterSpacing: 0.5,
+    padding: 0,
+    margin: 0,
   },
   valueRow: {
     flexDirection: 'row',

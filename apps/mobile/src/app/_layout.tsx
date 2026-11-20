@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { LogBox } from 'react-native';
 import { Stack, DarkTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { colors } from '@/theme';
 
 // Silence non-breaking iOS shadow advice & system diagnostics noise
@@ -49,17 +50,19 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <ThemeProvider value={customDarkTheme}>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
-          animation: 'fade',
-        }}
-      >
-        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-        <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
-      </Stack>
-    </ThemeProvider>
+    <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
+      <ThemeProvider value={customDarkTheme}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+            animation: 'fade',
+          }}
+        >
+          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+          <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
+        </Stack>
+      </ThemeProvider>
+    </KeyboardProvider>
   );
 }
