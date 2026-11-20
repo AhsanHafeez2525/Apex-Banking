@@ -15,6 +15,9 @@ import { useRouter } from 'expo-router';
 import { ArrowLeft, CheckCircle2, Lock, ShieldAlert, ShieldCheck } from 'lucide-react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { colors, radius, spacing } from '@/theme';
+import { authApi } from '../api/auth-api';
+import { secureStorage } from '@/services/secure-storage';
+import { ApiError } from '@/services/api-client';
 import { PinDotsInput } from '../components/pin-dots-input';
 import { PasswordRulesChecklist } from '../components/password-rules-checklist';
 import { LockoutTimerBanner } from '../components/lockout-timer-banner';
@@ -46,24 +49,36 @@ export function ChangePasswordScreen() {
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    // Mock API call to verify old pin and update to new pin
-    setTimeout(() => {
+    try {
+      const user = await secureStorage.getUserProfile();
+      const accountIdentifier = user?.phone || user?.cnic || '+923001234567';
+
+      await authApi.changePin({
+        accountIdentifier,
+        currentPin,
+        newPin,
+        confirmPin,
+      });
+
       setIsSubmitting(false);
-
-      if (currentPin === '000000') {
-        const remaining = attemptsRemaining - 1;
-        setAttemptsRemaining(remaining);
-        if (remaining <= 0) {
-          setIsLocked(true);
-          setErrorMessage('Account locked for 30 minutes due to 5 consecutive wrong PIN entries.');
-        } else {
-          setErrorMessage(`Current PIN is incorrect. ${remaining} attempts remaining.`);
-        }
-        return;
-      }
-
       setIsSuccess(true);
-    }, 1200);
+    } catch (err: any) {
+      setIsSubmitting(false);
+      if (err instanceof ApiError) {
+        if (err.status === 429) {
+          setIsLocked(true);
+          setErrorMessage(err.message || 'Account locked for 30 minutes due to repeated wrong PIN entries.');
+        } else if (err.status === 401) {
+          const remaining = Math.max(1, attemptsRemaining - 1);
+          setAttemptsRemaining(remaining);
+          setErrorMessage(err.message || `Current PIN is incorrect. ${remaining} attempts remaining.`);
+        } else {
+          setErrorMessage(err.message || 'Failed to change PIN. Please check your current PIN.');
+        }
+      } else {
+        setErrorMessage(err.message || 'Network error while updating PIN.');
+      }
+    }
   };
 
   return (

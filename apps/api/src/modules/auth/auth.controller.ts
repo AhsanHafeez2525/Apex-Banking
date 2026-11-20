@@ -16,6 +16,13 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { AuthService } from './auth.service.js';
+import { ChangePinDto, ChangePinResponseDto } from './dto/change-pin.dto.js';
+import {
+  ForgotPinRequestDto,
+  ForgotPinRequestResponseDto,
+  ResetPinDto,
+  ResetPinResponseDto,
+} from './dto/reset-pin.dto.js';
 import {
   LoginChallengeDto,
   LoginChallengeResponseDto,
@@ -40,6 +47,39 @@ export class AuthController {
   @ApiOkResponse({ type: SetPinResponseDto })
   async setPin(@Body() dto: SetPinDto): Promise<SetPinResponseDto> {
     return this.authService.setPin(dto);
+  }
+
+  @Post('pin/change')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Change existing PIN (from Settings / Security)',
+    description: 'Verifies current PIN and updates to new 6-digit PIN.',
+  })
+  @ApiOkResponse({ type: ChangePinResponseDto })
+  async changePin(@Body() dto: ChangePinDto): Promise<ChangePinResponseDto> {
+    return this.authService.changePin(dto);
+  }
+
+  @Post('pin/forgot-request')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Forgot PIN - Request verification OTP',
+    description: 'Validates Mobile + CNIC combination and dispatches WhatsApp OTP for identity verification.',
+  })
+  @ApiOkResponse({ type: ForgotPinRequestResponseDto })
+  async forgotPinRequest(@Body() dto: ForgotPinRequestDto): Promise<ForgotPinRequestResponseDto> {
+    return this.authService.forgotPinRequest(dto);
+  }
+
+  @Post('pin/reset')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Forgot PIN - Reset with verified OTP',
+    description: 'Verifies OTP code and sets the new 6-digit PIN.',
+  })
+  @ApiOkResponse({ type: ResetPinResponseDto })
+  async resetPin(@Body() dto: ResetPinDto): Promise<ResetPinResponseDto> {
+    return this.authService.resetPin(dto);
   }
 
   @Post('login/challenge')

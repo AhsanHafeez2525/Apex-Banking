@@ -21,13 +21,14 @@ import { maskPhoneNumber, useOtpFlow } from '../hooks/use-otp-flow';
 
 export function OtpScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ phone?: string }>();
+  const params = useLocalSearchParams<{ phone?: string; challengeId?: string; debugCode?: string }>();
   const phone = params.phone || '3001234567';
 
   const {
     state,
     session,
     otpCode,
+    debugCode,
     errorMessage,
     setOtpCode,
     requestOtp,
@@ -36,9 +37,11 @@ export function OtpScreen() {
   } = useOtpFlow(phone);
 
   useEffect(() => {
-    // Start initial session
-    requestOtp(phone);
-  }, [phone]);
+    // If challengeId wasn't passed from previous screen, request initial OTP
+    if (!params.challengeId) {
+      requestOtp(phone);
+    }
+  }, [phone, params.challengeId]);
 
   useEffect(() => {
     if (state === 'locked') {
@@ -47,10 +50,15 @@ export function OtpScreen() {
   }, [state, router]);
 
   const handleComplete = async (code: string) => {
-    const success = await verifyOtp(code);
-    if (success) {
-      // Mock navigation to Next step (Phase 1 Screen 04: CNIC Scan)
-      router.push('/(onboarding)/phone' as any);
+    const result = await verifyOtp(code);
+    if (result.success) {
+      console.log('✅ [Onboarding OTP Verified] Next step:', result.next);
+      if (result.next === 'login') {
+        router.replace('/(auth)/login' as any);
+      } else {
+        // Navigates forward
+        router.replace('/(auth)/welcome' as any);
+      }
     }
   };
 

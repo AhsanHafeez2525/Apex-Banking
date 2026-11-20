@@ -171,8 +171,17 @@ export class InMemoryDbService {
   }
 
   getCustomerByPhone(phone: string): StoredCustomer | undefined {
+    const cleanTarget = phone.replace(/\D/g, '');
     for (const c of this.customers.values()) {
-      if (c.phone === phone) return c;
+      const cleanCustomer = c.phone.replace(/\D/g, '');
+      if (
+        c.phone === phone ||
+        cleanCustomer === cleanTarget ||
+        (cleanCustomer.endsWith(cleanTarget) && cleanTarget.length >= 9) ||
+        (cleanTarget.endsWith(cleanCustomer) && cleanCustomer.length >= 9)
+      ) {
+        return c;
+      }
     }
     return undefined;
   }

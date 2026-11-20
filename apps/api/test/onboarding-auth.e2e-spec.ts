@@ -210,4 +210,66 @@ describe('Onboarding & Auth Flow (e2e)', () => {
     expect(res.body.iban).toBeDefined();
     expect(res.body.accountBalance).toBeDefined();
   });
+
+  it('10. POST /v1/auth/pin/change - should change existing PIN', async () => {
+    const res = await request(app.getHttpServer())
+      .post('/v1/auth/pin/change')
+      .send({
+        accountIdentifier: testPhone,
+        currentPin: '839201',
+        newPin: '948201',
+        confirmPin: '948201',
+      })
+      .expect(200);
+
+    expect(res.body.success).toBe(true);
+
+    expect(res.body.success).toBe(true);
+
+    // Verify login with new PIN
+    await request(app.getHttpServer())
+      .post('/v1/auth/login')
+      .send({
+        accountIdentifier: testPhone,
+        pin: '948201',
+      })
+      .expect(200);
+  });
+
+  it('11. POST /v1/auth/pin/forgot-request & reset - should handle forgot PIN flow', async () => {
+    // 1. Request OTP
+    const forgotRes = await request(app.getHttpServer())
+      .post('/v1/auth/pin/forgot-request')
+      .send({
+        phone: testPhone,
+        cnic: testCnic,
+      })
+      .expect(200);
+
+    expect(forgotRes.body.challengeId).toBeDefined();
+    expect(forgotRes.body.debugCode).toBeDefined();
+
+    // 2. Reset PIN with OTP
+    const resetRes = await request(app.getHttpServer())
+      .post('/v1/auth/pin/reset')
+      .send({
+        challengeId: forgotRes.body.challengeId,
+        phone: testPhone,
+        otp: forgotRes.body.debugCode,
+        newPin: '371948',
+        confirmPin: '371948',
+      })
+      .expect(200);
+
+    expect(resetRes.body.success).toBe(true);
+
+    // 3. Verify login with reset PIN
+    await request(app.getHttpServer())
+      .post('/v1/auth/login')
+      .send({
+        accountIdentifier: testPhone,
+        pin: '371948',
+      })
+      .expect(200);
+  });
 });

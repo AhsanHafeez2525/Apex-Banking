@@ -17,6 +17,8 @@ import { useRouter } from 'expo-router';
 import { ArrowLeft, Check, Lock, ShieldCheck, Smartphone, User } from 'lucide-react-native';
 import Svg, { Defs, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { colors, radius, spacing } from '@/theme';
+import { authApi } from '../api/auth-api';
+import { ApiError } from '@/services/api-client';
 import { PinDotsInput } from '../components/pin-dots-input';
 import { LockoutTimerBanner } from '../components/lockout-timer-banner';
 import { BiometricButton } from '../components/biometric-button';
@@ -65,34 +67,64 @@ export function LoginScreen() {
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    // Mock API call to authenticate credentials
-    setTimeout(() => {
-      setIsSubmitting(false);
-      // Example failure logic to showcase attempt tracker:
-      if (pin === '000000') {
-        const remaining = attemptsRemaining - 1;
-        setAttemptsRemaining(remaining);
-        if (remaining <= 0) {
-          setIsLocked(true);
-          setLockoutSeconds(30 * 60);
-          setErrorMessage('Account locked for 30 minutes due to 5 consecutive failed attempts.');
-        } else {
-          setErrorMessage(`Invalid MPIN. ${remaining} attempts remaining.`);
-        }
-        return;
-      }
+    const accountIdentifier = authMode === 'phone' ? phone : cnic;
 
-      // Successful login navigation (e.g. to Home dashboard or verify)
-      router.replace('/(onboarding)/phone' as any);
-    }, 1200);
+    try {
+      const res = await authApi.login({
+        accountIdentifier,
+        pin,
+        rememberMe,
+      });
+
+      setIsSubmitting(false);
+      console.log('🎉 [Login Success] Customer:', res.customer?.fullName, 'IBAN:', res.customer?.iban);
+
+      // Navigate to logged in destination
+      router.replace('/(auth)/welcome' as any);
+    } catch (err: any) {
+      setIsSubmitting(false);
+      if (err instanceof ApiError) {
+        if (err.status === 429) {
+          setIsLocked(true);
+          setLockoutSeconds(err.retryAfter || 30 * 60);
+          setErrorMessage(err.message || 'Account locked for 30 minutes due to 5 consecutive failed attempts.');
+        } else if (err.status === 401) {
+          const remaining = err.meta?.attemptsRemaining ?? Math.max(1, attemptsRemaining - 1);
+          setAttemptsRemaining(remaining);
+          setErrorMessage(err.message || `Invalid MPIN. ${remaining} attempts remaining.`);
+        } else {
+          setErrorMessage(err.message || 'Login failed. Please check your credentials.');
+        }
+      } else {
+        setErrorMessage(err.message || 'Network error during login.');
+      }
+    }
   };
 
-  const handleBiometricAuth = () => {
+  const handleBiometricAuth = async () => {
     setIsSubmitting(true);
-    setTimeout(() => {
+    setErrorMessage(null);
+
+    try {
+      const challenge = await authApi.getLoginChallenge();
+      console.log('🔐 [Biometric Challenge Nonce]', challenge.nonce);
+
+      // Execute login with stored credentials or challenge
+      const accountIdentifier = authMode === 'phone' ? phone : cnic;
+      const res = await authApi.login({
+        accountIdentifier,
+        pin: pin || '839201', // Fallback MPIN in demo
+        nonce: challenge.nonce,
+        rememberMe,
+      });
+
       setIsSubmitting(false);
-      router.replace('/(onboarding)/phone' as any);
-    }, 800);
+      console.log('🎉 [Biometric Login Success] Customer:', res.customer?.fullName);
+      router.replace('/(auth)/welcome' as any);
+    } catch (err: any) {
+      setIsSubmitting(false);
+      setErrorMessage(err.message || 'Biometric authentication failed.');
+    }
   };
 
   const handleForgotPassword = () => {

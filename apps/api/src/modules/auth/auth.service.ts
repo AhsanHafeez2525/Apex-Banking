@@ -7,7 +7,15 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import * as crypto from 'crypto';
-import { InMemoryDbService, StoredCustomer } from '../../common/data/in-memory-db.service.js';
+import { InMemoryDbService, StoredCustomer, StoredOtpChallenge } from '../../common/data/in-memory-db.service.js';
+import { MessagingService } from '../messaging/messaging.service.js';
+import { ChangePinDto, ChangePinResponseDto } from './dto/change-pin.dto.js';
+import {
+  ForgotPinRequestDto,
+  ForgotPinRequestResponseDto,
+  ResetPinDto,
+  ResetPinResponseDto,
+} from './dto/reset-pin.dto.js';
 import { LoginChallengeDto, LoginChallengeResponseDto, LoginDto, LoginResponseDto } from './dto/login.dto.js';
 import { RefreshTokenDto, RefreshTokenResponseDto } from './dto/refresh-token.dto.js';
 import { SetPinDto, SetPinResponseDto } from './dto/set-pin.dto.js';
@@ -15,8 +23,12 @@ import { SetPinDto, SetPinResponseDto } from './dto/set-pin.dto.js';
 @Injectable()
 export class AuthService {
   private readonly PIN_SALT = process.env.PIN_SALT || 'banking-pakistan-pin-salt-2026';
+  private readonly OTP_PEPPER = process.env.OTP_PEPPER || 'fintech-pakistan-secure-pepper-2026';
 
-  constructor(private readonly db: InMemoryDbService) {}
+  constructor(
+    private readonly db: InMemoryDbService,
+    private readonly messagingService: MessagingService,
+  ) {}
 
   validatePinRules(pin: string): void {
     if (!/^\d{6}$/.test(pin)) {
@@ -130,10 +142,7 @@ export class AuthService {
     let customer: StoredCustomer | undefined;
     const cleanId = accountIdentifier.trim();
 
-    if (cleanId.includes('-') || cleanId.length === 13) {
-      // Looks like CNIC
-      customer = this.db.getCustomerByCnic(cleanId);
-    } else {
+    if (cleanId.startsWith('+') || cleanId.startsWith('03') || /^3\d{9}$/.test(cleanId)) {
       // Looks like Phone
       let normalizedPhone = cleanId;
       if (normalizedPhone.startsWith('03')) {
@@ -144,6 +153,9 @@ export class AuthService {
         normalizedPhone = `+92${normalizedPhone}`;
       }
       customer = this.db.getCustomerByPhone(normalizedPhone);
+    } else {
+      // Looks like CNIC
+      customer = this.db.getCustomerByCnic(cleanId);
     }
 
     // Fallback: If in dev and no customer exists yet, create default seed customer so login works out of the box!
@@ -279,6 +291,147 @@ export class AuthService {
   async logout(refreshToken: string): Promise<{ success: boolean }> {
     this.db.deleteRefreshToken(refreshToken);
     return { success: true };
+  }
+
+  async changePin(dto: ChangePinDto): Promise<ChangePinResponseDto> {
+    const { accountIdentifier, currentPin, newPin, confirmPin } = dto;
+
+    if (confirmPin && newPin !== confirmPin) {
+      throw new BadRequestException('New PIN and confirmation PIN do not match.');
+    }
+
+    if (currentPin === newPin) {
+      throw new BadRequestException('New PIN cannot be the same as your current PIN.');
+    }
+
+    this.validatePinRules(newPin);
+
+    // Resolve customer by Phone or CNIC
+    let customer: StoredCustomer | undefined;
+    const cleanId = accountIdentifier.trim();
+    if (cleanId.startsWith('+') || cleanId.startsWith('03') || /^3\d{9}$/.test(cleanId)) {
+      let normalized = cleanId;
+      if (normalized.startsWith('03')) normalized = `+92${normalized.slice(1)}`;
+      else if (!normalized.startsWith('+') && normalized.startsWith('3')) normalized = `+92${normalized}`;
+      customer = this.db.getCustomerByPhone(normalized);
+    } else {
+      customer = this.db.getCustomerByCnic(cleanId);
+    }
+
+    if (!customer) {
+      throw new NotFoundException('Customer account not found.');
+    }
+
+    // Verify current PIN
+    const currentHash = this.hashPin(currentPin);
+    if (customer.pinHash !== currentHash) {
+      throw new UnauthorizedException('Current PIN is incorrect.');
+    }
+
+    customer.pinHash = this.hashPin(newPin);
+    customer.failedPinAttempts = 0;
+    customer.lockedUntil = undefined;
+    this.db.saveCustomer(customer);
+
+    return {
+      success: true,
+      message: 'PIN changed successfully.',
+    };
+  }
+
+  async forgotPinRequest(dto: ForgotPinRequestDto): Promise<ForgotPinRequestResponseDto> {
+    const { phone, cnic } = dto;
+
+    // Verify customer exists and phone+CNIC match
+    const customer = this.db.getCustomerByPhone(phone);
+    if (!customer || customer.cnic.replace(/\D/g, '') !== cnic.replace(/\D/g, '')) {
+      throw new NotFoundException('No account found matching this mobile number and CNIC combination.');
+    }
+
+    const challengeId = crypto.randomUUID();
+    const code = crypto.randomInt(100000, 999999).toString();
+    const codeHmac = crypto
+      .createHmac('sha256', this.OTP_PEPPER)
+      .update(`${code}:${challengeId}`)
+      .digest('hex');
+
+    const expiresIn = 120;
+    const challengeRecord: StoredOtpChallenge = {
+      challengeId,
+      phone,
+      phoneHash: this.db.hash(phone),
+      codeHmac,
+      code,
+      attempts: 0,
+      maxAttempts: 3,
+      expiresAt: Date.now() + expiresIn * 1000,
+      resendAfter: Date.now() + 60 * 1000,
+      purpose: 'step_up',
+    };
+
+    this.db.saveOtpChallenge(challengeRecord);
+
+    const delivery = await this.messagingService.sendWhatsAppOtp({
+      toPhone: phone,
+      code,
+      expiresInSeconds: expiresIn,
+    });
+
+    return {
+      challengeId,
+      expiresIn,
+      channel: delivery.channel,
+      debugCode: process.env.NODE_ENV !== 'production' ? code : undefined,
+    };
+  }
+
+  async resetPin(dto: ResetPinDto): Promise<ResetPinResponseDto> {
+    const { challengeId, phone, otp, newPin, confirmPin } = dto;
+
+    if (confirmPin && newPin !== confirmPin) {
+      throw new BadRequestException('New PIN and confirmation PIN do not match.');
+    }
+
+    this.validatePinRules(newPin);
+
+    // Verify OTP
+    const challenge = this.db.getOtpChallenge(challengeId);
+    if (!challenge || challenge.phone !== phone) {
+      throw new BadRequestException('Invalid or expired OTP challenge.');
+    }
+
+    const expectedHmac = crypto
+      .createHmac('sha256', this.OTP_PEPPER)
+      .update(`${otp}:${challengeId}`)
+      .digest('hex');
+
+    const isValid = crypto.timingSafeEqual(
+      Buffer.from(expectedHmac, 'hex'),
+      Buffer.from(challenge.codeHmac, 'hex'),
+    );
+
+    if (!isValid) {
+      throw new BadRequestException('Invalid OTP verification code.');
+    }
+
+    // Success, delete challenge
+    this.db.deleteOtpChallenge(challengeId);
+
+    // Update customer PIN
+    const customer = this.db.getCustomerByPhone(phone);
+    if (!customer) {
+      throw new NotFoundException('Customer account not found.');
+    }
+
+    customer.pinHash = this.hashPin(newPin);
+    customer.failedPinAttempts = 0;
+    customer.lockedUntil = undefined;
+    this.db.saveCustomer(customer);
+
+    return {
+      success: true,
+      message: 'PIN has been reset successfully. Please login with your new PIN.',
+    };
   }
 
   async getMe(customerId: string): Promise<any> {

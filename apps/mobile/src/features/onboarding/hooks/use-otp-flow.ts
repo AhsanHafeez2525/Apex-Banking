@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
+import { onboardingApi } from '../api/onboarding-api';
 import { OtpFlowState, OtpSession } from '../types';
+import { ApiError } from '@/services/api-client';
 
 export function useOtpFlow(initialPhone: string = '') {
   const [state, setState] = useState<OtpFlowState>('idle');
   const [phone, setPhone] = useState(initialPhone);
+  const [challengeId, setChallengeId] = useState<string | null>(null);
+  const [debugCode, setDebugCode] = useState<string | null>(null);
   const [session, setSession] = useState<OtpSession>({
     phone: initialPhone,
     maskedPhone: maskPhoneNumber(initialPhone),
@@ -38,60 +42,80 @@ export function useOtpFlow(initialPhone: string = '') {
     return () => clearInterval(interval);
   }, [state]);
 
-  const requestOtp = (targetPhone: string): Promise<boolean> => {
+  const requestOtp = async (targetPhone: string): Promise<boolean> => {
     setState('sending');
     setPhone(targetPhone);
     setErrorMessage(null);
 
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        setSession({
-          phone: targetPhone,
-          maskedPhone: maskPhoneNumber(targetPhone),
-          expiresInSeconds: 120,
-          resendCooldownSeconds: 60,
-          attemptsRemaining: 3,
-        });
-        setOtpCode('');
-        setState('awaitingCode');
-        resolve(true);
-      }, 700);
-    });
+    try {
+      const res = await onboardingApi.sendOtp(targetPhone, challengeId || undefined);
+      setChallengeId(res.challengeId);
+      if (res.debugCode) {
+        setDebugCode(res.debugCode);
+      }
+
+      setSession({
+        phone: targetPhone,
+        maskedPhone: maskPhoneNumber(targetPhone),
+        expiresInSeconds: res.expiresIn || 120,
+        resendCooldownSeconds: res.resendAfter || 60,
+        attemptsRemaining: 3,
+      });
+
+      setOtpCode('');
+      setState('awaitingCode');
+      return true;
+    } catch (err: any) {
+      if (err instanceof ApiError && err.status === 429) {
+        setState('locked');
+        setErrorMessage(err.message || 'Phone is temporarily locked due to too many requests.');
+      } else {
+        setState('idle');
+        setErrorMessage(err.message || 'Failed to send verification code. Please check your network.');
+      }
+      return false;
+    }
   };
 
-  const resendOtp = (): Promise<boolean> => {
-    if (session.resendCooldownSeconds > 0) return Promise.resolve(false);
+  const resendOtp = async (): Promise<boolean> => {
+    if (session.resendCooldownSeconds > 0) return false;
     return requestOtp(phone);
   };
 
-  const verifyOtp = (code: string): Promise<boolean> => {
+  const verifyOtp = async (code: string): Promise<{ success: boolean; next?: string }> => {
+    if (!challengeId) {
+      setErrorMessage('No active verification challenge found. Please request a new code.');
+      return { success: false };
+    }
+
     setState('verifying');
     setErrorMessage(null);
 
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        // Mock verification: "000000" or wrong code test
-        if (code === '000000' || code.endsWith('0')) {
-          const remaining = session.attemptsRemaining - 1;
+    try {
+      const res = await onboardingApi.verifyOtp(challengeId, phone, code);
+      setState('verified');
+      return { success: true, next: res.next };
+    } catch (err: any) {
+      if (err instanceof ApiError) {
+        if (err.status === 429) {
+          setState('locked');
+          setErrorMessage(err.message || 'Account locked due to consecutive wrong attempts.');
+        } else if (err.status === 422) {
+          setState('awaitingCode');
+          const remaining = err.meta?.attemptsRemaining ?? Math.max(1, session.attemptsRemaining - 1);
           setSession((prev) => ({ ...prev, attemptsRemaining: remaining }));
-
-          if (remaining <= 0) {
-            setState('locked');
-            setErrorMessage('Too many failed attempts. Account locked for 15 minutes.');
-            resolve(false);
-          } else {
-            setState('awaitingCode');
-            setErrorMessage(`That code isn't right. ${remaining} ${remaining === 1 ? 'try' : 'tries'} left.`);
-            setOtpCode('');
-            resolve(false);
-          }
+          setErrorMessage(err.message || `Invalid code. ${remaining} attempt(s) remaining.`);
+          setOtpCode('');
         } else {
-          // Success
-          setState('verified');
-          resolve(true);
+          setState('awaitingCode');
+          setErrorMessage(err.message || 'Verification failed. Please try again.');
         }
-      }, 800);
-    });
+      } else {
+        setState('awaitingCode');
+        setErrorMessage(err.message || 'Network error during verification.');
+      }
+      return { success: false };
+    }
   };
 
   const resetFlow = () => {
@@ -103,6 +127,8 @@ export function useOtpFlow(initialPhone: string = '') {
   return {
     state,
     phone,
+    challengeId,
+    debugCode,
     session,
     otpCode,
     errorMessage,
@@ -115,10 +141,11 @@ export function useOtpFlow(initialPhone: string = '') {
 }
 
 export function maskPhoneNumber(phone: string): string {
-  // e.g. "3001234567" -> "+92 300 ••• 4567"
+  // e.g. "3001234567" or "+923001234567" -> "+92 300 ••• 4567"
   const clean = phone.replace(/\D/g, '');
-  if (clean.length < 10) return '+92 ' + clean;
-  const prefix = clean.slice(0, 3);
-  const suffix = clean.slice(6, 10);
+  const digits = clean.startsWith('92') ? clean.slice(2) : clean.startsWith('0') ? clean.slice(1) : clean;
+  if (digits.length < 10) return '+92 ' + digits;
+  const prefix = digits.slice(0, 3);
+  const suffix = digits.slice(6, 10);
   return `+92 ${prefix} ••• ${suffix}`;
 }

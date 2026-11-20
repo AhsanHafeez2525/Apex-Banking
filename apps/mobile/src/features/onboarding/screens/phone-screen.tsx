@@ -13,6 +13,7 @@ import { useRouter } from 'expo-router';
 import { ArrowLeft, Lock } from 'lucide-react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { colors, radius, spacing } from '@/theme';
+import { onboardingApi } from '../api/onboarding-api';
 import { StepBadge } from '../components/step-badge';
 import { formatPakistaniMobile, PhoneInput } from '../components/phone-input';
 import { ConsentCheckbox } from '../components/consent-checkbox';
@@ -55,7 +56,7 @@ export function PhoneScreen() {
     }
   };
 
-  const handleSendCode = () => {
+  const handleSendCode = async () => {
     if (!isPhoneValid) {
       setError('Please enter a valid Pakistani mobile number starting with 3.');
       return;
@@ -66,14 +67,23 @@ export function PhoneScreen() {
     }
 
     setIsSubmitting(true);
-    // Simulate brief request dispatch
-    setTimeout(() => {
+    setError(null);
+
+    try {
+      const res = await onboardingApi.sendOtp(rawPhone);
       setIsSubmitting(false);
       router.push({
         pathname: '/(onboarding)/otp' as any,
-        params: { phone: rawPhone },
+        params: {
+          phone: rawPhone,
+          challengeId: res.challengeId,
+          debugCode: res.debugCode || '',
+        },
       });
-    }, 600);
+    } catch (err: any) {
+      setIsSubmitting(false);
+      setError(err.message || 'Failed to send OTP code. Please check your internet or try again later.');
+    }
   };
 
   return (

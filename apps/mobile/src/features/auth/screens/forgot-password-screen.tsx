@@ -16,6 +16,8 @@ import { useRouter } from 'expo-router';
 import { ArrowLeft, CheckCircle2, KeyRound, ShieldAlert, ShieldCheck } from 'lucide-react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { colors, radius, spacing } from '@/theme';
+import { authApi } from '../api/auth-api';
+import { ApiError } from '@/services/api-client';
 import { PinDotsInput } from '../components/pin-dots-input';
 import { PasswordRulesChecklist } from '../components/password-rules-checklist';
 import { PakistanFlag, formatPakistaniMobile, cleanPhoneInput } from '@/features/onboarding/components/phone-input';
@@ -28,6 +30,7 @@ export function ForgotPasswordScreen() {
   const router = useRouter();
 
   const [step, setStep] = useState<ForgotPasswordStep>('identity');
+  const [challengeId, setChallengeId] = useState<string | null>(null);
   const [phone, setPhone] = useState('3001234567');
   const [cnic, setCnic] = useState('42101-1234567-1');
   const [otp, setOtp] = useState('');
@@ -43,17 +46,26 @@ export function ForgotPasswordScreen() {
   const isOtpValid = otp.length === 6;
   const pinValidation = validatePin(newPin, confirmPin);
 
-  const handleIdentitySubmit = () => {
+  const handleIdentitySubmit = async () => {
     if (!isPhoneValid || !isCnicValid) {
       setErrorMessage('Please enter a valid 10-digit mobile number and 13-digit CNIC.');
       return;
     }
     setErrorMessage(null);
     setIsSubmitting(true);
-    setTimeout(() => {
+
+    try {
+      const res = await authApi.forgotPinRequest({ phone, cnic });
       setIsSubmitting(false);
+      setChallengeId(res.challengeId);
+      if (res.debugCode) {
+        console.log('🔑 [Dev Hint] Forgot PIN OTP Code:', res.debugCode);
+      }
       setStep('otp');
-    }, 1000);
+    } catch (err: any) {
+      setIsSubmitting(false);
+      setErrorMessage(err.message || 'Verification request failed. Please check your details.');
+    }
   };
 
   const handleOtpSubmit = () => {
@@ -62,24 +74,36 @@ export function ForgotPasswordScreen() {
       return;
     }
     setErrorMessage(null);
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setStep('new-pin');
-    }, 1000);
+    setStep('new-pin');
   };
 
-  const handleResetPinSubmit = () => {
+  const handleResetPinSubmit = async () => {
     if (!pinValidation.isValid) {
       setErrorMessage('Please fulfill all security rules before submitting.');
       return;
     }
+    if (!challengeId) {
+      setErrorMessage('No active reset session found. Please restart the process.');
+      return;
+    }
+
     setErrorMessage(null);
     setIsSubmitting(true);
-    setTimeout(() => {
+
+    try {
+      await authApi.resetPin({
+        challengeId,
+        phone,
+        otp,
+        newPin,
+        confirmPin,
+      });
       setIsSubmitting(false);
       setStep('success');
-    }, 1200);
+    } catch (err: any) {
+      setIsSubmitting(false);
+      setErrorMessage(err.message || 'Failed to reset PIN. Invalid or expired OTP.');
+    }
   };
 
   return (
