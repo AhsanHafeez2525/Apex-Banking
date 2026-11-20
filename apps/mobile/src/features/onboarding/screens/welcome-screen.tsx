@@ -9,7 +9,8 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { CreditCard, ShieldCheck, Zap } from 'lucide-react-native';
-import { colors, radius, spacing, typography } from '@/theme';
+import Svg, { Defs, RadialGradient, Rect, Stop, Polygon } from 'react-native-svg';
+import { colors, radius, spacing } from '@/theme';
 
 interface WelcomeScreenProps {
   partnerBankName?: string;
@@ -25,229 +26,287 @@ export function WelcomeScreen({
   };
 
   const handleLogin = () => {
-    // Phase 1 navigation or feedback
+    // Navigation to login flow
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <View style={styles.root}>
       <StatusBar style="light" />
 
-      <View style={styles.container}>
-        {/* Top Header & Brand Identity */}
-        <View style={styles.headerSection}>
-          <View style={styles.logoBadge}>
-            <Text style={styles.logoSymbol}>▲</Text>
-          </View>
-          <Text style={styles.brandTitle}>APEX BANKING</Text>
-          <Text style={styles.brandSubtitle}>
-            Next-Generation Banking Built on Institutional Trust
-          </Text>
-        </View>
-
-        {/* Phase 1 Value Props Cards (Aligned with DI-09 & DI-28) */}
-        <View style={styles.valuePropsSection}>
-          <View style={styles.valuePropCard}>
-            <View style={[styles.iconBox, { backgroundColor: colors.accentGoldLight }]}>
-              <Zap size={16} color={colors.accentGold} strokeWidth={2.5} />
-            </View>
-            <View style={styles.valuePropText}>
-              <Text style={styles.propTitle}>Instant Raast P2P Rails</Text>
-              <Text style={styles.propSubtitle}>
-                Free instant transfers to any Pakistani bank
-              </Text>
-            </View>
-          </View>
-
-          <View style={styles.valuePropCard}>
-            <View style={[styles.iconBox, { backgroundColor: colors.successLight }]}>
-              <ShieldCheck size={16} color={colors.success} strokeWidth={2.5} />
-            </View>
-            <View style={styles.valuePropText}>
-              <Text style={styles.propTitle}>NADRA Biometric Onboarding</Text>
-              <Text style={styles.propSubtitle}>
-                Open an account in under 10 minutes
-              </Text>
-            </View>
-          </View>
-
-          <View style={styles.valuePropCard}>
-            <View style={[styles.iconBox, { backgroundColor: colors.accentCyanLight }]}>
-              <CreditCard size={16} color={colors.accentCyan} strokeWidth={2.5} />
-            </View>
-            <View style={styles.valuePropText}>
-              <Text style={styles.propTitle}>Debit Card Controls</Text>
-              <Text style={styles.propSubtitle}>
-                Freeze, limits and alerts in one tap
-              </Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Bottom CTAs & Regulatory Notice */}
-        <View style={styles.footerSection}>
-          <Pressable
-            onPress={handleOpenAccount}
-            style={({ pressed }) => [
-              styles.primaryBtn,
-              pressed && styles.primaryBtnPressed,
-            ]}
-            accessibilityRole="button"
-            accessibilityLabel="Open a new account"
-          >
-            <Text style={styles.primaryBtnText}>OPEN A NEW ACCOUNT</Text>
-          </Pressable>
-
-          <Pressable
-            onPress={handleLogin}
-            style={styles.secondaryBtn}
-            accessibilityRole="button"
-            accessibilityLabel="I already have an account, log in"
-          >
-            <Text style={styles.secondaryBtnText}>
-              I already have an account ·{' '}
-              <Text style={styles.secondaryBtnHighlight}>Log in</Text>
-            </Text>
-          </Pressable>
-
-          {/* SBP Regulatory Compliance Notice (DI-33) */}
-          <Text style={styles.regulatoryText}>
-            Banking services provided by {partnerBankName}, licensed by the State
-            Bank of Pakistan.
-          </Text>
-        </View>
+      {/* Ambient Top Glow Gradient matching Image 1 */}
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Svg width="100%" height="100%">
+          <Defs>
+            <RadialGradient
+              id="ambientGlow"
+              cx="50%"
+              cy="16%"
+              rx="60%"
+              ry="26%"
+              fx="50%"
+              fy="16%"
+              gradientUnits="userSpaceOnUse"
+            >
+              <Stop offset="0%" stopColor="#F59E0B" stopOpacity="0.28" />
+              <Stop offset="45%" stopColor="#F59E0B" stopOpacity="0.08" />
+              <Stop offset="85%" stopColor="#080D1A" stopOpacity="0.0" />
+            </RadialGradient>
+          </Defs>
+          <Rect x="0" y="0" width="100%" height="100%" fill="url(#ambientGlow)" />
+        </Svg>
       </View>
-    </SafeAreaView>
+
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.container}>
+          {/* Header Branding */}
+          <View style={styles.brandSection}>
+            {/* Specular Aura Logo Badge */}
+            <View style={styles.logoBadgeContainer}>
+              <View style={styles.logoBadge}>
+                <Svg width={28} height={28} viewBox="0 0 24 24">
+                  <Polygon points="12,3 22,20 2,20" fill="#F59E0B" />
+                </Svg>
+              </View>
+            </View>
+
+            <Text style={styles.brandTitle}>APEX BANKING</Text>
+            <Text style={styles.brandSubtitle}>
+              Next-Generation Banking Built on Institutional{'\n'}Trust
+            </Text>
+          </View>
+
+          {/* Value Propositions Cards */}
+          <View style={styles.cardsSection}>
+            {/* Card 1: Instant Raast */}
+            <View style={styles.featureCard}>
+              <View style={[styles.iconBox, styles.iconBoxAmber]}>
+                <Zap size={18} color="#F59E0B" strokeWidth={2.4} />
+              </View>
+              <View style={styles.cardTextCol}>
+                <Text style={styles.cardTitle}>Instant Raast P2P Rails</Text>
+                <Text style={styles.cardSubtitle}>
+                  Free instant transfers to any Pakistani bank
+                </Text>
+              </View>
+            </View>
+
+            {/* Card 2: NADRA Biometric */}
+            <View style={styles.featureCard}>
+              <View style={[styles.iconBox, styles.iconBoxEmerald]}>
+                <ShieldCheck size={18} color="#10B981" strokeWidth={2.4} />
+              </View>
+              <View style={styles.cardTextCol}>
+                <Text style={styles.cardTitle}>NADRA Biometric Onboarding</Text>
+                <Text style={styles.cardSubtitle}>
+                  Open an account in under 10 minutes
+                </Text>
+              </View>
+            </View>
+
+            {/* Card 3: Debit Card Controls */}
+            <View style={styles.featureCard}>
+              <View style={[styles.iconBox, styles.iconBoxCyan]}>
+                <CreditCard size={18} color="#38BDF8" strokeWidth={2.4} />
+              </View>
+              <View style={styles.cardTextCol}>
+                <Text style={styles.cardTitle}>Debit Card Controls</Text>
+                <Text style={styles.cardSubtitle}>
+                  Freeze, limits and alerts in one tap
+                </Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Action CTAs & Regulatory Footer */}
+          <View style={styles.actionSection}>
+            <Pressable
+              onPress={handleOpenAccount}
+              style={({ pressed }) => [
+                styles.primaryButton,
+                pressed && styles.primaryButtonPressed,
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel="Open a new account"
+            >
+              <Text style={styles.primaryButtonText}>OPEN A NEW ACCOUNT</Text>
+            </Pressable>
+
+            <Pressable
+              onPress={handleLogin}
+              style={styles.loginRow}
+              accessibilityRole="button"
+              accessibilityLabel="I already have an account, log in"
+            >
+              <Text style={styles.loginTextRegular}>
+                I already have an account ·{' '}
+                <Text style={styles.loginTextGold}>Log in</Text>
+              </Text>
+            </Pressable>
+
+            <Text style={styles.regulatoryText}>
+              Banking services provided by {partnerBankName}, licensed by{'\n'}the
+              State Bank of Pakistan.
+            </Text>
+          </View>
+        </View>
+      </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: '#080D1A',
+  },
   safeArea: {
     flex: 1,
-    backgroundColor: colors.background,
   },
   container: {
     flex: 1,
-    backgroundColor: colors.background,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
+    paddingHorizontal: 22,
+    paddingTop: 18,
+    paddingBottom: 16,
     justifyContent: 'space-between',
   },
-  headerSection: {
+  brandSection: {
     alignItems: 'center',
-    marginTop: spacing.xl,
+    marginTop: 10,
+  },
+  logoBadgeContainer: {
+    marginBottom: 18,
+    shadowColor: '#F59E0B',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.55,
+    shadowRadius: 24,
+    elevation: 10,
   },
   logoBadge: {
-    width: 60,
-    height: 60,
-    borderRadius: radius.xl,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    width: 68,
+    height: 68,
+    borderRadius: 20,
+    backgroundColor: 'rgba(28, 22, 16, 0.88)',
     borderWidth: 1.5,
-    borderColor: 'rgba(245, 158, 11, 0.5)',
+    borderColor: 'rgba(245, 158, 11, 0.75)',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: spacing.md,
-    shadowColor: colors.accentGold,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 16,
-    elevation: 8,
-  },
-  logoSymbol: {
-    fontSize: 28,
-    color: colors.accentGold,
-    fontWeight: '900',
   },
   brandTitle: {
-    ...typography.display,
-    color: colors.foreground,
+    fontSize: 24,
+    lineHeight: 28,
+    fontWeight: '900',
+    color: '#FFFFFF',
+    letterSpacing: 0.3,
     textAlign: 'center',
   },
   brandSubtitle: {
-    ...typography.subhead,
-    color: colors.textSecondary,
+    fontSize: 13.5,
+    lineHeight: 19,
+    fontWeight: '500',
+    color: '#94A3B8',
     textAlign: 'center',
-    marginTop: spacing.xs,
-    paddingHorizontal: spacing.md,
+    marginTop: 6,
+    paddingHorizontal: 16,
   },
-  valuePropsSection: {
-    gap: spacing.sm,
-    marginVertical: spacing.lg,
+  cardsSection: {
+    gap: 11,
+    marginVertical: 18,
   },
-  valuePropCard: {
+  featureCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
-    backgroundColor: colors.card,
+    gap: 14,
+    backgroundColor: 'rgba(16, 26, 46, 0.82)',
     borderWidth: 1,
-    borderColor: colors.cardBorder,
-    borderRadius: radius.lg,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
+    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderRadius: 14,
+    paddingVertical: 13,
+    paddingHorizontal: 14,
   },
   iconBox: {
-    width: 32,
-    height: 32,
-    borderRadius: radius.md,
+    width: 42,
+    height: 42,
+    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
+    borderWidth: 1,
   },
-  valuePropText: {
+  iconBoxAmber: {
+    backgroundColor: 'rgba(245, 158, 11, 0.16)',
+    borderColor: 'rgba(245, 158, 11, 0.28)',
+  },
+  iconBoxEmerald: {
+    backgroundColor: 'rgba(16, 185, 129, 0.16)',
+    borderColor: 'rgba(16, 185, 129, 0.28)',
+  },
+  iconBoxCyan: {
+    backgroundColor: 'rgba(56, 189, 248, 0.16)',
+    borderColor: 'rgba(56, 189, 248, 0.28)',
+  },
+  cardTextCol: {
     flex: 1,
   },
-  propTitle: {
-    ...typography.headline,
-    color: colors.textPrimary,
+  cardTitle: {
+    fontSize: 14.5,
+    lineHeight: 18,
     fontWeight: '700',
+    color: '#FFFFFF',
   },
-  propSubtitle: {
-    ...typography.footnote,
-    color: colors.textSecondary,
+  cardSubtitle: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontWeight: '400',
+    color: '#94A3B8',
     marginTop: 2,
   },
-  footerSection: {
-    gap: spacing.sm,
+  actionSection: {
+    alignItems: 'center',
+    width: '100%',
+    paddingBottom: 4,
   },
-  primaryBtn: {
-    backgroundColor: colors.accentGold,
-    borderRadius: radius.lg,
-    paddingVertical: spacing.md,
+  primaryButton: {
+    width: '100%',
+    height: 52,
+    backgroundColor: '#F59E0B',
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: colors.accentGold,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    elevation: 4,
+    shadowColor: '#F59E0B',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.48,
+    shadowRadius: 18,
+    elevation: 8,
   },
-  primaryBtnPressed: {
+  primaryButtonPressed: {
     opacity: 0.9,
     transform: [{ scale: 0.99 }],
   },
-  primaryBtnText: {
-    ...typography.headline,
-    color: colors.btnPrimaryText,
+  primaryButtonText: {
+    fontSize: 14.5,
     fontWeight: '800',
-    letterSpacing: 0.5,
+    color: '#090E17',
+    letterSpacing: 0.6,
   },
-  secondaryBtn: {
-    paddingVertical: spacing.sm,
+  loginRow: {
+    paddingVertical: 12,
     alignItems: 'center',
   },
-  secondaryBtnText: {
-    ...typography.subhead,
-    color: colors.textSecondary,
+  loginTextRegular: {
+    fontSize: 13,
+    color: '#CBD5E1',
+    fontWeight: '500',
   },
-  secondaryBtnHighlight: {
-    color: colors.accentGold,
+  loginTextGold: {
+    color: '#F59E0B',
     fontWeight: '700',
     textDecorationLine: 'underline',
   },
   regulatoryText: {
-    ...typography.caption,
-    color: colors.textTertiary,
+    fontSize: 10.5,
+    lineHeight: 15,
+    color: '#64748B',
     textAlign: 'center',
-    lineHeight: 14,
-    paddingHorizontal: spacing.sm,
+    marginTop: 4,
   },
 });
