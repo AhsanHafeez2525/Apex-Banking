@@ -12,6 +12,8 @@
     "mobile": "pnpm --filter mobile dev",
     "mobile:android": "pnpm --filter mobile android",
     "mobile:ios": "pnpm --filter mobile ios",
+    "mobile:run:android": "pnpm --filter mobile run:android",
+    "mobile:run:ios": "pnpm --filter mobile run:ios",
     "lint": "turbo lint",
     "check-types": "turbo check-types",
     "format": "prettier --write \"**/*.{ts,tsx,md,json}\""
