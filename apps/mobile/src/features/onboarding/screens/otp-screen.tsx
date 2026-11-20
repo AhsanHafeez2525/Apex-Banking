@@ -56,8 +56,11 @@ export function OtpScreen() {
       if (result.next === 'login') {
         router.replace('/(auth)/login' as any);
       } else {
-        // Navigates forward
-        router.replace('/(auth)/welcome' as any);
+        // Navigates forward to Step 3 of 5 (Scan Smart CNIC)
+        router.replace({
+          pathname: '/(onboarding)/scan-cnic',
+          params: { phone },
+        } as any);
       }
     }
   };
