@@ -6,19 +6,29 @@
 **Typography Strategy:** 100% Unified **Inter** with OpenType Tabular Figures (`tnum`)  
 **Scope:** Functional Requirements Phase 1 (P0) — [docs/requirements.md](../requirements.md)  
 **Deliverables:**
-- 📑 **High-Fidelity Prototype PDF (7 Pages, 14 Screens in Linear Sequence):** [banking-mvp-phase1-screens.pdf](banking-mvp-phase1-screens.pdf)
+- 📑 **High-Fidelity Prototype PDF (9 Pages, 18 Screens in Linear Sequence):** [banking-mvp-phase1-screens.pdf](banking-mvp-phase1-screens.pdf)
 - 🌐 **Interactive Standalone HTML Prototype:** [banking-mvp-phase1-screens.html](banking-mvp-phase1-screens.html)
 
 ---
 
-## 1. Prototype Sequence & End-to-End User Journey (14 Screens)
+## 1. Prototype Sequence & End-to-End User Journey (18 Screens)
 
 The prototype screens are strictly ordered in a continuous, realistic user journey:
 
 ```
-[Phase 1: App Launch & Number Entry]
+[Phase 1: App Launch & Brand Onboarding]
 Screen 01: Splash Screen / Welcome (Brand Identity, Partner Bank SBP License, Value Props)
    ↓
+[Phase 1A: Authentication, Login & Recovery Suite]
+Screen 01A: Institutional Login & Biometric Access (Mobile/CNIC Toggle, 6-Digit MPIN, Face ID, 5-Attempt Lockout)
+   ↓
+Screen 01B: Forgot Password / Identity Recovery (NADRA CNIC + Mobile Validation, SMS OTP Verification, Countdown)
+   ↓
+Screen 01C: Change Security MPIN Lifecycle (Current PIN Verification, Anti-Pattern Rules, Real-Time Validation)
+   ↓
+Screen 01D: Credential Reset & Security Audit State (Enclave Sync, Instant Push/SMS Dispatch NOT-3, Emergency Freeze)
+   ↓
+[Phase 1B: New User Onboarding]
 Screen 02: Step 1 of 5 — Enter Mobile Number (+92 Format, Device Registration, Unbundled Consent, Full Keypad)
    ↓
 [Phase 2: OTP & Identity Verification]
@@ -63,12 +73,45 @@ Screen 14: Transaction Detail Bottom Sheet (3-Stage Status Timeline, Merchant Re
   - *Debit Card Controls:* Freeze, limits, and real-time transaction alerts in one tap (DI-09).
 - **Conversion CTAs & Regulatory Copy:**
   - Primary: *"OPEN A NEW ACCOUNT"* (Amber-to-Gold gradient).
-  - Secondary: *"I already have an account · Log in"*.
+  - Secondary: *"I already have an account · Log in"* (Routes directly to Screen 01A).
   - Regulatory Footnote (DI-33): *"Banking services provided by [Partner Bank Ltd], licensed by the State Bank of Pakistan."*
 
 ---
 
-### 2.2 Screen 02: Mobile Phone Number Entry (Step 1 of 5)
+### 2.2 Screen 01A: Institutional Login & Biometrics
+- **Dual Identifier Input:** Supports registered Pakistani mobile number (`+92 300 1234567`) or 13-digit NADRA CNIC (`42101-1234567-1`).
+- **6-Digit MPIN Cells with Visibility Toggle:** Masked bullet dots with smooth focus styling, eye toggle for unmasking, preventing transcription errors while preserving privacy in transit.
+- **Hardware-Neutral Biometric Sign-in (AUTH-2):** Dynamic trigger for Face ID (iOS) / Fingerprint (Android). Biometric unlock accesses the hardware keystore private key to sign a nonce challenge without exposing credentials.
+- **Brute-Force Rate Limiting (AUTH-1):** Strict 5-attempt countdown before triggering an automatic 30-minute lockout.
+- **Accessible Authentication (WCAG 2.2 AA):** Password managers supported, paste enabled, no cognitive memory puzzle barriers.
+
+---
+
+### 2.3 Screen 01B: Forgot Password / Identity Recovery
+- **Multi-Factor Identity Challenge:** Binds the customer's bound phone number and 13-digit NADRA CNIC against core banking records.
+- **Asynchronous OTP Step-Up:** Dispatches a 6-digit OTP to the registered SIM with an active countdown timer (`01:58`) and rate-limited resend.
+- **Argon2id Standards:** Outlines cryptographic compliance and prevents credential exposure.
+
+---
+
+### 2.4 Screen 01C: Change Security MPIN Lifecycle
+- **Existing Credential Verification:** Verifies the current 6-digit MPIN with a 5-attempt tracker before allowing modification.
+- **Real-Time Anti-Pattern Validator (AUTH-1):**
+  - Rejects sequential numbers (e.g. `123456`, `654321`).
+  - Rejects repeating digits (e.g. `111111`, `999999`).
+  - Enforces distinctness from current PIN and confirmation matching.
+- **Immediate Security Notification Disclosure (NOT-3):** Explicit notice that an immediate push and SMS alert will be dispatched to all bound devices.
+
+---
+
+### 2.5 Screen 01D: Credential Reset & Security Audit State
+- **Cryptographic Enclave Confirmation:** Confirms Argon2id hash update in hardware keystore (ONB-7).
+- **Cooling-Off Period (AUTH-5, SEC-1):** Activates a 24-hour reduced limit (PKR 25,000) on external outbound transfers to mitigate fraud following PIN reset.
+- **Emergency Action Link:** Instant one-tap "Didn't make this change? Freeze Account Instantly" action.
+
+---
+
+### 2.6 Screen 02: Mobile Phone Number Entry (Step 1 of 5)
 - **Standardized 5-Step Model (DI-01):** Progress indicator standardized to *Step 1 of 5 · Enter Mobile*.
 - **Country Selector:** Pre-selected `🇵🇰 +92` dropdown pill formatted for Pakistani mobile prefixes (`300 1234567`).
 - **Device Security Notice (DI-05):** Discloses cryptographic hardware enclave registration: *"We'll register this phone as your secure device. Your account will only work on this phone."*
@@ -80,34 +123,34 @@ Screen 14: Transaction Detail Bottom Sheet (3-Stage Status Timeline, Merchant Re
 
 ---
 
-### 2.3 Screen 03: OTP Verification (Step 2 of 5)
+### 2.7 Screen 03: OTP Verification (Step 2 of 5)
 - **6-Digit Input Cells (DI-02, ONB-1):** 6 explicit OTP cells with focus states.
 - **Native Autofill:** iOS `oneTimeCode` and Android SMS Retriever API support.
 - **Rate-Limiting & Lockout (DI-02):** "3 attempts remaining" indicator and 15-minute brute-force lockout rule.
 
 ---
 
-### 2.4 Screen 04: Smart CNIC Dual-Scan (Step 3 of 5)
+### 2.8 Screen 04: Smart CNIC Dual-Scan (Step 3 of 5)
 - **Dual-Sided Capture (DI-06):** Front & Back selector (`[ Front Captured ✓ ]  [ Back of CNIC 📷 ]`).
 - **Editable OCR Fields (DI-06, ONB-2):** Pre-filled, user-editable confirmation card for Legal Name, CNIC, DOB, and Expiry.
 - **Quality Guidance (DI-06):** On-device computer vision rejects blurry images and reflections before upload.
 
 ---
 
-### 2.5 Screen 05: Liveness & PIN Setup (Step 4 & 5 of 5)
+### 2.9 Screen 05: Liveness & PIN Setup (Step 4 & 5 of 5)
 - **Asynchronous KYC Lifecycle (DI-07):** Status badge shows *Checks Running with NADRA (2-5 mins)*; clarifies approval occurs asynchronously with push/SMS notifications.
 - **PIN Setup & Confirmation (DI-07, AUTH-1):** One unified 6-digit PIN with confirmation step and weak PIN blocklist (`123456`, `111111` blocked).
 - **Valid 24-Character Pakistani IBAN (DI-11):** Formatted as `PK36 SCBL 0000 0011 2345 6702`.
 
 ---
 
-### 2.6 Screen 06: Biometric Authentication Lock
+### 2.10 Screen 06: Biometric Authentication Lock
 - **Hardware-Neutral Biometrics (DI-34):** Dynamic OS detection for Face ID, Touch ID, or Fingerprint.
 - **Security Guardrails (DI-08):** Device integrity block check (`AUTH-6`), 14:59 lockout countdown timer, and OS app-switcher privacy blur shield (`AUTH-4`).
 
 ---
 
-### 2.7 Screen 07 & 08: Core Dashboard & Ledger History
+### 2.11 Screen 07 & 08: Core Dashboard & Ledger History
 - **Balance Masking (DI-10, ACC-1):** Eye toggle hides amounts (`Rs ••••••`).
 - **Unread Notification Dot (DI-10, NOT-2):** Header bell badge indicates unread transactional notices.
 - **Phase 1 Quick Actions (DI-09):** `Send Money`, `Pay Bills`, `Top-Up`, `Beneficiaries`.
@@ -117,7 +160,7 @@ Screen 14: Transaction Detail Bottom Sheet (3-Stage Status Timeline, Merchant Re
 
 ---
 
-### 2.8 Screen 09 & 10: Multi-Rail Transfer & Confirmation Bottom Sheet
+### 2.12 Screen 09 & 10: Multi-Rail Transfer & Confirmation Bottom Sheet
 - **Rail Selector (DI-14):** Raast P2P, Intra-Bank, and IBFT / 1LINK choices with dynamic fee calculation.
 - **Cooling-Off Threshold (DI-14, TRF-7):** Notice for new payees (Rs 25,000 maximum for first hour).
 - **Dynamic Limits (DI-14, DI-32):** Real-time remaining quota from `GET /v1/limits`.
@@ -127,7 +170,7 @@ Screen 14: Transaction Detail Bottom Sheet (3-Stage Status Timeline, Merchant Re
 
 ---
 
-### 2.9 Screen 11 & 12: Receipts & 1Bill Utility Payment
+### 2.13 Screen 11 & 12: Receipts & 1Bill Utility Payment
 - **Masked Recipient Phone (DI-16, TRF-8):** `0300 •••• 543` masking.
 - **Multi-State Receipts (DI-16, TRF-3):** Demonstrates Completed, Pending, and Failed terminal states.
 - **1Bill Utilities (DI-17):** Biller catalog search (BIL-1), saved biller nicknames (BIL-4), mobile network top-ups, and duplicate payment check (TC-BIL-02).
@@ -135,7 +178,7 @@ Screen 14: Transaction Detail Bottom Sheet (3-Stage Status Timeline, Merchant Re
 
 ---
 
-### 2.10 Screen 13 & 14: Card Security & Detail Bottom Sheet
+### 2.14 Screen 13 & 14: Card Security & Detail Bottom Sheet
 - **POS Spending Limit (DI-18, CRD-4):** Dedicated in-store daily spending limit editor alongside ATM and e-commerce thresholds.
 - **Card Lifecycle (DI-18):** Confirmation dialog on freeze, biometric challenge on unfreeze (`TC-CRD-02`), and permanent loss termination (`CRD-5`).
 - **Transaction Lifecycle Timeline (DI-19, ACC-4):** Exact timestamped progression (Initiated → Aggregator Processed → Utility Settled).

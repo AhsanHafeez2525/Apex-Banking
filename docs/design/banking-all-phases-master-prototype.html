@@ -828,9 +828,491 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
     <span>Part 1 · Splash Welcome &amp; Mobile Number Entry (Screens 01 &amp; 02)</span>
-    <span>Page 1 of 26 · Updated for Design Review Issues DI-01 to DI-35</span>
+    <span>Page 1 of 28 · Updated for Design Review Issues DI-01 to DI-35</span>
   </div>
 </div>
+<!-- PAGE 1B: Screens 01A & 01B (Auth Suite Part 1) -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">APEX BANKING — PROTOTYPE FLOW</div>
+          <div class="brand-subtitle">Phase 1 MVP · Screens 01A &amp; 01B · Institutional Login &amp; Forgot Password Recovery</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Journey:</strong> Auth 1. Returning User Login → 2. Credential Recovery (Forgot MPIN)</div>
+        <div><strong>Requirement:</strong> AUTH-1, AUTH-2, AUTH-6, ONB-1, NOT-3 (P0)</div>
+        <div><strong>Font:</strong> Inter (Single Unified with tnum)</div>
+      </div>
+    </div>
+
+    <div class="screens-row">
+      <!-- SCREEN 01A: Institutional Login & Biometrics -->
+      <div class="phone-mockup">
+        <div class="status-bar" style="background: #070B14; color: #FFFFFF;">
+          <span>9:41</span>
+          <div class="dynamic-island"></div>
+          <span>5G 98%</span>
+        </div>
+        <div class="screen-content" style="padding: 12px 14px 8px 14px; justify-content: space-between;">
+          <!-- Top nav -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(28, 44, 74, 0.5); display: flex; align-items: center; justify-content: center; font-size: 10pt; color: #FFFFFF; cursor: pointer;">
+                ←
+              </div>
+              <span class="badge-pill badge-gold" style="font-size: 5.8pt; letter-spacing: 0.5px;">ENCLAVE 256-BIT</span>
+            </div>
+
+            <!-- Brand Section -->
+            <div style="text-align: center; margin-bottom: 10px;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(245,158,11,0.45); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px auto; box-shadow: 0 0 16px rgba(245,158,11,0.25);">
+                <span style="font-size: 16px; color: #F59E0B; font-weight: 800;">▲</span>
+              </div>
+              <h2 style="font-size: 11.5pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; line-height: 1.15;">
+                Welcome Back
+              </h2>
+              <p style="font-size: 6.2pt; color: #94A3B8; margin-top: 2px;">
+                Sign in to your Apex Institutional Account
+              </p>
+            </div>
+
+            <!-- Toggle Tab: Mobile / CNIC -->
+            <div style="display: flex; background: rgba(20, 32, 54, 0.70); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 2px; margin-bottom: 8px;">
+              <div style="flex: 1; text-align: center; padding: 4px; background: rgba(28, 44, 74, 0.95); border-radius: 6px; font-size: 6pt; font-weight: 700; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 4px;">
+                <span>📱</span> Mobile Number
+              </div>
+              <div style="flex: 1; text-align: center; padding: 4px; font-size: 6pt; font-weight: 600; color: #94A3B8; display: flex; align-items: center; justify-content: center; gap: 4px;">
+                <span>🪪</span> NADRA CNIC
+              </div>
+            </div>
+
+            <!-- Form Card -->
+            <div style="background: rgba(20, 32, 54, 0.75); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 8px 10px; margin-bottom: 6px;">
+              <!-- Field 1: Mobile -->
+              <div style="margin-bottom: 7px;">
+                <div style="font-size: 5.6pt; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px;">
+                  REGISTERED MOBILE NUMBER
+                </div>
+                <div style="display: flex; align-items: center; background: rgba(13, 22, 38, 0.85); border: 1.5px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 4px 8px; gap: 6px;">
+                  <span style="font-size: 9pt;">🇵🇰</span>
+                  <span style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF; border-right: 1px solid rgba(255,255,255,0.15); padding-right: 6px;">+92</span>
+                  <span class="tnum" style="font-size: 8pt; font-weight: 700; color: #FFFFFF; letter-spacing: 0.5px;">300 1234567</span>
+                </div>
+              </div>
+
+              <!-- Field 2: 6-Digit MPIN -->
+              <div style="margin-bottom: 6px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                  <span style="font-size: 5.6pt; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.5px;">6-DIGIT SECURITY MPIN</span>
+                  <span style="font-size: 5.5pt; color: #38BDF8; font-weight: 600; cursor: pointer;">Show PIN 👁</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; gap: 4px;">
+                  <div style="flex: 1; height: 32px; background: rgba(13, 22, 38, 0.85); border: 1.5px solid rgba(245,158,11,0.5); border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 8px; height: 8px; border-radius: 4px; background: #F59E0B;"></div>
+                  </div>
+                  <div style="flex: 1; height: 32px; background: rgba(13, 22, 38, 0.85); border: 1.5px solid rgba(245,158,11,0.5); border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 8px; height: 8px; border-radius: 4px; background: #F59E0B;"></div>
+                  </div>
+                  <div style="flex: 1; height: 32px; background: rgba(13, 22, 38, 0.85); border: 1.5px solid rgba(245,158,11,0.5); border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 8px; height: 8px; border-radius: 4px; background: #F59E0B;"></div>
+                  </div>
+                  <div style="flex: 1; height: 32px; background: rgba(13, 22, 38, 0.85); border: 1.5px solid rgba(245,158,11,0.5); border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 8px; height: 8px; border-radius: 4px; background: #F59E0B;"></div>
+                  </div>
+                  <div style="flex: 1; height: 32px; background: rgba(13, 22, 38, 0.85); border: 1.5px solid #F59E0B; border-radius: 6px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 8px rgba(245,158,11,0.3);">
+                    <div style="width: 2px; height: 16px; background: #F59E0B;"></div>
+                  </div>
+                  <div style="flex: 1; height: 32px; background: rgba(13, 22, 38, 0.85); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 6px;"></div>
+                </div>
+              </div>
+
+              <!-- Utility row -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; margin-bottom: 4px;">
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <div style="width: 12px; height: 12px; border-radius: 3px; background: #F59E0B; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #080D1A; font-weight: 800;">✓</div>
+                  <span style="font-size: 6pt; color: #94A3B8;">Remember Mobile</span>
+                </div>
+                <div style="font-size: 6pt; color: #F59E0B; font-weight: 700; cursor: pointer;">
+                  Forgot PIN?
+                </div>
+              </div>
+
+              <!-- Brute-Force Rate Limiting Notice -->
+              <div style="background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 6px; padding: 4px 6px; display: flex; align-items: center; gap: 6px; margin-top: 4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span style="font-size: 5.6pt; color: #CBD5E1; line-height: 1.2;">
+                  <strong>5 attempts remaining</strong> before 30-min security lock (AUTH-1)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom CTAs -->
+          <div>
+            <div class="btn-mock-gold" style="font-size: 7.2pt; padding: 8px; box-shadow: 0 4px 14px rgba(245,158,11,0.35); margin-bottom: 6px;">
+              LOG IN
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 6px; margin: 4px 0;">
+              <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.08);"></div>
+              <span style="font-size: 5.2pt; font-weight: 700; color: #64748B; letter-spacing: 0.5px;">OR FAST SIGN-IN</span>
+              <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.08);"></div>
+            </div>
+
+            <!-- Biometric Quick Button -->
+            <div style="background: rgba(20, 32, 54, 0.70); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 6px 10px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; margin-bottom: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M7 21H5a2 2 0 0 1-2-2v-2M17 21h2a2 2 0 0 0 2-2v-2M9 9h.01M15 9h.01M9 15c.83 1 2.17 1 3 1s2.17 0 3-1"></path></svg>
+              <span style="font-size: 6.6pt; font-weight: 700; color: #FFFFFF;">Quick Login with Face ID</span>
+            </div>
+
+            <div style="text-align: center; font-size: 6.2pt; color: #94A3B8;">
+              Don't have an account? <span style="color: #F59E0B; font-weight: 700; text-decoration: underline;">Open an account</span>
+            </div>
+          </div>
+        </div>
+        <div class="home-bar" style="background: #070B14;"><div class="home-indicator" style="background: #475569;"></div></div>
+      </div>
+
+      <!-- SCREEN 01B: Forgot Password / Identity Recovery -->
+      <div class="phone-mockup">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="dynamic-island"></div>
+          <span>5G 98%</span>
+        </div>
+        <div class="screen-content" style="padding: 12px 14px 8px 14px; justify-content: space-between;">
+          <!-- Top nav -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(28, 44, 74, 0.5); display: flex; align-items: center; justify-content: center; font-size: 10pt; color: #FFFFFF; cursor: pointer;">
+                ←
+              </div>
+              <span class="badge-pill badge-blue" style="font-size: 5.8pt; letter-spacing: 0.5px;">STEP 1 OF 3 · IDENTITY</span>
+            </div>
+
+            <!-- Title -->
+            <div style="margin-bottom: 10px;">
+              <h2 style="font-size: 11.5pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; line-height: 1.15;">
+                Forgot Security MPIN?
+              </h2>
+              <p style="font-size: 6.2pt; color: #94A3B8; margin-top: 2px;">
+                Verify your identity with your registered phone number &amp; NADRA CNIC.
+              </p>
+            </div>
+
+            <!-- Inputs Card -->
+            <div style="background: rgba(20, 32, 54, 0.75); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 8px 10px; margin-bottom: 8px;">
+              <!-- Field 1: Phone -->
+              <div style="margin-bottom: 8px;">
+                <div style="font-size: 5.6pt; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;">
+                  REGISTERED MOBILE NUMBER
+                </div>
+                <div style="display: flex; align-items: center; background: rgba(13, 22, 38, 0.85); border: 1.5px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 4px 8px; gap: 6px;">
+                  <span style="font-size: 9pt;">🇵🇰</span>
+                  <span style="font-size: 7.2pt; font-weight: 700; color: #FFFFFF; border-right: 1px solid rgba(255,255,255,0.15); padding-right: 6px;">+92</span>
+                  <span class="tnum" style="font-size: 8pt; font-weight: 700; color: #FFFFFF;">300 1234567</span>
+                </div>
+              </div>
+
+              <!-- Field 2: CNIC -->
+              <div style="margin-bottom: 8px;">
+                <div style="font-size: 5.6pt; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;">
+                  13-DIGIT NADRA CNIC
+                </div>
+                <div style="background: rgba(13, 22, 38, 0.85); border: 1.5px solid rgba(56, 189, 248, 0.4); border-radius: 8px; padding: 6px 8px;">
+                  <span class="tnum" style="font-size: 8pt; font-weight: 700; color: #FFFFFF; letter-spacing: 0.5px;">42101-1234567-1</span>
+                </div>
+              </div>
+
+              <!-- Info banner -->
+              <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.20); border-radius: 6px; padding: 5px 6px; display: flex; align-items: center; gap: 6px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span style="font-size: 5.5pt; color: #CBD5E1; line-height: 1.2;">
+                  We will verify against NADRA records and dispatch a 6-digit OTP to your registered phone.
+                </span>
+              </div>
+            </div>
+
+            <!-- Mini OTP Verification Preview Box -->
+            <div style="background: rgba(20, 32, 54, 0.55); border: 1px dashed rgba(255,255,255,0.12); border-radius: 10px; padding: 6px 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <span style="font-size: 5.5pt; font-weight: 700; color: #94A3B8;">STEP 2: OTP VERIFICATION PREVIEW</span>
+                <span class="tnum" style="font-size: 5.5pt; color: #F59E0B; font-weight: 700;">⏱ 01:58</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 4px;">
+                <div style="flex: 1; height: 26px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8pt; font-weight: 700; color: #FFFFFF;">4</div>
+                <div style="flex: 1; height: 26px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8pt; font-weight: 700; color: #FFFFFF;">8</div>
+                <div style="flex: 1; height: 26px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8pt; font-weight: 700; color: #FFFFFF;">2</div>
+                <div style="flex: 1; height: 26px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8pt; font-weight: 700; color: #FFFFFF;">9</div>
+                <div style="flex: 1; height: 26px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8pt; font-weight: 700; color: #FFFFFF;">1</div>
+                <div style="flex: 1; height: 26px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Button -->
+          <div>
+            <div class="btn-mock-primary" style="font-size: 7.2pt; padding: 8px;">
+              VERIFY &amp; RESET CREDENTIALS
+            </div>
+            <div style="font-size: 5.6pt; color: #94A3B8; text-align: center; margin-top: 6px;">
+              Argon2id cryptographic verification · SBP Identity Guideline
+            </div>
+          </div>
+        </div>
+        <div class="home-bar"><div class="home-indicator"></div></div>
+      </div>
+
+      <!-- SPEC NOTES COLUMN -->
+      <div class="spec-notes-col">
+        <div class="spec-group-title">🔐 Flow 1B: Authentication &amp; Identity Recovery (P0)</div>
+        <div class="spec-item">
+          <strong>Screen 01A (Institutional Login &amp; Biometrics):</strong> Supports registered Pakistani MSISDN (+92) and 13-digit CNIC. Features a dedicated 6-digit MPIN input with toggleable visibility, preventing cognitive transcription errors while safeguarding privacy in public transit.
+        </div>
+        <div class="spec-item">
+          <strong>Hardware-Neutral Biometric Sign-in (AUTH-2):</strong> Seamlessly utilizes Face ID (iOS) and Fingerprint/BiometricPrompt (Android). Biometric unlock accesses the hardware keystore private key to sign a nonce challenge without exposing credentials.
+        </div>
+        <div class="spec-item">
+          <strong>Brute-Force Rate Limiting (AUTH-1):</strong> Strict threshold of 5 consecutive failed attempts before triggering an immediate 30-minute lockout. Protects against credential stuffing and distributed brute-force attempts.
+        </div>
+        <div class="spec-item">
+          <strong>Accessible Authentication (WCAG 2.2 AA):</strong> Eliminates cognitive memory hurdles with password manager autofill support, paste enablement, and non-cognitive hardware passkeys/biometrics.
+        </div>
+        <div class="spec-item">
+          <strong>Screen 01B (Forgot Password / Identity Verification):</strong> Multi-factor identity recovery tying the user's bound MSISDN and 13-digit NADRA CNIC before triggering an asynchronous SMS OTP step-up.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
+    <span>Part 1B · Institutional Login &amp; Forgot Password (Screens 01A &amp; 01B)</span>
+    <span>Page 2 of 28 · Authenticated Access &amp; Credential Recovery</span>
+  </div>
+</div>
+
+<!-- PAGE 1C: Screens 01C & 01D (Auth Suite Part 2) -->
+<div class="page">
+  <div>
+    <div class="doc-header">
+      <div class="brand-logo-badge">
+        <div class="brand-mark">▲</div>
+        <div>
+          <div class="brand-title">APEX BANKING — PROTOTYPE FLOW</div>
+          <div class="brand-subtitle">Phase 1 MVP · Screens 01C &amp; 01D · Change Security MPIN &amp; Recovery Confirmation</div>
+        </div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Journey:</strong> Auth 3. In-App Security Settings → 4. MPIN Update &amp; Audit State</div>
+        <div><strong>Requirement:</strong> AUTH-1, AUTH-9, NOT-3, ONB-7 (P0)</div>
+        <div><strong>Font:</strong> Inter (Single Unified with tnum)</div>
+      </div>
+    </div>
+
+    <div class="screens-row">
+      <!-- SCREEN 01C: Change Security MPIN -->
+      <div class="phone-mockup">
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="dynamic-island"></div>
+          <span>5G 98%</span>
+        </div>
+        <div class="screen-content" style="padding: 12px 14px 8px 14px; justify-content: space-between;">
+          <!-- Top Nav -->
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <div style="width: 24px; height: 24px; border-radius: 50%; background: rgba(28, 44, 74, 0.5); display: flex; align-items: center; justify-content: center; font-size: 10pt; color: #FFFFFF; cursor: pointer;">
+                ←
+              </div>
+              <span class="badge-pill badge-gold" style="font-size: 5.8pt; letter-spacing: 0.5px;">HSM ENCLAVE</span>
+            </div>
+
+            <!-- Title -->
+            <div style="margin-bottom: 8px;">
+              <h2 style="font-size: 11.5pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; line-height: 1.15;">
+                Change Security MPIN
+              </h2>
+              <p style="font-size: 6.2pt; color: #94A3B8; margin-top: 2px;">
+                Update your 6-digit credential for login &amp; transaction authorization.
+              </p>
+            </div>
+
+            <!-- Inputs Form Card -->
+            <div style="background: rgba(20, 32, 54, 0.75); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 7px 9px; margin-bottom: 6px;">
+              <!-- Current MPIN -->
+              <div style="margin-bottom: 6px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+                  <span style="font-size: 5.4pt; font-weight: 700; color: #94A3B8; text-transform: uppercase;">CURRENT 6-DIGIT MPIN</span>
+                  <span style="font-size: 5.2pt; color: #F59E0B; font-weight: 600;">5 attempts left</span>
+                </div>
+                <div style="display: flex; gap: 4px;">
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #94A3B8;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #94A3B8;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #94A3B8;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #94A3B8;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #94A3B8;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #94A3B8;"></div></div>
+                </div>
+              </div>
+
+              <div style="height: 1px; background: rgba(255,255,255,0.06); margin: 5px 0;"></div>
+
+              <!-- New MPIN -->
+              <div style="margin-bottom: 5px;">
+                <span style="font-size: 5.4pt; font-weight: 700; color: #94A3B8; text-transform: uppercase;">NEW 6-DIGIT MPIN</span>
+                <div style="display: flex; gap: 4px; margin-top: 2px;">
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(245,158,11,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #F59E0B;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(245,158,11,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #F59E0B;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(245,158,11,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #F59E0B;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(245,158,11,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #F59E0B;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(245,158,11,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #F59E0B;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(245,158,11,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #F59E0B;"></div></div>
+                </div>
+              </div>
+
+              <!-- Confirm New MPIN -->
+              <div style="margin-bottom: 5px;">
+                <span style="font-size: 5.4pt; font-weight: 700; color: #94A3B8; text-transform: uppercase;">CONFIRM NEW 6-DIGIT MPIN</span>
+                <div style="display: flex; gap: 4px; margin-top: 2px;">
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(16,185,129,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #10B981;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(16,185,129,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #10B981;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(16,185,129,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #10B981;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(16,185,129,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #10B981;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(16,185,129,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #10B981;"></div></div>
+                  <div style="flex: 1; height: 24px; background: rgba(13, 22, 38, 0.85); border: 1px solid rgba(16,185,129,0.5); border-radius: 4px; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 3px; background: #10B981;"></div></div>
+                </div>
+              </div>
+
+              <!-- Anti-Pattern Validation Rules Checklist -->
+              <div style="background: rgba(13, 22, 38, 0.70); border-radius: 6px; padding: 5px 6px; margin-top: 4px;">
+                <div style="font-size: 5.2pt; font-weight: 700; color: #F59E0B; margin-bottom: 3px;">INSTITUTIONAL PIN RULES (AUTH-1)</div>
+                <div style="font-size: 5pt; color: #10B981; display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
+                  <span>✓</span> Exactly 6 numeric digits
+                </div>
+                <div style="font-size: 5pt; color: #10B981; display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
+                  <span>✓</span> No sequential digits (e.g. 123456, 654321)
+                </div>
+                <div style="font-size: 5pt; color: #10B981; display: flex; align-items: center; gap: 4px; margin-bottom: 2px;">
+                  <span>✓</span> No repeating digits (e.g. 111111)
+                </div>
+                <div style="font-size: 5pt; color: #10B981; display: flex; align-items: center; gap: 4px;">
+                  <span>✓</span> PINs match &amp; different from current
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Alert Notice -->
+            <div style="background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 6px; padding: 4px 6px; display: flex; align-items: center; gap: 5px; margin-bottom: 4px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span style="font-size: 5.2pt; color: #CBD5E1; line-height: 1.2;">
+                Immediate SMS &amp; push notification will be sent upon updating (NOT-3).
+              </span>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div>
+            <div class="btn-mock-gold" style="font-size: 7.2pt; padding: 8px;">
+              UPDATE SECURITY MPIN
+            </div>
+          </div>
+        </div>
+        <div class="home-bar"><div class="home-indicator"></div></div>
+      </div>
+
+      <!-- SCREEN 01D: Credential Reset Success & Security Audit State -->
+      <div class="phone-mockup">
+        <div class="status-bar" style="background: #070B14; color: #FFFFFF;">
+          <span>9:41</span>
+          <div class="dynamic-island"></div>
+          <span>5G 98%</span>
+        </div>
+        <div class="screen-content" style="padding: 16px 14px 10px 14px; text-align: center; justify-content: space-between;">
+          <!-- Centered Content -->
+          <div style="margin-top: 14px;">
+            <div style="width: 52px; height: 52px; border-radius: 26px; background: rgba(16, 185, 129, 0.15); border: 2px solid rgba(16, 185, 129, 0.45); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px auto; box-shadow: 0 0 24px rgba(16,185,129,0.3);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <h2 style="font-size: 13pt; font-weight: 800; color: #FFFFFF; letter-spacing: -0.3px; line-height: 1.15;">
+              Security MPIN Updated
+            </h2>
+            <p style="font-size: 6.6pt; color: #94A3B8; margin-top: 4px; line-height: 1.4; padding: 0 8px;">
+              Your 6-digit MPIN has been updated and securely stored in hardware keystore. All active sessions have verified this credential.
+            </p>
+
+            <!-- Audit Card -->
+            <div style="background: rgba(20, 32, 54, 0.85); border: 1px solid rgba(255,255,255,0.10); border-radius: 12px; padding: 8px 10px; margin: 12px 0; text-align: left;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <div style="width: 22px; height: 22px; border-radius: 6px; background: rgba(245,158,11,0.2); display: flex; align-items: center; justify-content: center;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div>
+                  <div style="font-size: 6.8pt; font-weight: 700; color: #FFFFFF;">Instant Audit Alert Dispatched (NOT-3)</div>
+                  <div style="font-size: 5.6pt; color: #94A3B8;">SMS &amp; Push alert sent to bound phone</div>
+                </div>
+              </div>
+              <div style="font-size: 5.6pt; color: #CBD5E1; line-height: 1.3; background: rgba(13, 22, 38, 0.7); padding: 5px 6px; border-radius: 6px;">
+                Bound Device: <strong>iPhone 15 Pro</strong><br>
+                Security Policy: 24h cooling-off limit (PKR 25,000) active for external transfers.
+              </div>
+            </div>
+
+            <!-- Direct Alert CTA -->
+            <div style="font-size: 5.8pt; color: #EF4444; font-weight: 600; cursor: pointer;">
+              Didn't make this change? <span style="text-decoration: underline;">Freeze Account Instantly</span>
+            </div>
+          </div>
+
+          <!-- Bottom CTA -->
+          <div>
+            <div class="btn-mock-primary" style="font-size: 7.2pt; padding: 8px;">
+              RETURN TO LOGIN / DASHBOARD
+            </div>
+            <div style="font-size: 5.4pt; color: #94A3B8; text-align: center; margin-top: 6px;">
+              State Bank of Pakistan Institutional Security Guidelines
+            </div>
+          </div>
+        </div>
+        <div class="home-bar" style="background: #070B14;"><div class="home-indicator" style="background: #475569;"></div></div>
+      </div>
+
+      <!-- SPEC NOTES COLUMN -->
+      <div class="spec-notes-col">
+        <div class="spec-group-title">🛡 Flow 1C: Security Lifecycle &amp; In-App MPIN Management</div>
+        <div class="spec-item">
+          <strong>Screen 01C (Change Security MPIN):</strong> Accessible via in-app profile security settings or during security escalation. Enforces verification of the current credential before allowing modification.
+        </div>
+        <div class="spec-item">
+          <strong>Sequential &amp; Repeating Digit Rejection (AUTH-1):</strong> Strict real-time client &amp; server validation blocklists weak patterns (e.g. 123456, 654321, 111111, DOB sequences), preventing vulnerable credentials.
+        </div>
+        <div class="spec-item">
+          <strong>Argon2id Hashing &amp; Hardware Keystore:</strong> All PIN hashes are computed using Argon2id parameters matching institutional enterprise standards, never stored or transmitted in plaintext.
+        </div>
+        <div class="spec-item">
+          <strong>Immediate Audit Alerts (NOT-3):</strong> Unsubscribable security alerts dispatched via SMS and push notifications within 10 seconds of any credential or device modification.
+        </div>
+        <div class="spec-item">
+          <strong>Cooling-Off Period &amp; Fraud Defense (AUTH-5, SEC-1):</strong> Enforces a 24-hour cooling-off window with reduced transaction limits (PKR 25,000) to safeguard user funds against account takeover.
+        </div>
+        <div class="spec-item">
+          <strong>Screen 01D (Enclave Sync &amp; Confirmation):</strong> Cryptographic confirmation updating the bound hardware key pair (ONB-7) and showing immediate emergency account freeze options.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
+    <span>Part 1C · Change MPIN &amp; Security Confirmation (Screens 01C &amp; 01D)</span>
+    <span>Page 3 of 28 · Security Lifecycle &amp; In-App MPIN Management</span>
+  </div>
+</div>
+
 <!-- PAGE 2: Screens 03 & 04 -->
 <div class="page">
   <div>
@@ -1028,7 +1510,7 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
     <span>Part 2 · OTP Verification &amp; Smart CNIC Dual-Scan (Screens 03 &amp; 04)</span>
-    <span>Page 2 of 26 · Updated for Design Review Issues DI-01 to DI-35</span>
+    <span>Page 4 of 28 · Updated for Design Review Issues DI-01 to DI-35</span>
   </div>
 </div>
 
@@ -1207,7 +1689,7 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
     <span>Part 3 · Asynchronous KYC Status &amp; Hardware Security Lock (Screens 05 &amp; 06)</span>
-    <span>Page 3 of 26 · Updated for Design Review Issues DI-01 to DI-35</span>
+    <span>Page 5 of 28 · Updated for Design Review Issues DI-01 to DI-35</span>
   </div>
 </div>
 
@@ -1493,7 +1975,7 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
     <span>Part 4 · Home Dashboard &amp; Ledger-Verified History (Screens 07 &amp; 08)</span>
-    <span>Page 4 of 26 · Updated for Design Review Issues DI-01 to DI-35</span>
+    <span>Page 6 of 28 · Updated for Design Review Issues DI-01 to DI-35</span>
   </div>
 </div>
 
@@ -1725,7 +2207,7 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
     <span>Part 5 · Rail Selector, Dynamic Limits &amp; Biometric Auth Sheet (Screens 09 &amp; 10)</span>
-    <span>Page 5 of 26 · Updated for Design Review Issues DI-01 to DI-35</span>
+    <span>Page 7 of 28 · Updated for Design Review Issues DI-01 to DI-35</span>
   </div>
 </div>
 
@@ -1932,7 +2414,7 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
     <span>Part 6 · Receipt Audit &amp; 1Bill Utility Payments (Screens 11 &amp; 12)</span>
-    <span>Page 6 of 26 · Updated for Design Review Issues DI-01 to DI-35</span>
+    <span>Page 8 of 28 · Updated for Design Review Issues DI-01 to DI-35</span>
   </div>
 </div>
 
@@ -2194,7 +2676,7 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
     <span>Part 7 · Card Controls &amp; Transaction Lifecycle Bottom Sheet (Screens 13 &amp; 14)</span>
-    <span>Page 7 of 26 · Updated for Design Review Issues DI-01 to DI-35</span>
+    <span>Page 9 of 28 · Updated for Design Review Issues DI-01 to DI-35</span>
   </div>
 </div>
 
@@ -2366,7 +2848,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 15 &amp; 16 · Savings Pots &amp; Round-Up Mechanics</span>
-<span>Page 8 of 26</span>
+<span>Page 10 of 28</span>
 </div>
 </div>
 
@@ -2481,7 +2963,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 17 &amp; 18 · Raast QR &amp; Payment Requests</span>
-<span>Page 9 of 26</span>
+<span>Page 11 of 28</span>
 </div>
 </div>
 
@@ -2611,7 +3093,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 19 &amp; 20 · Scheduled Standing Orders &amp; Bill Auto-Pay</span>
-<span>Page 10 of 26</span>
+<span>Page 12 of 28</span>
 </div>
 </div>
 
@@ -2741,7 +3223,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 21 &amp; 22 · Instant Virtual Cards &amp; Merchant Locks</span>
-<span>Page 11 of 26</span>
+<span>Page 13 of 28</span>
 </div>
 </div>
 
@@ -2863,7 +3345,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 23 &amp; 24 · Video KYC &amp; In-App Push Signatures</span>
-<span>Page 12 of 26</span>
+<span>Page 14 of 28</span>
 </div>
 </div>
 
@@ -2980,7 +3462,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 25 &amp; 26 · 24/7 Support &amp; FBR Tax Challan Rails</span>
-<span>Page 13 of 26</span>
+<span>Page 15 of 28</span>
 </div>
 </div>
 
@@ -3128,7 +3610,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 27 &amp; 28 · Global Multi-Currency Hub &amp; International Remittance</span>
-<span>Page 14 of 26</span>
+<span>Page 16 of 28</span>
 </div>
 </div>
 
@@ -3246,7 +3728,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 29 &amp; 30 · Bilingual AI Financial Assistant (English &amp; Urdu)</span>
-<span>Page 15 of 26</span>
+<span>Page 17 of 28</span>
 </div>
 </div>
 
@@ -3352,7 +3834,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 31 &amp; 32 · Pre-Approved Lending &amp; Card Purchase BNPL</span>
-<span>Page 16 of 26</span>
+<span>Page 18 of 28</span>
 </div>
 </div>
 
@@ -3477,7 +3959,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 33 &amp; 34 · Corporate Multi-User &amp; Maker-Checker Workflows</span>
-<span>Page 17 of 26</span>
+<span>Page 19 of 28</span>
 </div>
 </div>
 
@@ -3594,7 +4076,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 35 &amp; 36 · Teen Banking Controls &amp; Disposable Burner Cards</span>
-<span>Page 18 of 26</span>
+<span>Page 20 of 28</span>
 </div>
 </div>
 
@@ -3719,7 +4201,7 @@
 <div class="doc-footer">
 <span>Apex Mobile Banking · Master Prototype (All Phases 1, 2 &amp; 3)</span>
 <span>Screens 37 &amp; 38 · Social Bill Splitting &amp; Pakistan Stock Exchange (PSX)</span>
-<span>Page 19 of 26</span>
+<span>Page 21 of 28</span>
 </div>
 </div>
 
@@ -4019,7 +4501,7 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype</span>
     <span>Part 20 · Insights Tab (Screens 39 &amp; 40)</span>
-    <span>Page 20 of 26</span>
+    <span>Page 22 of 28</span>
   </div>
 </div>
 
@@ -4320,7 +4802,7 @@
   <div class="doc-footer">
     <span>Apex Mobile Banking · Master Prototype</span>
     <span>Part 21 · Profile &amp; Security Tab (Screens 41 &amp; 42)</span>
-    <span>Page 21 of 26</span>
+    <span>Page 23 of 28</span>
   </div>
 </div>
 
@@ -4365,7 +4847,7 @@
   
   <div class="doc-footer">
     <span>Apex Mobile Banking · Sleek Design Showcase</span>
-    <span>Page 22 of 26</span>
+    <span>Page 24 of 28</span>
     <span>sleek.design/project/j1DzyDhv1fp</span>
   </div>
 </div>
@@ -4420,7 +4902,7 @@
   
   <div class="doc-footer">
     <span>Apex Mobile Banking · Sleek Design Showcase</span>
-    <span>Page 23 of 26</span>
+    <span>Page 25 of 28</span>
     <span>sleek.design/project/j1DzyDhv1fp</span>
   </div>
 </div>
@@ -4475,7 +4957,7 @@
   
   <div class="doc-footer">
     <span>Apex Mobile Banking · Sleek Design Showcase</span>
-    <span>Page 24 of 26</span>
+    <span>Page 26 of 28</span>
     <span>sleek.design/project/j1DzyDhv1fp</span>
   </div>
 </div>
@@ -4527,7 +5009,7 @@
   
   <div class="doc-footer">
     <span>Apex Mobile Banking · Sleek Design Showcase</span>
-    <span>Page 25 of 26</span>
+    <span>Page 27 of 28</span>
     <span>sleek.design/project/j1DzyDhv1fp</span>
   </div>
 </div>
@@ -4582,7 +5064,7 @@
   
   <div class="doc-footer">
     <span>Apex Mobile Banking · Sleek Design Showcase</span>
-    <span>Page 26 of 26</span>
+    <span>Page 28 of 28</span>
     <span>sleek.design/project/j1DzyDhv1fp</span>
   </div>
 </div>

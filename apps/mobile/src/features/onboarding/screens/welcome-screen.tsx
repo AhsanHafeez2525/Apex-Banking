@@ -25,7 +25,7 @@ export function WelcomeScreen({
   };
 
   const handleLogin = () => {
-    // Navigation to login flow
+    router.push('/(auth)/login' as any);
   };
 
   return (
@@ -62,9 +62,9 @@ export function WelcomeScreen({
             {/* Prominent Specular Aura Logo Badge */}
             <View style={styles.logoBadgeContainer}>
               <View style={styles.logoBadge}>
-                  <Svg width={36} height={36} viewBox="0 0 24 24">
-                    <Polygon points="12,3 22,20 2,20" fill="#F59E0B" />
-                  </Svg>
+                <Svg width={36} height={36} viewBox="0 0 24 24">
+                  <Polygon points="12,3 22,20 2,20" fill="#F59E0B" />
+                </Svg>
               </View>
             </View>
 

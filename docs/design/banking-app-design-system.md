@@ -162,6 +162,12 @@ Applying `font-feature-settings: "tnum" 1` (or `fontVariant: ['tabular-nums']` i
 - **Level 2 (Elevated Modal / Dock):** `box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5)`
 - **Level 3 (3D Debit Card):** `box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.65)` with perspective tilt.
 
+### 5.5 Authentication & Credential Lifecycle Components
+- **PinDotsInput:** Masked/unmasked 6-cell PIN input with eye visibility toggle, active focus ring in amber gold (`#F59E0B`), error shake feedback, and full accessibility labels (`WCAG 2.2 AA Accessible Authentication`).
+- **PasswordRulesChecklist:** Real-time cryptographic rule validator for `AUTH-1` (length 6, non-sequential, non-repetitive, confirmation match, distinct from old PIN, Argon2id hashing indicator).
+- **LockoutTimerBanner:** SBP-mandated attempt countdown banner (5 attempts before 30-min lockout) with tabular countdown display.
+- **BiometricButton:** Hardware-neutral biometric sign-in button (Face ID / Touch ID) styled with obsidian glass and electric cyan aura (`#38BDF8`).
+
 ---
 
 ## 6. Design Review Hardening & Regulatory Governance (DI-01 to DI-35)

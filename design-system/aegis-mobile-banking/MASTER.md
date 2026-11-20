@@ -291,3 +291,9 @@ The visual design is grounded in an ultra-premium midnight obsidian palette, cal
 
 4. **Dark-Only Theme Architecture Decision (DI-31):**
    - Confirmed as an intentional design decision for high-focus fintech trust and battery efficiency on OLED displays. System dialogs, status bar, and splash are locked to dark mode.
+
+5. **Authentication & Credential Lifecycle Governance (AUTH-1, AUTH-2, AUTH-5, NOT-3):**
+   - **Login Flow:** Dual-identifier authentication accepting registered mobile (+92 prefix) or 13-digit CNIC, with hardware-neutral biometric quick sign-in.
+   - **6-Digit MPIN Security (AUTH-1):** All PINs hashed using Argon2id. Sequential (`123456`, `654321`) and repeating digits (`111111`) are rejected at both client and server layers.
+   - **Brute-Force Rate Limiting (AUTH-1):** 5 consecutive failed attempts lock authentication for 30 minutes.
+   - **Credential Recovery & Audit (AUTH-5, NOT-3):** Forgot Password requires dual validation (Mobile + CNIC + OTP). Any PIN change triggers immediate SMS and push notifications (NOT-3) and activates a 24-hour cooling-off limit (PKR 25,000) for outward transfers.
