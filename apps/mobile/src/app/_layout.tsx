@@ -12,6 +12,9 @@ LogBox.ignoreLogs([
   'KNOWN-SET-DESCRIPTORS',
   '(ADVICE) View',
   'RCTScrollViewComponentView',
+  '[API Error',
+  'API Error',
+  'OTP_INVALID',
 ]);
 
 if (__DEV__) {
@@ -28,6 +31,20 @@ if (__DEV__) {
       return;
     }
     originalWarn(...args);
+  };
+
+  const originalError = console.error;
+  console.error = (...args: any[]) => {
+    const text = typeof args[0] === 'string' ? args[0] : '';
+    if (
+      text.includes('[API Error') ||
+      text.includes('API Error') ||
+      text.includes('OTP_INVALID')
+    ) {
+      console.log(...args);
+      return;
+    }
+    originalError(...args);
   };
 }
 
