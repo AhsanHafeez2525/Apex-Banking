@@ -103,72 +103,78 @@ export function PhoneScreen() {
           showsVerticalScrollIndicator={false}
           bottomOffset={24}
         >
-          {/* Top Bar Navigation */}
-          <View style={styles.navBar}>
-            <Pressable
-              onPress={() => router.back()}
-              style={({ pressed }) => [
-                styles.backButton,
-                pressed && styles.backButtonPressed,
-              ]}
-              accessibilityRole="button"
-              accessibilityLabel="Go back"
-              hitSlop={8}
-            >
-              <ArrowLeft size={18} color="#FFFFFF" />
-            </Pressable>
+          {/* Top Section Container */}
+          <View style={styles.topContainer}>
+            {/* Top Bar Navigation */}
+            <View style={styles.navBar}>
+              <Pressable
+                onPress={() => router.back()}
+                style={({ pressed }) => [
+                  styles.backButton,
+                  pressed && styles.backButtonPressed,
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel="Go back"
+                hitSlop={8}
+              >
+                <ArrowLeft size={18} color="#FFFFFF" />
+              </Pressable>
 
-            {/* Step badge with only "STEP 1 OF 5" */}
-            <StepBadge step={1} totalSteps={5} />
-          </View>
-
-          {/* Heading */}
-          <View style={styles.headingSection}>
-            <Text style={styles.title}>
-              {"What's your mobile\nnumber?"}
-            </Text>
-            <Text style={styles.subtitle}>
-              {"We will send a 6-digit SMS verification code to\nverify and register this device."}
-            </Text>
-          </View>
-
-          {/* Phone Input Box with Electric Cyan Border & Pakistan Flag */}
-          <PhoneInput
-            value={rawPhone}
-            onChangePhone={handlePhoneChange}
-            error={error}
-          />
-
-          {/* Device Binding Security Notice (DI-05) */}
-          <View style={styles.securityNoticeCard}>
-            <View style={styles.securityIconBox}>
-              <Lock size={15} color="#38BDF8" />
+              {/* Step badge with only "STEP 1 OF 5" */}
+              <StepBadge step={1} totalSteps={5} />
             </View>
-            <Text style={styles.securityText}>
-              <Text style={styles.securityBold}>Device Security: </Text>
-              We'll register this phone as your secure device. Your account will
-              only work on this phone.
-            </Text>
-          </View>
 
-          {/* Separate, Unbundled Consents (DI-04) */}
-          <View style={styles.consentsSection}>
-            <ConsentCheckbox
-              checked={termsAccepted}
-              onToggle={setTermsAccepted}
-              title="I agree to the"
-              linkText="Terms of Service"
-              linkUrl="https://example.com/terms"
-              secondaryLinkText="Privacy Notice"
-              secondaryLinkUrl="https://example.com/privacy"
-            />
+            {/* Content Group with 25px spacing */}
+            <View style={styles.contentGroup}>
+              {/* Heading */}
+              <View style={styles.headingSection}>
+                <Text style={styles.title}>
+                  {"What's your mobile\nnumber?"}
+                </Text>
+                <Text style={styles.subtitle}>
+                  {"We will send a 6-digit SMS verification code to\nverify and register this device."}
+                </Text>
+              </View>
 
-            <ConsentCheckbox
-              checked={nadraAccepted}
-              onToggle={setNadraAccepted}
-              title="I authorise {PartnerBank} to verify my identity with NADRA and screen against sanctions lists"
-              partnerBankName="[Partner Bank Ltd]"
-            />
+              {/* Phone Input Box with Electric Cyan Border & Pakistan Flag */}
+              <PhoneInput
+                value={rawPhone}
+                onChangePhone={handlePhoneChange}
+                error={error}
+              />
+
+              {/* Device Binding Security Notice (DI-05) */}
+              <View style={styles.securityNoticeCard}>
+                <View style={styles.securityIconBox}>
+                  <Lock size={16} color="#38BDF8" />
+                </View>
+                <Text style={styles.securityText}>
+                  <Text style={styles.securityBold}>Device Security: </Text>
+                  We'll register this phone as your secure device. Your account will
+                  only work on this phone.
+                </Text>
+              </View>
+
+              {/* Separate, Unbundled Consents (DI-04) */}
+              <View style={styles.consentsSection}>
+                <ConsentCheckbox
+                  checked={termsAccepted}
+                  onToggle={setTermsAccepted}
+                  title="I agree to the"
+                  linkText="Terms of Service"
+                  linkUrl="https://example.com/terms"
+                  secondaryLinkText="Privacy Notice"
+                  secondaryLinkUrl="https://example.com/privacy"
+                />
+
+                <ConsentCheckbox
+                  checked={nadraAccepted}
+                  onToggle={setNadraAccepted}
+                  title="I authorise {PartnerBank} to verify my identity with NADRA and screen against sanctions lists"
+                  partnerBankName="[Partner Bank Ltd]"
+                />
+              </View>
+            </View>
           </View>
 
           {/* Primary Action Button */}
@@ -220,6 +226,12 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
     justifyContent: 'space-between',
   },
+  topContainer: {
+    width: '100%',
+  },
+  contentGroup: {
+    gap: 25,
+  },
   navBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -241,20 +253,20 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.12)',
   },
   headingSection: {
-    marginBottom: 16,
+    marginBottom: 0,
   },
   title: {
-    fontSize: 27,
+    fontSize: 29,
     fontWeight: '900',
     color: '#FFFFFF',
-    lineHeight: 33,
+    lineHeight: 35,
     letterSpacing: -0.4,
   },
   subtitle: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     color: '#94A3B8',
-    marginTop: 8,
-    lineHeight: 19,
+    marginTop: 6,
+    lineHeight: 20,
   },
   securityNoticeCard: {
     flexDirection: 'row',
@@ -265,33 +277,35 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(56, 189, 248, 0.22)',
     borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 11,
-    marginBottom: 12,
+    paddingVertical: 10,
+    marginBottom: 0,
   },
   securityIconBox: {
-    marginTop: 1,
+    marginTop: 2,
   },
   securityText: {
     flex: 1,
-    fontSize: 12,
+    fontSize: 13.5,
     color: '#94A3B8',
-    lineHeight: 17,
+    lineHeight: 18.5,
   },
   securityBold: {
     color: '#FFFFFF',
     fontWeight: '700',
+    fontSize: 13.5,
   },
   consentsSection: {
-    gap: 6,
-    marginBottom: 16,
+    gap: 8,
+    marginBottom: 0,
   },
   submitContainer: {
-    marginTop: 16,
+    marginTop: 'auto',
+    paddingTop: 16,
   },
   submitBtn: {
     backgroundColor: '#0284C7',
     borderRadius: 14,
-    height: 52,
+    height: 54,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#0284C7',
@@ -311,7 +325,7 @@ const styles = StyleSheet.create({
     opacity: 0.88,
   },
   submitBtnText: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     color: '#FFFFFF',
     fontWeight: '800',
     letterSpacing: 0.5,

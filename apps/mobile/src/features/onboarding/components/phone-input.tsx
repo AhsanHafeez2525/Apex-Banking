@@ -131,7 +131,7 @@ export function PhoneInput({
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginBottom: 12,
+    marginBottom: 0,
   },
   container: {
     backgroundColor: '#0F1A2E',
@@ -139,8 +139,8 @@ const styles = StyleSheet.create({
     borderColor: '#0284C7',
     borderRadius: 14,
     paddingHorizontal: 16,
-    paddingTop: 10,
-    paddingBottom: 12,
+    paddingTop: 11,
+    paddingBottom: 13,
     shadowColor: '#0284C7',
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.35,
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     shadowColor: colors.error,
   },
   label: {
-    fontSize: 10.5,
+    fontSize: 12,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: '#94A3B8',
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   prefixText: {
-    fontSize: 19,
+    fontSize: 20.5,
     fontWeight: '700',
     color: '#FFFFFF',
     fontVariant: ['tabular-nums'],
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   nativeTextInput: {
-    fontSize: 21,
+    fontSize: 22,
     fontWeight: '700',
     color: '#FFFFFF',
     fontVariant: ['tabular-nums'],

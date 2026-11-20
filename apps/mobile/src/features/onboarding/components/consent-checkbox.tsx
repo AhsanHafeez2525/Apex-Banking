@@ -94,7 +94,7 @@ export function ConsentCheckbox({
       hitSlop={4}
     >
       <View style={[styles.checkbox, checked && styles.checkboxChecked]}>
-        {checked && <Check size={12} color="#090E17" strokeWidth={3.5} />}
+        {checked && <Check size={13} color="#090E17" strokeWidth={3.5} />}
       </View>
 
       <View style={styles.textContainer}>{renderContent()}</View>
@@ -107,12 +107,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 10,
-    paddingVertical: 4,
+    paddingVertical: 3,
   },
   checkbox: {
-    width: 18,
-    height: 18,
-    borderRadius: 4,
+    width: 20,
+    height: 20,
+    borderRadius: 5,
     borderWidth: 1.5,
     borderColor: 'rgba(148, 163, 184, 0.4)',
     backgroundColor: 'transparent',
@@ -129,9 +129,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   text: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     color: '#94A3B8',
-    lineHeight: 18,
+    lineHeight: 19,
   },
   partnerBank: {
     color: '#FFFFFF',
