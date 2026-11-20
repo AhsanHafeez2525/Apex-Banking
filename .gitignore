@@ -12,6 +12,8 @@ out/
 # NestJS / TypeScript builds
 dist/
 build/
+*.tsbuildinfo
+*.traineddata
 
 # Expo / React Native
 .expo/

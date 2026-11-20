@@ -1,9 +1,22 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { CommonModule } from './common/common.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { DevicesModule } from './modules/devices/devices.module.js';
+import { KycModule } from './modules/kyc/kyc.module.js';
+import { MessagingModule } from './modules/messaging/messaging.module.js';
+import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
 
 @Module({
-  imports: [],
+  imports: [
+    CommonModule,
+    MessagingModule,
+    OnboardingModule,
+    KycModule,
+    DevicesModule,
+    AuthModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
