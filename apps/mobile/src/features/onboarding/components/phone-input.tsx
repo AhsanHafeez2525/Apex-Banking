@@ -1,73 +1,85 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
-import { Delete } from 'lucide-react-native';
-import { colors, radius, spacing, typography } from '@/theme';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import { colors } from '@/theme';
 
 interface PhoneInputProps {
-  value: string; // Clean raw 10 digits, e.g. "3001234567"
+  value: string; // Raw digits, e.g. "3001234567"
   onChangePhone: (raw: string, formatted: string) => void;
   error?: string | null;
-  autoFocus?: boolean;
+  onPress?: () => void;
 }
 
 export function formatPakistaniMobile(digits: string): string {
-  // Expected raw: up to 10 digits starting with 3 (e.g. 3001234567)
   const cleaned = digits.replace(/\D/g, '');
   if (cleaned.length <= 3) {
     return cleaned;
   }
-  if (cleaned.length <= 6) {
-    return `${cleaned.slice(0, 3)} ${cleaned.slice(3)}`;
-  }
-  return `${cleaned.slice(0, 3)} ${cleaned.slice(3, 6)} ${cleaned.slice(6, 10)}`;
+  // Matches Image 1: "300 1234567" (3 digits space 7 digits)
+  return `${cleaned.slice(0, 3)} ${cleaned.slice(3, 10)}`;
 }
 
 export function cleanPhoneInput(text: string): string {
   let cleaned = text.replace(/\D/g, '');
-  // If user pasted +92 or 92 at beginning, strip it
   if (cleaned.startsWith('92')) {
     cleaned = cleaned.slice(2);
   }
-  // If user included leading 0 (e.g. 0300...), strip it
   if (cleaned.startsWith('0')) {
     cleaned = cleaned.slice(1);
   }
   return cleaned.slice(0, 10);
 }
 
+export function PakistanFlag({ width = 22, height = 15 }: { width?: number; height?: number }) {
+  return (
+    <View style={styles.flagWrapper}>
+      <Svg width={width} height={height} viewBox="0 0 22 15">
+        {/* Dark Green Background */}
+        <Rect width="22" height="15" rx="2" fill="#00401A" />
+        {/* White Hoist Stripe (1/4 width) */}
+        <Rect width="5.5" height="15" fill="#FFFFFF" />
+        {/* Crescent */}
+        <Circle cx="13.6" cy="7.5" r="3.7" fill="#FFFFFF" />
+        <Circle cx="14.8" cy="6.8" r="3.2" fill="#00401A" />
+        {/* 5-pointed Star tilted to upper-right */}
+        <Path
+          d="M 15.3 4.6 L 15.7 5.5 L 16.6 5.5 L 15.9 6.1 L 16.2 7.0 L 15.3 6.4 L 14.4 7.0 L 14.7 6.1 L 14.0 5.5 L 14.9 5.5 Z"
+          fill="#FFFFFF"
+        />
+      </Svg>
+    </View>
+  );
+}
+
 export function PhoneInput({
   value,
   onChangePhone,
   error,
-  autoFocus = true,
+  onPress,
 }: PhoneInputProps) {
-  const [isFocused, setIsFocused] = useState(false);
-  const inputRef = useRef<any>(null);
+  const [cursorVisible, setCursorVisible] = useState(true);
 
-  const handleChangeText = (text: string) => {
-    const raw = cleanPhoneInput(text);
-    const formatted = formatPakistaniMobile(raw);
-    onChangePhone(raw, formatted);
-  };
+  // Blinking cursor effect matching Image 1
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCursorVisible((prev) => !prev);
+    }, 600);
+    return () => clearInterval(timer);
+  }, []);
 
-  const handleClear = () => {
-    onChangePhone('', '');
-    inputRef.current?.focus();
-  };
+  const formattedValue = formatPakistaniMobile(value);
 
   return (
     <View style={styles.wrapper}>
       <Pressable
-        onPress={() => inputRef.current?.focus()}
+        onPress={onPress}
         style={[
           styles.container,
-          isFocused && styles.containerFocused,
           Boolean(error) && styles.containerError,
         ]}
         accessibilityRole="none"
@@ -75,43 +87,44 @@ export function PhoneInput({
         <Text style={styles.label}>MOBILE PHONE NUMBER</Text>
 
         <View style={styles.inputRow}>
-          {/* Fixed +92 Prefix Pill */}
-          <View style={styles.prefixPill}>
-            <Text style={styles.flag}>🇵🇰</Text>
+          {/* Prefix with Flag, +92 and Down Arrow */}
+          <View style={styles.prefixGroup}>
+            <PakistanFlag width={22} height={15} />
             <Text style={styles.prefixText}>+92</Text>
             <Text style={styles.arrowIcon}>▼</Text>
           </View>
 
-          {/* Formatted Number Input */}
-          <TextInput
-            ref={inputRef}
-            style={styles.textInput}
-            value={formatPakistaniMobile(value)}
-            onChangeText={handleChangeText}
-            placeholder="300 123 4567"
-            placeholderTextColor={colors.textTertiary}
-            keyboardType="number-pad"
-            textContentType="telephoneNumber"
-            autoComplete="tel"
-            maxLength={12} // "300 123 4567" has 12 chars with spaces
-            autoFocus={autoFocus}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            accessibilityLabel="Pakistani mobile phone number"
-            accessibilityHint="Enter your 10-digit mobile number starting with 3"
-          />
+          {/* Vertical Divider */}
+          <View style={styles.divider} />
 
-          {value.length > 0 && (
-            <Pressable
-              onPress={handleClear}
-              hitSlop={8}
-              style={styles.clearBtn}
-              accessibilityRole="button"
-              accessibilityLabel="Clear mobile number"
-            >
-              <Delete size={16} color={colors.textSecondary} />
-            </Pressable>
-          )}
+          {/* Formatted Number Display with Electric Cyan Cursor */}
+          <View style={styles.numberContainer}>
+            {value.length > 0 ? (
+              <View style={styles.valueRow}>
+                <Text style={styles.numberText}>{formattedValue}</Text>
+                <Text
+                  style={[
+                    styles.cursor,
+                    { opacity: cursorVisible ? 1 : 0 },
+                  ]}
+                >
+                  |
+                </Text>
+              </View>
+            ) : (
+              <View style={styles.valueRow}>
+                <Text style={styles.placeholder}>300 1234567</Text>
+                <Text
+                  style={[
+                    styles.cursor,
+                    { opacity: cursorVisible ? 1 : 0 },
+                  ]}
+                >
+                  |
+                </Text>
+              </View>
+            )}
+          </View>
         </View>
       </Pressable>
 
@@ -126,74 +139,99 @@ export function PhoneInput({
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginBottom: spacing.sm,
+    marginBottom: 12,
   },
   container: {
-    backgroundColor: colors.cardInput,
-    borderWidth: 1.5,
-    borderColor: colors.cardBorderElevated,
-    borderRadius: radius.lg,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  containerFocused: {
-    borderColor: colors.cardBorderFocus,
-    backgroundColor: 'rgba(28, 44, 74, 0.95)',
-    shadowColor: colors.accentBlue,
+    backgroundColor: '#0F1A2E',
+    borderWidth: 1.8,
+    borderColor: '#0284C7',
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 12,
+    shadowColor: '#0284C7',
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.35,
-    shadowRadius: 10,
+    shadowRadius: 8,
     elevation: 4,
   },
   containerError: {
     borderColor: colors.error,
+    shadowColor: colors.error,
   },
   label: {
-    ...typography.caption,
-    color: colors.textSecondary,
-    marginBottom: spacing.xxs,
+    fontSize: 10.5,
+    fontWeight: '700',
+    letterSpacing: 0.8,
+    color: '#94A3B8',
+    marginBottom: 6,
   },
   inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-  prefixPill: {
+  prefixGroup: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs,
-    paddingRight: spacing.sm,
-    borderRightWidth: 1,
-    borderRightColor: colors.cardBorderElevated,
-    marginRight: spacing.sm,
+    gap: 7,
   },
-  flag: {
-    fontSize: 14,
+  flagWrapper: {
+    borderRadius: 2,
+    overflow: 'hidden',
+    borderWidth: 0.5,
+    borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   prefixText: {
-    ...typography.headline,
-    color: colors.textPrimary,
+    fontSize: 19,
     fontWeight: '700',
+    color: '#FFFFFF',
+    fontVariant: ['tabular-nums'],
   },
   arrowIcon: {
-    ...typography.caption,
-    color: colors.textSecondary,
     fontSize: 8,
+    color: '#64748B',
+    marginLeft: 2,
+    marginTop: 2,
   },
-  textInput: {
+  divider: {
+    width: 1,
+    height: 24,
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    marginHorizontal: 12,
+  },
+  numberContainer: {
     flex: 1,
-    ...typography.title2,
-    ...typography.tnum,
-    color: colors.textPrimary,
-    fontWeight: '700',
-    paddingVertical: spacing.xs,
+    justifyContent: 'center',
   },
-  clearBtn: {
-    padding: spacing.xs,
+  valueRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  numberText: {
+    fontSize: 21,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    fontVariant: ['tabular-nums'],
+    letterSpacing: 0.5,
+  },
+  placeholder: {
+    fontSize: 21,
+    fontWeight: '700',
+    color: '#334155',
+    fontVariant: ['tabular-nums'],
+    letterSpacing: 0.5,
+  },
+  cursor: {
+    fontSize: 22,
+    fontWeight: '300',
+    color: '#0284C7',
+    marginLeft: 1,
+    marginTop: -2,
   },
   errorText: {
-    ...typography.footnote,
+    fontSize: 12,
     color: colors.error,
-    marginTop: spacing.xs,
-    marginHorizontal: spacing.xs,
+    marginTop: 6,
+    marginHorizontal: 4,
   },
 });

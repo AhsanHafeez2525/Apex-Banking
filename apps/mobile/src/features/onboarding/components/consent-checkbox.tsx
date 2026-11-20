@@ -2,17 +2,18 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Check } from 'lucide-react-native';
 import * as WebBrowser from 'expo-web-browser';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
 interface ConsentCheckboxProps {
   checked: boolean;
   onToggle: (checked: boolean) => void;
-  title: string;
+  title?: string;
   linkText?: string;
   linkUrl?: string;
   secondaryLinkText?: string;
   secondaryLinkUrl?: string;
   partnerBankName?: string;
+  children?: React.ReactNode;
 }
 
 export function ConsentCheckbox({
@@ -24,6 +25,7 @@ export function ConsentCheckbox({
   secondaryLinkText,
   secondaryLinkUrl,
   partnerBankName = '[Partner Bank Ltd]',
+  children,
 }: ConsentCheckboxProps) {
   const handleOpenLink = async (url?: string) => {
     if (url) {
@@ -35,31 +37,22 @@ export function ConsentCheckbox({
     }
   };
 
-  return (
-    <Pressable
-      onPress={() => onToggle(!checked)}
-      style={styles.container}
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked }}
-      accessibilityLabel={`${title} ${linkText ?? ''}`}
-      hitSlop={4}
-    >
-      <View style={[styles.checkbox, checked && styles.checkboxChecked]}>
-        {checked && <Check size={12} color="#090E17" strokeWidth={3.5} />}
-      </View>
+  const renderContent = () => {
+    if (children) {
+      return children;
+    }
 
-      <View style={styles.textContainer}>
+    if (linkText) {
+      return (
         <Text style={styles.text}>
-          {title.replace('{PartnerBank}', partnerBankName)}{' '}
-          {linkText && (
-            <Text
-              style={styles.link}
-              onPress={() => handleOpenLink(linkUrl)}
-              accessibilityRole="link"
-            >
-              {linkText}
-            </Text>
-          )}
+          {title}{' '}
+          <Text
+            style={styles.link}
+            onPress={() => handleOpenLink(linkUrl)}
+            accessibilityRole="link"
+          >
+            {linkText}
+          </Text>
           {secondaryLinkText && (
             <>
               {' & '}
@@ -74,7 +67,37 @@ export function ConsentCheckbox({
           )}
           .
         </Text>
+      );
+    }
+
+    // Handled for template with {PartnerBank}
+    if (title?.includes('{PartnerBank}')) {
+      const parts = title.split('{PartnerBank}');
+      return (
+        <Text style={styles.text}>
+          {parts[0]}
+          <Text style={styles.partnerBank}>{partnerBankName}</Text>
+          {parts[1]}.
+        </Text>
+      );
+    }
+
+    return <Text style={styles.text}>{title}</Text>;
+  };
+
+  return (
+    <Pressable
+      onPress={() => onToggle(!checked)}
+      style={styles.container}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      hitSlop={4}
+    >
+      <View style={[styles.checkbox, checked && styles.checkboxChecked]}>
+        {checked && <Check size={12} color="#090E17" strokeWidth={3.5} />}
       </View>
+
+      <View style={styles.textContainer}>{renderContent()}</View>
     </Pressable>
   );
 }
@@ -83,36 +106,39 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: spacing.sm,
-    paddingVertical: spacing.xs,
-    minHeight: 44, // WCAG Touch target
+    gap: 10,
+    paddingVertical: 4,
   },
   checkbox: {
     width: 18,
     height: 18,
-    borderRadius: radius.xs,
+    borderRadius: 4,
     borderWidth: 1.5,
-    borderColor: colors.textSecondary,
+    borderColor: 'rgba(148, 163, 184, 0.4)',
     backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 2,
+    marginTop: 1,
     flexShrink: 0,
   },
   checkboxChecked: {
-    backgroundColor: colors.accentCyan,
-    borderColor: colors.accentCyan,
+    backgroundColor: '#38BDF8',
+    borderColor: '#38BDF8',
   },
   textContainer: {
     flex: 1,
   },
   text: {
-    ...typography.subhead,
-    color: colors.textSecondary,
+    fontSize: 12.5,
+    color: '#94A3B8',
     lineHeight: 18,
   },
+  partnerBank: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+  },
   link: {
-    color: colors.accentCyan,
+    color: '#38BDF8',
     fontWeight: '700',
     textDecorationLine: 'underline',
   },

@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   SafeAreaView,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -13,15 +11,17 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Lock } from 'lucide-react-native';
-import { colors, radius, spacing, typography } from '@/theme';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
+import { colors, radius, spacing } from '@/theme';
 import { StepBadge } from '../components/step-badge';
-import { PhoneInput } from '../components/phone-input';
+import { formatPakistaniMobile, PhoneInput } from '../components/phone-input';
 import { ConsentCheckbox } from '../components/consent-checkbox';
+import { NumericKeypad } from '../components/numeric-keypad';
 
 export function PhoneScreen() {
   const router = useRouter();
 
-  const [rawPhone, setRawPhone] = useState('');
+  const [rawPhone, setRawPhone] = useState('3001234567');
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [nadraAccepted, setNadraAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,6 +34,25 @@ export function PhoneScreen() {
   const handlePhoneChange = (raw: string) => {
     setRawPhone(raw);
     if (error) setError(null);
+  };
+
+  const handleKeyPress = (key: string) => {
+    if (key === '+') {
+      // Pakistani numbers are prefixed with +92 by default
+      return;
+    }
+    if (rawPhone.length < 10) {
+      const next = rawPhone + key;
+      setRawPhone(next);
+      if (error) setError(null);
+    }
+  };
+
+  const handleBackspace = () => {
+    if (rawPhone.length > 0) {
+      setRawPhone((prev) => prev.slice(0, -1));
+      if (error) setError(null);
+    }
   };
 
   const handleSendCode = () => {
@@ -58,42 +77,64 @@ export function PhoneScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <View style={styles.root}>
       <StatusBar style="light" />
 
-      <KeyboardAvoidingView
-        style={styles.keyboardAvoid}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <ScrollView
-          contentContainerStyle={styles.scrollContent}
-          keyboardShouldPersistTaps="handled"
-        >
+      {/* Subtle Ambient Radial Glow */}
+      <View style={StyleSheet.absoluteFill} pointerEvents="none">
+        <Svg width="100%" height="100%">
+          <Defs>
+            <RadialGradient
+              id="ambientCyanGlow"
+              cx="50%"
+              cy="10%"
+              rx="70%"
+              ry="25%"
+              fx="50%"
+              fy="10%"
+              gradientUnits="userSpaceOnUse"
+            >
+              <Stop offset="0%" stopColor="#0284C7" stopOpacity="0.18" />
+              <Stop offset="50%" stopColor="#0284C7" stopOpacity="0.05" />
+              <Stop offset="100%" stopColor="#080D1A" stopOpacity="0.0" />
+            </RadialGradient>
+          </Defs>
+          <Rect x="0" y="0" width="100%" height="100%" fill="url(#ambientCyanGlow)" />
+        </Svg>
+      </View>
+
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.content}>
           {/* Top Bar Navigation */}
           <View style={styles.navBar}>
             <Pressable
               onPress={() => router.back()}
-              style={styles.backButton}
+              style={({ pressed }) => [
+                styles.backButton,
+                pressed && styles.backButtonPressed,
+              ]}
               accessibilityRole="button"
               accessibilityLabel="Go back"
               hitSlop={8}
             >
-              <ArrowLeft size={18} color={colors.textPrimary} />
+              <ArrowLeft size={18} color="#FFFFFF" />
             </Pressable>
 
-            <StepBadge step={1} totalSteps={5} label="Enter Mobile" />
+            {/* Step badge with only "STEP 1 OF 5" as requested */}
+            <StepBadge step={1} totalSteps={5} />
           </View>
 
           {/* Heading */}
           <View style={styles.headingSection}>
-            <Text style={styles.title}>What's your mobile number?</Text>
+            <Text style={styles.title}>
+              {"What's your mobile\nnumber?"}
+            </Text>
             <Text style={styles.subtitle}>
-              We will send a 6-digit SMS verification code to verify and register
-              this device.
+              {"We will send a 6-digit SMS verification code to\nverify and register this device."}
             </Text>
           </View>
 
-          {/* Phone Input Box */}
+          {/* Phone Input Box with Electric Cyan Border & Pakistan Flag */}
           <PhoneInput
             value={rawPhone}
             onChangePhone={handlePhoneChange}
@@ -103,7 +144,7 @@ export function PhoneScreen() {
           {/* Device Binding Security Notice (DI-05) */}
           <View style={styles.securityNoticeCard}>
             <View style={styles.securityIconBox}>
-              <Lock size={14} color={colors.accentCyan} />
+              <Lock size={15} color="#38BDF8" />
             </View>
             <Text style={styles.securityText}>
               <Text style={styles.securityBold}>Device Security: </Text>
@@ -128,13 +169,14 @@ export function PhoneScreen() {
               checked={nadraAccepted}
               onToggle={setNadraAccepted}
               title="I authorise {PartnerBank} to verify my identity with NADRA and screen against sanctions lists"
+              partnerBankName="[Partner Bank Ltd]"
             />
           </View>
 
           {/* Spacer */}
           <View style={styles.spacer} />
 
-          {/* Primary Action Button */}
+          {/* Primary Action Button - arrow removed as requested */}
           <Pressable
             onPress={handleSendCode}
             disabled={!canSubmit}
@@ -148,7 +190,7 @@ export function PhoneScreen() {
             accessibilityState={{ disabled: !canSubmit, busy: isSubmitting }}
           >
             {isSubmitting ? (
-              <ActivityIndicator color={colors.btnPrimaryText} size="small" />
+              <ActivityIndicator color="#090E17" size="small" />
             ) : (
               <Text
                 style={[
@@ -156,105 +198,119 @@ export function PhoneScreen() {
                   !canSubmit && styles.submitBtnTextDisabled,
                 ]}
               >
-                ACCEPT & SEND VERIFICATION CODE →
+                ACCEPT & SEND VERIFICATION CODE
               </Text>
             )}
           </Pressable>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+
+          {/* Integrated Numeric Keypad matching Image 1 */}
+          <NumericKeypad
+            onKeyPress={handleKeyPress}
+            onBackspace={handleBackspace}
+          />
+        </View>
+      </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: '#080D1A',
+  },
   safeArea: {
     flex: 1,
-    backgroundColor: colors.background,
+    paddingTop: Platform.OS === 'ios' ? 10 : 16,
   },
-  keyboardAvoid: {
+  content: {
     flex: 1,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.lg,
+    paddingHorizontal: 16,
+    justifyContent: 'space-between',
   },
   navBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: spacing.lg,
+    marginBottom: 16,
+    marginTop: 4,
   },
   backButton: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.pill,
-    backgroundColor: colors.card,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
     borderWidth: 1,
-    borderColor: colors.cardBorder,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
     alignItems: 'center',
     justifyContent: 'center',
   },
+  backButtonPressed: {
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+  },
   headingSection: {
-    marginBottom: spacing.lg,
+    marginBottom: 16,
   },
   title: {
-    ...typography.title1,
-    color: colors.foreground,
+    fontSize: 27,
+    fontWeight: '900',
+    color: '#FFFFFF',
+    lineHeight: 33,
+    letterSpacing: -0.4,
   },
   subtitle: {
-    ...typography.subhead,
-    color: colors.textSecondary,
-    marginTop: spacing.xs,
-    lineHeight: 18,
+    fontSize: 13.5,
+    color: '#94A3B8',
+    marginTop: 8,
+    lineHeight: 19,
   },
   securityNoticeCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: spacing.sm,
-    backgroundColor: 'rgba(20, 32, 54, 0.75)',
+    gap: 10,
+    backgroundColor: 'rgba(16, 26, 46, 0.75)',
     borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.25)',
-    borderRadius: radius.md,
-    padding: spacing.sm,
-    marginBottom: spacing.md,
+    borderColor: 'rgba(56, 189, 248, 0.22)',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    marginBottom: 12,
   },
   securityIconBox: {
     marginTop: 1,
   },
   securityText: {
     flex: 1,
-    ...typography.footnote,
-    color: colors.textSecondary,
-    lineHeight: 16,
+    fontSize: 12,
+    color: '#94A3B8',
+    lineHeight: 17,
   },
   securityBold: {
-    color: colors.foreground,
+    color: '#FFFFFF',
     fontWeight: '700',
   },
   consentsSection: {
-    gap: spacing.xs,
-    marginBottom: spacing.md,
+    gap: 6,
+    marginBottom: 10,
   },
   spacer: {
     flex: 1,
-    minHeight: spacing.xl,
   },
   submitBtn: {
-    backgroundColor: colors.accentCyan,
-    borderRadius: radius.lg,
-    paddingVertical: spacing.md,
+    backgroundColor: '#0284C7',
+    borderRadius: 14,
+    height: 52,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: colors.accentCyan,
+    shadowColor: '#0284C7',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
+    shadowOpacity: 0.45,
     shadowRadius: 10,
     elevation: 4,
+    marginBottom: 2,
   },
   submitBtnDisabled: {
-    backgroundColor: colors.btnDisabledBg,
+    backgroundColor: '#142033',
     shadowOpacity: 0,
     elevation: 0,
     borderWidth: 1,
@@ -264,12 +320,12 @@ const styles = StyleSheet.create({
     opacity: 0.88,
   },
   submitBtnText: {
-    ...typography.headline,
-    color: colors.btnPrimaryText,
+    fontSize: 13.5,
+    color: '#FFFFFF',
     fontWeight: '800',
     letterSpacing: 0.5,
   },
   submitBtnTextDisabled: {
-    color: colors.btnDisabledText,
+    color: '#64748B',
   },
 });
