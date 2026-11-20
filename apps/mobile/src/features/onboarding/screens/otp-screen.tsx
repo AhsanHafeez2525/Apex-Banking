@@ -34,7 +34,7 @@ export function OtpScreen() {
     requestOtp,
     resendOtp,
     verifyOtp,
-  } = useOtpFlow(phone);
+  } = useOtpFlow(phone, params.challengeId, params.debugCode);
 
   useEffect(() => {
     // If challengeId wasn't passed from previous screen, request initial OTP
@@ -116,6 +116,16 @@ export function OtpScreen() {
               </Text>
             </Text>
           </View>
+
+          {/* Dev Mode OTP Indicator Banner */}
+          {(debugCode || params.debugCode) && (
+            <View style={styles.debugBanner}>
+              <Text style={styles.debugBannerText}>
+                🧪 Dev OTP Code:{' '}
+                <Text style={styles.debugCodeText}>{debugCode || params.debugCode}</Text>
+              </Text>
+            </View>
+          )}
 
           {/* 6-Digit OTP Cells */}
           <OtpInput
@@ -324,5 +334,25 @@ const styles = StyleSheet.create({
     ...typography.subhead,
     color: colors.accentCyan,
     fontWeight: '600',
+  },
+  debugBanner: {
+    backgroundColor: '#0F2942',
+    borderColor: '#0284C7',
+    borderWidth: 1,
+    borderRadius: radius.md,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.md,
+    alignSelf: 'center',
+    marginBottom: spacing.md,
+  },
+  debugBannerText: {
+    ...typography.caption,
+    color: '#38BDF8',
+    fontWeight: '500',
+  },
+  debugCodeText: {
+    fontWeight: '700',
+    color: '#FFFFFF',
+    letterSpacing: 2,
   },
 });

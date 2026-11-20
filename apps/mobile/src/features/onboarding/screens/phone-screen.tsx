@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Keyboard,
   Platform,
   Pressable,
   SafeAreaView,
@@ -22,11 +23,16 @@ import { NumericKeypad } from '../components/numeric-keypad';
 export function PhoneScreen() {
   const router = useRouter();
 
-  const [rawPhone, setRawPhone] = useState('3001234567');
+  const [rawPhone, setRawPhone] = useState('3');
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [nadraAccepted, setNadraAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Dismiss native keyboard on mount to prevent system keyboard from popping up
+  useEffect(() => {
+    Keyboard.dismiss();
+  }, []);
 
   // Validation: Pakistani mobile numbers are 10 digits starting with 3 (e.g. 3001234567)
   const isPhoneValid = /^3\d{9}$/.test(rawPhone);
@@ -50,7 +56,7 @@ export function PhoneScreen() {
   };
 
   const handleBackspace = () => {
-    if (rawPhone.length > 0) {
+    if (rawPhone.length > 1) {
       setRawPhone((prev) => prev.slice(0, -1));
       if (error) setError(null);
     }
@@ -149,6 +155,7 @@ export function PhoneScreen() {
             value={rawPhone}
             onChangePhone={handlePhoneChange}
             error={error}
+            onPress={() => Keyboard.dismiss()}
           />
 
           {/* Device Binding Security Notice (DI-05) */}

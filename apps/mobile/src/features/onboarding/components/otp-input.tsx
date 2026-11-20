@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   cellActive: {
     borderColor: colors.accentCyan,
-    backgroundColor: 'rgba(56, 189, 248, 0.10)',
+    backgroundColor: '#0D2235',
     shadowColor: colors.accentCyan,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.45,

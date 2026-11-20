@@ -110,10 +110,13 @@ export function PhoneInput({
                 >
                   |
                 </Text>
+                {value.length === 1 && (
+                  <Text style={styles.placeholder}>00 1234567</Text>
+                )}
               </View>
             ) : (
               <View style={styles.valueRow}>
-                <Text style={styles.placeholder}>300 1234567</Text>
+                <Text style={styles.numberText}>3</Text>
                 <Text
                   style={[
                     styles.cursor,
@@ -122,6 +125,7 @@ export function PhoneInput({
                 >
                   |
                 </Text>
+                <Text style={styles.placeholder}>00 1234567</Text>
               </View>
             )}
           </View>

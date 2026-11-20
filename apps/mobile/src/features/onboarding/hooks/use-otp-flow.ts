@@ -3,11 +3,15 @@ import { onboardingApi } from '../api/onboarding-api';
 import { OtpFlowState, OtpSession } from '../types';
 import { ApiError } from '@/services/api-client';
 
-export function useOtpFlow(initialPhone: string = '') {
-  const [state, setState] = useState<OtpFlowState>('idle');
+export function useOtpFlow(
+  initialPhone: string = '',
+  initialChallengeId?: string,
+  initialDebugCode?: string,
+) {
+  const [state, setState] = useState<OtpFlowState>(initialChallengeId ? 'awaitingCode' : 'idle');
   const [phone, setPhone] = useState(initialPhone);
-  const [challengeId, setChallengeId] = useState<string | null>(null);
-  const [debugCode, setDebugCode] = useState<string | null>(null);
+  const [challengeId, setChallengeId] = useState<string | null>(initialChallengeId || null);
+  const [debugCode, setDebugCode] = useState<string | null>(initialDebugCode || null);
   const [session, setSession] = useState<OtpSession>({
     phone: initialPhone,
     maskedPhone: maskPhoneNumber(initialPhone),
@@ -17,6 +21,20 @@ export function useOtpFlow(initialPhone: string = '') {
   });
   const [otpCode, setOtpCode] = useState('');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  // Sync initial challenge and debug code from params if provided
+  useEffect(() => {
+    if (initialChallengeId) {
+      setChallengeId(initialChallengeId);
+      setState('awaitingCode');
+    }
+  }, [initialChallengeId]);
+
+  useEffect(() => {
+    if (initialDebugCode) {
+      setDebugCode(initialDebugCode);
+    }
+  }, [initialDebugCode]);
 
   // Timer tick effect
   useEffect(() => {

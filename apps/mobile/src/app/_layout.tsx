@@ -1,7 +1,34 @@
 import React, { useEffect } from 'react';
+import { LogBox } from 'react-native';
 import { Stack, DarkTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { colors } from '@/theme';
+
+// Silence non-breaking iOS shadow advice & system diagnostics noise
+LogBox.ignoreLogs([
+  'has a shadow set but cannot calculate shadow efficiently',
+  'SoftwareUpdateCoreSupport',
+  'KNOWN-SET-DESCRIPTORS',
+  '(ADVICE) View',
+  'RCTScrollViewComponentView',
+]);
+
+if (__DEV__) {
+  const originalWarn = console.warn;
+  console.warn = (...args: any[]) => {
+    const text = typeof args[0] === 'string' ? args[0] : '';
+    if (
+      text.includes('shadow') ||
+      text.includes('SoftwareUpdateCoreSupport') ||
+      text.includes('KNOWN-SET-DESCRIPTORS') ||
+      text.includes('RCTViewComponentView') ||
+      text.includes('RCTScrollViewComponentView')
+    ) {
+      return;
+    }
+    originalWarn(...args);
+  };
+}
 
 SplashScreen.preventAutoHideAsync();
 
