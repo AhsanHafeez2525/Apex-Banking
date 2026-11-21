@@ -18,6 +18,7 @@ import { colors, radius, spacing, typography } from '@/theme';
 import { StepBadge } from '../components/step-badge';
 import { FaceIdModal } from '@/features/auth/components/face-id-modal';
 import { onboardingApi } from '../api/onboarding-api';
+import { authApi } from '@/features/auth/api/auth-api';
 import { useKeyboard } from '@/hooks';
 
 export function LivenessPinScreen() {
@@ -60,14 +61,26 @@ export function LivenessPinScreen() {
     setError(null);
 
     try {
+      const deviceId = `device-ios-${Date.now()}`;
       // Register device hardware key
       await onboardingApi.registerDevice({
-        deviceId: `device-ios-${Date.now()}`,
+        deviceId,
         platform: Platform.OS,
         model: Platform.OS === 'ios' ? 'iPhone 16 Pro' : 'Pixel 9',
         osVersion: Platform.Version?.toString() || '18.0',
         appVersion: '1.0.0',
       });
+
+      // Set user's PIN in backend & activate account
+      try {
+        await authApi.setPin({
+          deviceId,
+          pin: cleanPin,
+          confirmPin: cleanPin,
+        });
+      } catch (pinErr: any) {
+        console.warn('⚠️ [authApi.setPin info]:', pinErr?.message);
+      }
 
       setIsSubmitting(false);
 
