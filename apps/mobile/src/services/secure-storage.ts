@@ -5,6 +5,8 @@ const ACCESS_TOKEN_KEY = 'bank_access_token';
 const REFRESH_TOKEN_KEY = 'bank_refresh_token';
 const ONBOARDING_TOKEN_KEY = 'bank_onboarding_token';
 const USER_PROFILE_KEY = 'bank_user_profile';
+const REGISTERED_PHONE_KEY = 'bank_registered_phone';
+const REGISTERED_CNIC_KEY = 'bank_registered_cnic';
 
 // In-memory fallback for web testing or when secure-store is unavailable
 const memoryFallback = new Map<string, string>();
@@ -89,6 +91,22 @@ export const secureStorage = {
     } catch {
       return null;
     }
+  },
+
+  async saveRegisteredPhone(phone: string): Promise<void> {
+    await setItem(REGISTERED_PHONE_KEY, phone);
+  },
+
+  async getRegisteredPhone(): Promise<string | null> {
+    return getItem(REGISTERED_PHONE_KEY);
+  },
+
+  async saveRegisteredCnic(cnic: string): Promise<void> {
+    await setItem(REGISTERED_CNIC_KEY, cnic);
+  },
+
+  async getRegisteredCnic(): Promise<string | null> {
+    return getItem(REGISTERED_CNIC_KEY);
   },
 
   async clearTokens(): Promise<void> {

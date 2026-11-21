@@ -19,6 +19,7 @@ import { onboardingApi } from '../api/onboarding-api';
 import { StepBadge } from '../components/step-badge';
 import { formatPakistaniMobile, PhoneInput } from '../components/phone-input';
 import { ConsentCheckbox } from '../components/consent-checkbox';
+import { secureStorage } from '@/services/secure-storage';
 
 export function PhoneScreen() {
   const router = useRouter();
@@ -53,6 +54,7 @@ export function PhoneScreen() {
     setError(null);
 
     try {
+      await secureStorage.saveRegisteredPhone(rawPhone);
       const res = await onboardingApi.sendOtp(rawPhone);
       setIsSubmitting(false);
       router.push({

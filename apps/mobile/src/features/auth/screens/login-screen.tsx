@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
@@ -11,14 +11,15 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { useRouter } from 'expo-router';
-import { ArrowLeft, Check, Lock, ShieldCheck, Smartphone, User } from 'lucide-react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { ArrowLeft, Check, Lock, Smartphone, User } from 'lucide-react-native';
 import Svg, { Defs, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { colors, radius, spacing } from '@/theme';
 import { useKeyboard } from '@/hooks';
 import { authApi } from '../api/auth-api';
 import { ApiError } from '@/services/api-client';
+import { secureStorage } from '@/services/secure-storage';
 import { PinDotsInput } from '../components/pin-dots-input';
 import { LockoutTimerBanner } from '../components/lockout-timer-banner';
 import { BiometricButton } from '../components/biometric-button';
@@ -28,11 +29,12 @@ import { formatCNIC } from '../utils/validation';
 
 export function LoginScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ phone?: string; cnic?: string }>();
   const { dismiss } = useKeyboard();
 
   const [authMode, setAuthMode] = useState<'phone' | 'cnic'>('phone');
-  const [phone, setPhone] = useState('3001234567');
-  const [cnic, setCnic] = useState('42101-1234567-1');
+  const [phone, setPhone] = useState(params.phone ? cleanPhoneInput(params.phone) : '');
+  const [cnic, setCnic] = useState(params.cnic ? formatCNIC(params.cnic) : '');
   const [pin, setPin] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [attemptsRemaining, setAttemptsRemaining] = useState(5);
@@ -41,6 +43,28 @@ export function LoginScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isFaceIdOpen, setIsFaceIdOpen] = useState(false);
+
+  useEffect(() => {
+    if (params.phone) {
+      setPhone(cleanPhoneInput(params.phone));
+    } else {
+      secureStorage.getRegisteredPhone().then((stored) => {
+        if (stored) {
+          setPhone(cleanPhoneInput(stored));
+        }
+      });
+    }
+
+    if (params.cnic) {
+      setCnic(formatCNIC(params.cnic));
+    } else {
+      secureStorage.getRegisteredCnic().then((stored) => {
+        if (stored) {
+          setCnic(formatCNIC(stored));
+        }
+      });
+    }
+  }, [params.phone, params.cnic]);
 
   const isIdentifierValid =
     authMode === 'phone'
@@ -187,10 +211,6 @@ export function LoginScreen() {
               >
                 <ArrowLeft size={20} color={colors.textSecondary} />
               </Pressable>
-              <View style={styles.securityTag}>
-                <ShieldCheck size={14} color={colors.accentGold} />
-                <Text style={styles.securityTagText}>ENCLAVE 256-BIT</Text>
-              </View>
             </View>
 
             {/* Brand Header */}

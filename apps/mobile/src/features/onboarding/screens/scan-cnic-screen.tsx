@@ -31,6 +31,7 @@ import { StepBadge } from '../components/step-badge';
 import { CnicCameraModal } from '../components/cnic-camera-modal';
 import { useCnicCamera } from '../hooks/use-cnic-camera';
 import { onboardingApi, VerifyNadraResponse } from '../api/onboarding-api';
+import { secureStorage } from '@/services/secure-storage';
 
 export function ScanCnicScreen() {
   const router = useRouter();
@@ -127,6 +128,7 @@ export function ScanCnicScreen() {
 
       console.log('✅ [NADRA Verification Result]:', res);
       setVerificationResult(res);
+      await secureStorage.saveRegisteredCnic(res.citizen?.cnic || cnicCamera.extractedData.cnic);
       setIsSuccessModalOpen(true);
     } catch (err: any) {
       console.error('❌ [NADRA Verification Error]:', err);
@@ -491,7 +493,7 @@ export function ScanCnicScreen() {
               </View>
 
               <View style={styles.citizenRow}>
-                <Text style={styles.citizenLabel}>Provisioned IBAN</Text>
+                <Text style={styles.citizenLabel}>IBAN</Text>
                 <Text style={styles.citizenValIban}>
                   {verificationResult?.citizen?.iban || 'PK36 SCBL 0000 0011 2345 6702'}
                 </Text>
