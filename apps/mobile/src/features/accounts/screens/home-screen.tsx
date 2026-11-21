@@ -3,19 +3,14 @@ import {
   ActivityIndicator,
   Alert,
   Platform,
-  Pressable,
   RefreshControl,
-  SafeAreaView,
-  ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
+import { View, Text, Pressable, ScrollView, SafeAreaView } from '@/tw';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { Bell, Settings } from 'lucide-react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
-import { colors, radius, spacing, typography } from '@/theme';
 import { accountsApi } from '../api/accounts-api';
 import { Account, Transaction } from '../types';
 import { BalanceHeroCard } from '../components/balance-hero-card';
@@ -68,7 +63,7 @@ export function HomeScreen() {
   };
 
   return (
-    <View style={styles.root}>
+    <View className="flex-1 bg-[#080D1A]">
       <StatusBar style="light" />
 
       {/* Subtle Ambient Radial Glow */}
@@ -94,9 +89,9 @@ export function HomeScreen() {
         </Svg>
       </View>
 
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView className="flex-1">
         <ScrollView
-          contentContainerStyle={styles.scrollContent}
+          contentContainerClassName="px-4 pt-2 pb-8"
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
@@ -107,11 +102,11 @@ export function HomeScreen() {
           }
         >
           {/* Header Profile & Actions */}
-          <View style={styles.headerRow}>
+          <View className="flex-row justify-between items-center mb-5 mt-1">
             {/* Left: Avatar + Greeting */}
-            <View style={styles.profileCol}>
+            <View className="flex-row items-center gap-3">
               {/* Initials Avatar HT with subtle gradient */}
-              <View style={styles.avatarCircle}>
+              <View className="w-11 h-11 rounded-full items-center justify-center overflow-hidden relative">
                 <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
                   <Defs>
                     <LinearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -121,31 +116,31 @@ export function HomeScreen() {
                   </Defs>
                   <Rect width="100%" height="100%" rx={22} fill="url(#avatarGrad)" />
                 </Svg>
-                <Text style={styles.avatarInitials}>HT</Text>
+                <Text className="text-base font-extrabold text-[#080D1A] tracking-wider">HT</Text>
               </View>
 
-              <View style={styles.nameBlock}>
-                <Text style={styles.greetingText}>Good morning</Text>
-                <Text style={styles.userNameText}>Hamza</Text>
+              <View className="justify-center">
+                <Text className="text-xs font-medium text-slate-400 mb-0.5">Good morning</Text>
+                <Text className="text-lg font-extrabold text-white tracking-tight">Hamza</Text>
               </View>
             </View>
 
             {/* Right: Bell & Settings */}
-            <View style={styles.headerActions}>
+            <View className="flex-row items-center gap-2.5">
               <Pressable
                 onPress={() => Alert.alert('Notifications', 'No unread notifications.')}
-                style={styles.iconCircleBtn}
+                className="w-10 h-10 rounded-full bg-[#0F1A2E] border border-white/[0.08] items-center justify-center relative active:opacity-75"
                 accessibilityRole="button"
                 accessibilityLabel="Notifications"
                 hitSlop={8}
               >
                 <Bell size={19} color="#FFFFFF" strokeWidth={2} />
-                <View style={styles.notificationDot} />
+                <View className="absolute top-[9px] right-[10px] w-[7px] h-[7px] rounded-full bg-[#EF4444]" />
               </Pressable>
 
               <Pressable
                 onPress={() => router.push('/(auth)/change-password' as any)}
-                style={styles.iconCircleBtn}
+                className="w-10 h-10 rounded-full bg-[#0F1A2E] border border-white/[0.08] items-center justify-center active:opacity-75"
                 accessibilityRole="button"
                 accessibilityLabel="Settings"
                 hitSlop={8}
@@ -179,7 +174,7 @@ export function HomeScreen() {
           />
 
           {/* Recent Transactions Section */}
-          <View style={styles.recentSection}>
+          <View className="mt-1.5">
             <RecentTransactionsList
               transactions={transactions}
               onSelectTransaction={(txn) => setSelectedTxn(txn)}
@@ -197,87 +192,3 @@ export function HomeScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: '#080D1A',
-  },
-  safeArea: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 16,
-    paddingTop: Platform.OS === 'android' ? 12 : 6,
-    paddingBottom: 32,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 20,
-    marginTop: 4,
-  },
-  profileCol: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  avatarCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-  },
-  avatarInitials: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#080D1A',
-    letterSpacing: 0.5,
-  },
-  nameBlock: {
-    justifyContent: 'center',
-  },
-  greetingText: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#94A3B8',
-    marginBottom: 1,
-  },
-  userNameText: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: '#FFFFFF',
-    letterSpacing: -0.3,
-  },
-  headerActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  iconCircleBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#0F1A2E',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  notificationDot: {
-    position: 'absolute',
-    top: 9,
-    right: 10,
-    width: 7,
-    height: 7,
-    borderRadius: 3.5,
-    backgroundColor: '#EF4444',
-  },
-  recentSection: {
-    marginTop: 6,
-  },
-});

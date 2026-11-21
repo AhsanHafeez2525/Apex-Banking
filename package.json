@@ -16,7 +16,8 @@
     "mobile:run:ios": "pnpm --filter mobile run:ios",
     "lint": "turbo lint",
     "check-types": "turbo check-types",
-    "format": "prettier --write \"**/*.{ts,tsx,md,json}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "postinstall": "node scripts/patch-metro.js"
   },
   "devDependencies": {
     "prettier": "^3.5.0",

@@ -4,11 +4,8 @@ import {
   Animated,
   Modal,
   Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
 } from 'react-native';
+import { View, Text, Pressable } from '@/tw';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { Check, X } from 'lucide-react-native';
 import { biometricService } from '@/services/biometric-service';
@@ -95,12 +92,12 @@ export function FaceIdModal({
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <View style={styles.overlay}>
-        <View style={styles.card}>
+      <View className="flex-1 bg-black/80 justify-center items-center px-7">
+        <View className="w-full max-w-[320px] bg-[#0F1A2E] border-[1.5px] border-[#38BDF8]/35 rounded-3xl px-[22px] pt-[18px] pb-5 items-center shadow-2xl shadow-[#38BDF8]/30">
           {/* Top Header */}
-          <View style={styles.headerRow}>
-            <Text style={styles.title}>{title}</Text>
-            <Pressable onPress={onCancel} hitSlop={8} style={styles.closeBtn}>
+          <View className="w-full flex-row justify-between items-center mb-4">
+            <Text className="text-base font-extrabold text-[#F8FAFC] tracking-wide">{title}</Text>
+            <Pressable onPress={onCancel} hitSlop={8} className="p-1 active:opacity-70">
               <X size={18} color="#94A3B8" />
             </Pressable>
           </View>
@@ -108,14 +105,25 @@ export function FaceIdModal({
           {/* Center Face ID Icon with Pulse Animation */}
           <Animated.View
             style={[
-              styles.iconWrapper,
-              status === 'success' && styles.iconWrapperSuccess,
-              status === 'failed' && styles.iconWrapperFailed,
-              { transform: [{ scale: status === 'scanning' ? pulseAnim : 1 }] },
+              {
+                width: 96,
+                height: 96,
+                borderRadius: 28,
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginVertical: 14,
+                borderWidth: 2,
+                transform: [{ scale: status === 'scanning' ? pulseAnim : 1 }],
+              },
+              status === 'success'
+                ? { borderColor: '#10B981', backgroundColor: 'rgba(16, 185, 129, 0.15)' }
+                : status === 'failed'
+                ? { borderColor: '#EF4444', backgroundColor: 'rgba(239, 68, 68, 0.12)' }
+                : { borderColor: 'rgba(56, 189, 248, 0.45)', backgroundColor: 'rgba(56, 189, 248, 0.08)' },
             ]}
           >
             {status === 'success' ? (
-              <View style={styles.successCheckCircle}>
+              <View className="w-[58px] h-[58px] rounded-full bg-[#10B981] items-center justify-center">
                 <Check size={38} color="#FFFFFF" strokeWidth={3.5} />
               </View>
             ) : (
@@ -141,7 +149,7 @@ export function FaceIdModal({
           </Animated.View>
 
           {/* Status Text */}
-          <Text style={styles.statusText}>
+          <Text className="text-[13.5px] text-[#CBD5E1] text-center font-semibold mt-1.5 mb-4.5 min-h-[20px]">
             {status === 'success'
               ? 'Identity Verified'
               : status === 'failed'
@@ -150,15 +158,15 @@ export function FaceIdModal({
           </Text>
 
           {/* Action Links */}
-          <View style={styles.actionRow}>
+          <View className="w-full flex-row justify-center gap-4 border-t border-white/[0.08] pt-3.5">
             {onFallbackPin ? (
-              <Pressable onPress={onFallbackPin} style={styles.pinBtn}>
-                <Text style={styles.pinBtnText}>USE 6-DIGIT PIN</Text>
+              <Pressable onPress={onFallbackPin} className="py-1.5 px-3 active:opacity-75">
+                <Text className="text-[12.5px] font-bold text-[#38BDF8] tracking-wider">USE 6-DIGIT PIN</Text>
               </Pressable>
             ) : null}
 
-            <Pressable onPress={onCancel} style={styles.cancelBtn}>
-              <Text style={styles.cancelBtnText}>CANCEL</Text>
+            <Pressable onPress={onCancel} className="py-1.5 px-3 active:opacity-75">
+              <Text className="text-[12.5px] font-bold text-slate-400 tracking-wider">CANCEL</Text>
             </Pressable>
           </View>
         </View>
@@ -166,118 +174,3 @@ export function FaceIdModal({
     </Modal>
   );
 }
-
-const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(4, 7, 15, 0.78)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: 28,
-  },
-  card: {
-    width: '100%',
-    maxWidth: 320,
-    backgroundColor: '#0F1A2E',
-    borderWidth: 1.5,
-    borderColor: 'rgba(56, 189, 248, 0.35)',
-    borderRadius: 24,
-    paddingHorizontal: 22,
-    paddingTop: 18,
-    paddingBottom: 20,
-    alignItems: 'center',
-    shadowColor: '#38BDF8',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 16,
-    elevation: 10,
-  },
-  headerRow: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  title: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#F8FAFC',
-    letterSpacing: 0.2,
-  },
-  closeBtn: {
-    padding: 4,
-  },
-  iconWrapper: {
-    width: 96,
-    height: 96,
-    borderRadius: 28,
-    backgroundColor: 'rgba(56, 189, 248, 0.08)',
-    borderWidth: 2,
-    borderColor: 'rgba(56, 189, 248, 0.45)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginVertical: 14,
-    shadowColor: '#38BDF8',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.4,
-    shadowRadius: 14,
-    elevation: 6,
-  },
-  iconWrapperSuccess: {
-    borderColor: '#10B981',
-    backgroundColor: 'rgba(16, 185, 129, 0.15)',
-    shadowColor: '#10B981',
-  },
-  iconWrapperFailed: {
-    borderColor: '#EF4444',
-    backgroundColor: 'rgba(239, 68, 68, 0.12)',
-    shadowColor: '#EF4444',
-  },
-  successCheckCircle: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    backgroundColor: '#10B981',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  statusText: {
-    fontSize: 13.5,
-    color: '#CBD5E1',
-    textAlign: 'center',
-    fontWeight: '600',
-    marginTop: 6,
-    marginBottom: 18,
-    minHeight: 20,
-  },
-  actionRow: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 16,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.08)',
-    paddingTop: 14,
-  },
-  pinBtn: {
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-  },
-  pinBtnText: {
-    fontSize: 12.5,
-    fontWeight: '700',
-    color: '#38BDF8',
-    letterSpacing: 0.4,
-  },
-  cancelBtn: {
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-  },
-  cancelBtnText: {
-    fontSize: 12.5,
-    fontWeight: '700',
-    color: '#94A3B8',
-    letterSpacing: 0.4,
-  },
-});

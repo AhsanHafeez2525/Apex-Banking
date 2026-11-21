@@ -1,6 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, typography } from '@/theme';
+import { View, Text } from '@/tw';
 
 interface StepBadgeProps {
   step: number | string;
@@ -14,60 +13,24 @@ export function StepBadge({ step, totalSteps = 5, label, variant = 'primary' }: 
     ? `STEP ${step} OF ${totalSteps} · ${label.toUpperCase()}`
     : `STEP ${step} OF ${totalSteps}`;
 
-  const isGold = variant === 'gold';
-  const isWarning = variant === 'warning';
+  let badgeClasses = 'px-3 py-1 rounded-full border self-start bg-[#0284C7]/[0.12] border-[#38BDF8]/35';
+  let textClasses = 'text-[11px] font-bold tracking-[0.8px] text-[#38BDF8]';
+
+  if (variant === 'gold') {
+    badgeClasses = 'px-3 py-1 rounded-full border self-start bg-[#F59E0B]/15 border-[#F59E0B]/40';
+    textClasses = 'text-[11px] font-bold tracking-[0.8px] text-[#F59E0B]';
+  } else if (variant === 'warning') {
+    badgeClasses = 'px-3 py-1 rounded-full border self-start bg-[#FBBF24]/15 border-[#FBBF24]/40';
+    textClasses = 'text-[11px] font-bold tracking-[0.8px] text-[#FBBF24]';
+  }
 
   return (
     <View
-      style={[
-        styles.badge,
-        isGold && styles.badgeGold,
-        isWarning && styles.badgeWarning,
-      ]}
+      className={badgeClasses}
       accessibilityRole="text"
       accessibilityLabel={label ? `Step ${step} of ${totalSteps}, ${label}` : `Step ${step} of ${totalSteps}`}
     >
-      <Text
-        style={[
-          styles.text,
-          isGold && styles.textGold,
-          isWarning && styles.textWarning,
-        ]}
-      >
-        {displayText}
-      </Text>
+      <Text className={textClasses}>{displayText}</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  badge: {
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: radius.pill,
-    backgroundColor: 'rgba(2, 132, 199, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.35)',
-    alignSelf: 'flex-start',
-  },
-  badgeGold: {
-    backgroundColor: 'rgba(245, 158, 11, 0.15)',
-    borderColor: 'rgba(245, 158, 11, 0.4)',
-  },
-  badgeWarning: {
-    backgroundColor: 'rgba(251, 191, 36, 0.15)',
-    borderColor: 'rgba(251, 191, 36, 0.4)',
-  },
-  text: {
-    fontSize: 11,
-    color: '#38BDF8',
-    fontWeight: '700',
-    letterSpacing: 0.8,
-  },
-  textGold: {
-    color: '#F59E0B',
-  },
-  textWarning: {
-    color: '#FBBF24',
-  },
-});

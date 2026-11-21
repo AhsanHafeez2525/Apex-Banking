@@ -2,22 +2,18 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Platform,
-  Pressable,
-  SafeAreaView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
+import { View, Text, Pressable, SafeAreaView } from '@/tw';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Lock } from 'lucide-react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { colors, radius, spacing } from '@/theme';
 import { useKeyboard } from '@/hooks';
 import { onboardingApi } from '../api/onboarding-api';
 import { StepBadge } from '../components/step-badge';
-import { formatPakistaniMobile, PhoneInput } from '../components/phone-input';
+import { PhoneInput } from '../components/phone-input';
 import { ConsentCheckbox } from '../components/consent-checkbox';
 import { secureStorage } from '@/services/secure-storage';
 
@@ -72,7 +68,7 @@ export function PhoneScreen() {
   };
 
   return (
-    <Pressable style={styles.root} onPress={dismiss} accessible={false}>
+    <Pressable className="flex-1 bg-[#080D1A]" onPress={dismiss} accessible={false}>
       <StatusBar style="light" />
 
       {/* Subtle Ambient Radial Glow */}
@@ -98,23 +94,25 @@ export function PhoneScreen() {
         </Svg>
       </View>
 
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView className="flex-1 pt-2.5">
         <KeyboardAwareScrollView
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingHorizontal: 16,
+            paddingBottom: 24,
+            justifyContent: 'space-between',
+          }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
           bottomOffset={24}
         >
           {/* Top Section Container */}
-          <View style={styles.topContainer}>
+          <View className="w-full">
             {/* Top Bar Navigation */}
-            <View style={styles.navBar}>
+            <View className="flex-row justify-between items-center mb-4 mt-1">
               <Pressable
                 onPress={() => router.back()}
-                style={({ pressed }) => [
-                  styles.backButton,
-                  pressed && styles.backButtonPressed,
-                ]}
+                className="w-[38px] h-[38px] rounded-full bg-white/[0.06] border border-white/10 items-center justify-center active:bg-white/[0.12]"
                 accessibilityRole="button"
                 accessibilityLabel="Go back"
                 hitSlop={8}
@@ -127,13 +125,13 @@ export function PhoneScreen() {
             </View>
 
             {/* Content Group with 25px spacing */}
-            <View style={styles.contentGroup}>
+            <View className="gap-[25px]">
               {/* Heading */}
-              <View style={styles.headingSection}>
-                <Text style={styles.title}>
+              <View>
+                <Text className="text-[29px] font-black text-white leading-[35px] tracking-tight">
                   {"What's your mobile\nnumber?"}
                 </Text>
-                <Text style={styles.subtitle}>
+                <Text className="text-[14.5px] text-slate-400 mt-1.5 leading-5">
                   {"We will send a 6-digit SMS verification code to\nverify and register this device."}
                 </Text>
               </View>
@@ -146,19 +144,18 @@ export function PhoneScreen() {
               />
 
               {/* Device Binding Security Notice (DI-05) */}
-              <View style={styles.securityNoticeCard}>
-                <View style={styles.securityIconBox}>
+              <View className="flex-row items-start gap-2.5 bg-[#101A2E]/75 border border-[#38BDF8]/25 rounded-xl px-3.5 py-2.5">
+                <View className="mt-0.5">
                   <Lock size={16} color="#38BDF8" />
                 </View>
-                <Text style={styles.securityText}>
-                  <Text style={styles.securityBold}>Device Security: </Text>
-                  We'll register this phone as your secure device. Your account will
-                  only work on this phone.
+                <Text className="flex-1 text-[13.5px] text-slate-400 leading-[18.5px]">
+                  <Text className="text-white font-bold">Device Security: </Text>
+                  We'll register this phone as your secure device. Your account will only work on this phone.
                 </Text>
               </View>
 
               {/* Separate, Unbundled Consents (DI-04) */}
-              <View style={styles.consentsSection}>
+              <View className="gap-2">
                 <ConsentCheckbox
                   checked={termsAccepted}
                   onToggle={setTermsAccepted}
@@ -180,15 +177,15 @@ export function PhoneScreen() {
           </View>
 
           {/* Primary Action Button */}
-          <View style={styles.submitContainer}>
+          <View className="mt-auto pt-4">
             <Pressable
               onPress={handleSendCode}
               disabled={!canSubmit}
-              style={({ pressed }) => [
-                styles.submitBtn,
-                !canSubmit && styles.submitBtnDisabled,
-                pressed && canSubmit && styles.submitBtnPressed,
-              ]}
+              className={`rounded-2xl h-[54px] items-center justify-center active:opacity-90 ${
+                canSubmit
+                  ? 'bg-[#0284C7] shadow-lg shadow-[#0284C7]/50'
+                  : 'bg-[#142033] border border-white/[0.08]'
+              }`}
               accessibilityRole="button"
               accessibilityLabel="Accept terms and send verification code"
               accessibilityState={{ disabled: !canSubmit, busy: isSubmitting }}
@@ -197,10 +194,9 @@ export function PhoneScreen() {
                 <ActivityIndicator color="#090E17" size="small" />
               ) : (
                 <Text
-                  style={[
-                    styles.submitBtnText,
-                    !canSubmit && styles.submitBtnTextDisabled,
-                  ]}
+                  className={`text-[14.5px] font-extrabold tracking-wider ${
+                    canSubmit ? 'text-white' : 'text-slate-500'
+                  }`}
                 >
                   ACCEPT & SEND VERIFICATION CODE
                 </Text>
@@ -212,127 +208,3 @@ export function PhoneScreen() {
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: '#080D1A',
-  },
-  safeArea: {
-    flex: 1,
-    paddingTop: Platform.OS === 'ios' ? 10 : 16,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    paddingHorizontal: 16,
-    paddingBottom: 24,
-    justifyContent: 'space-between',
-  },
-  topContainer: {
-    width: '100%',
-  },
-  contentGroup: {
-    gap: 25,
-  },
-  navBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-    marginTop: 4,
-  },
-  backButton: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: 'rgba(255, 255, 255, 0.06)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  backButtonPressed: {
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
-  },
-  headingSection: {
-    marginBottom: 0,
-  },
-  title: {
-    fontSize: 29,
-    fontWeight: '900',
-    color: '#FFFFFF',
-    lineHeight: 35,
-    letterSpacing: -0.4,
-  },
-  subtitle: {
-    fontSize: 14.5,
-    color: '#94A3B8',
-    marginTop: 6,
-    lineHeight: 20,
-  },
-  securityNoticeCard: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 10,
-    backgroundColor: 'rgba(16, 26, 46, 0.75)',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.22)',
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    marginBottom: 0,
-  },
-  securityIconBox: {
-    marginTop: 2,
-  },
-  securityText: {
-    flex: 1,
-    fontSize: 13.5,
-    color: '#94A3B8',
-    lineHeight: 18.5,
-  },
-  securityBold: {
-    color: '#FFFFFF',
-    fontWeight: '700',
-    fontSize: 13.5,
-  },
-  consentsSection: {
-    gap: 8,
-    marginBottom: 0,
-  },
-  submitContainer: {
-    marginTop: 'auto',
-    paddingTop: 16,
-  },
-  submitBtn: {
-    backgroundColor: '#0284C7',
-    borderRadius: 14,
-    height: 54,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#0284C7',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.45,
-    shadowRadius: 10,
-    elevation: 4,
-  },
-  submitBtnDisabled: {
-    backgroundColor: '#142033',
-    shadowOpacity: 0,
-    elevation: 0,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-  },
-  submitBtnPressed: {
-    opacity: 0.88,
-  },
-  submitBtnText: {
-    fontSize: 14.5,
-    color: '#FFFFFF',
-    fontWeight: '800',
-    letterSpacing: 0.5,
-  },
-  submitBtnTextDisabled: {
-    color: '#64748B',
-  },
-});

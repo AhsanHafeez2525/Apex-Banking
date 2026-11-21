@@ -1,7 +1,6 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { View, Text } from '@/tw';
 import { AlertCircle, ShieldAlert } from 'lucide-react-native';
-import { colors, radius, spacing } from '@/theme';
 
 interface LockoutTimerBannerProps {
   attemptsRemaining: number;
@@ -22,13 +21,13 @@ export function LockoutTimerBanner({
     const formatted = `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 
     return (
-      <View style={[styles.banner, styles.bannerDanger]}>
-        <ShieldAlert size={18} color={colors.error} />
-        <View style={styles.textCol}>
-          <Text style={styles.titleDanger}>Account Temporarily Locked</Text>
-          <Text style={styles.descDanger}>
+      <View className="flex-row items-center gap-2.5 p-3 rounded-xl my-1 bg-[#EF4444]/[0.12] border border-[#EF4444]/35">
+        <ShieldAlert size={18} color="#EF4444" />
+        <View className="flex-1">
+          <Text className="text-xs font-bold text-[#EF4444]">Account Temporarily Locked</Text>
+          <Text className="text-[11px] text-slate-400 mt-0.5">
             Too many invalid attempts. Try again in{' '}
-            <Text style={styles.boldTimer}>{formatted}</Text> (AUTH-1).
+            <Text className="font-bold text-[#EF4444] font-mono">{formatted}</Text> (AUTH-1).
           </Text>
         </View>
       </View>
@@ -37,13 +36,13 @@ export function LockoutTimerBanner({
 
   if (attemptsRemaining < maxAttempts) {
     return (
-      <View style={[styles.banner, styles.bannerWarning]}>
-        <AlertCircle size={18} color={colors.warning} />
-        <View style={styles.textCol}>
-          <Text style={styles.titleWarning}>
+      <View className="flex-row items-center gap-2.5 p-3 rounded-xl my-1 bg-[#F59E0B]/[0.12] border border-[#F59E0B]/35">
+        <AlertCircle size={18} color="#FBBF24" />
+        <View className="flex-1">
+          <Text className="text-xs font-bold text-[#FBBF24]">
             {attemptsRemaining} of {maxAttempts} Attempts Remaining
           </Text>
-          <Text style={styles.descWarning}>
+          <Text className="text-[11px] text-slate-400 mt-0.5">
             5 consecutive failed attempts will lock your account for 30 minutes.
           </Text>
         </View>
@@ -52,68 +51,10 @@ export function LockoutTimerBanner({
   }
 
   return (
-    <View style={styles.bannerSubtle}>
-      <Text style={styles.descSubtle}>
+    <View className="items-center py-1">
+      <Text className="text-[11px] text-slate-500 text-center">
         Hardware Enclave Protected · 5 attempts before 30-min lockout
       </Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  banner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    padding: spacing.sm,
-    borderRadius: radius.md,
-    marginVertical: spacing.xs,
-  },
-  bannerSubtle: {
-    alignItems: 'center',
-    paddingVertical: spacing.xs,
-  },
-  descSubtle: {
-    fontSize: 11,
-    color: colors.textTertiary,
-    textAlign: 'center',
-  },
-  bannerWarning: {
-    backgroundColor: 'rgba(245, 158, 11, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(245, 158, 11, 0.35)',
-  },
-  bannerDanger: {
-    backgroundColor: 'rgba(239, 68, 68, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.35)',
-  },
-  textCol: {
-    flex: 1,
-  },
-  titleWarning: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: colors.warning,
-  },
-  descWarning: {
-    fontSize: 11,
-    color: colors.textSecondary,
-    marginTop: 2,
-  },
-  titleDanger: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: colors.error,
-  },
-  descDanger: {
-    fontSize: 11,
-    color: colors.textSecondary,
-    marginTop: 2,
-  },
-  boldTimer: {
-    fontWeight: '700',
-    color: colors.foreground,
-    fontVariant: ['tabular-nums'],
-  },
-});

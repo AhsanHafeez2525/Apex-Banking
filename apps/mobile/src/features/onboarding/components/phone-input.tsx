@@ -1,13 +1,7 @@
 import React, { useRef } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { TextInput as RNTextInput } from 'react-native';
+import { View, Text, Pressable } from '@/tw';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
-import { colors } from '@/theme';
 
 interface PhoneInputProps {
   value: string; // Raw digits, e.g. "3001234567"
@@ -39,7 +33,7 @@ export function cleanPhoneInput(text: string): string {
 
 export function PakistanFlag({ width = 22, height = 15 }: { width?: number; height?: number }) {
   return (
-    <View style={styles.flagWrapper}>
+    <View className="rounded-sm overflow-hidden border border-white/20">
       <Svg width={width} height={height} viewBox="0 0 22 15">
         {/* Dark Green Background */}
         <Rect width="22" height="15" rx="2" fill="#00401A" />
@@ -80,33 +74,43 @@ export function PhoneInput({
   const formattedValue = formatPakistaniMobile(value);
 
   return (
-    <View style={styles.wrapper}>
+    <View className="mb-0">
       <Pressable
         onPress={handleContainerPress}
-        style={[
-          styles.container,
-          Boolean(error) && styles.containerError,
-        ]}
+        className={`bg-[#0F1A2E] border-[1.8px] rounded-[14px] px-4 pt-[11px] pb-[13px] shadow-md shadow-[#0284C7]/30 ${
+          error ? 'border-[#EF4444] shadow-[#EF4444]/30' : 'border-[#0284C7]'
+        }`}
         accessibilityRole="none"
       >
-        <Text style={styles.label}>MOBILE PHONE NUMBER</Text>
+        <Text className="text-xs font-bold tracking-[0.8px] text-slate-400 mb-1.5">
+          MOBILE PHONE NUMBER
+        </Text>
 
-        <View style={styles.inputRow}>
+        <View className="flex-row items-center">
           {/* Prefix with Flag, +92 and Down Arrow */}
-          <View style={styles.prefixGroup}>
+          <View className="flex-row items-center gap-[7px]">
             <PakistanFlag width={22} height={15} />
-            <Text style={styles.prefixText}>+92</Text>
-            <Text style={styles.arrowIcon}>▼</Text>
+            <Text className="text-[20.5px] font-bold text-white font-mono">
+              +92
+            </Text>
+            <Text className="text-[8px] text-slate-500 ml-0.5 mt-0.5">▼</Text>
           </View>
 
           {/* Vertical Divider */}
-          <View style={styles.divider} />
+          <View className="w-[1px] h-6 bg-white/15 mx-3" />
 
           {/* Native TextInput with Tabular Nums & Electric Cyan Selection */}
-          <View style={styles.numberContainer}>
-            <TextInput
+          <View className="flex-1 justify-center">
+            <RNTextInput
               ref={inputRef}
-              style={styles.nativeTextInput}
+              style={{
+                fontSize: 22,
+                fontWeight: '700',
+                color: '#FFFFFF',
+                padding: 0,
+                margin: 0,
+                letterSpacing: 0.5,
+              }}
               value={formattedValue}
               onChangeText={handleTextChange}
               keyboardType="phone-pad"
@@ -121,118 +125,10 @@ export function PhoneInput({
       </Pressable>
 
       {error ? (
-        <Text style={styles.errorText} accessibilityLiveRegion="polite">
+        <Text className="text-xs text-[#EF4444] mt-1.5 mx-1" accessibilityLiveRegion="polite">
           {error}
         </Text>
       ) : null}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  wrapper: {
-    marginBottom: 0,
-  },
-  container: {
-    backgroundColor: '#0F1A2E',
-    borderWidth: 1.8,
-    borderColor: '#0284C7',
-    borderRadius: 14,
-    paddingHorizontal: 16,
-    paddingTop: 11,
-    paddingBottom: 13,
-    shadowColor: '#0284C7',
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.35,
-    shadowRadius: 8,
-    elevation: 4,
-  },
-  containerError: {
-    borderColor: colors.error,
-    shadowColor: colors.error,
-  },
-  label: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.8,
-    color: '#94A3B8',
-    marginBottom: 6,
-  },
-  inputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  prefixGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-  },
-  flagWrapper: {
-    borderRadius: 2,
-    overflow: 'hidden',
-    borderWidth: 0.5,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-  },
-  prefixText: {
-    fontSize: 20.5,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    fontVariant: ['tabular-nums'],
-  },
-  arrowIcon: {
-    fontSize: 8,
-    color: '#64748B',
-    marginLeft: 2,
-    marginTop: 2,
-  },
-  divider: {
-    width: 1,
-    height: 24,
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    marginHorizontal: 12,
-  },
-  numberContainer: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  nativeTextInput: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    fontVariant: ['tabular-nums'],
-    letterSpacing: 0.5,
-    padding: 0,
-    margin: 0,
-  },
-  valueRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  numberText: {
-    fontSize: 21,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    fontVariant: ['tabular-nums'],
-    letterSpacing: 0.5,
-  },
-  placeholder: {
-    fontSize: 21,
-    fontWeight: '700',
-    color: '#334155',
-    fontVariant: ['tabular-nums'],
-    letterSpacing: 0.5,
-  },
-  cursor: {
-    fontSize: 22,
-    fontWeight: '300',
-    color: '#0284C7',
-    marginLeft: 1,
-    marginTop: -2,
-  },
-  errorText: {
-    fontSize: 12,
-    color: colors.error,
-    marginTop: 6,
-    marginHorizontal: 4,
-  },
-});

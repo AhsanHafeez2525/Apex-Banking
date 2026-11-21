@@ -32,6 +32,7 @@ Skills provide procedural runbooks, design guidelines, and framework best practi
 | **design-mobile-apps** | Design mobile app screens with Sleek, edit projects, and implement designs in React Native or HTML | `.agents/skills/design-mobile-apps/SKILL.md` | [skills.sh/designed-by-ai/skills](https://skills.sh/designed-by-ai/skills)<br>([GitHub](https://github.com/designed-by-ai/skills)) |
 | **nestjs-best-practices** | NestJS best practices, DI, security, performance & architecture patterns | `.agents/skills/nestjs-best-practices/SKILL.md` | [skills.sh/Kadajett/agent-nestjs-skills](https://skills.sh/Kadajett/agent-nestjs-skills)<br>([GitHub](https://github.com/kadajett/agent-nestjs-skills)) |
 | **postgresql-best-practices** | PostgreSQL development best practices for schema design, query optimization & DBA | `.agents/skills/postgresql-best-practices/SKILL.md` | [skills.sh/Mindrally/skills](https://skills.sh/Mindrally/skills)<br>([GitHub](https://github.com/mindrally/skills)) |
+| **expo-tailwind-setup** | Tailwind CSS v4 in Expo with react-native-css and NativeWind for universal styling | `.agents/skills/expo-tailwind-setup/SKILL.md` | [skills.sh/expo/skills/expo-tailwind-setup](https://skills.sh/expo/skills/expo-tailwind-setup)<br>([GitHub](https://github.com/expo/skills/tree/main/plugins/expo/skills)) |
 
 ---
 

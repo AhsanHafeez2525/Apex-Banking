@@ -1,9 +1,67 @@
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@layer theme {
+  @theme {
+    --color-bg-dark: #080D1A;
+    --color-background: #080D1A;
+    --color-canvas-top: #0D1627;
+    --color-canvas-bottom: #060913;
+    --color-hero-bg: #0A1526;
+
+    --color-card: rgba(20, 32, 54, 0.70);
+    --color-card-elevated: rgba(28, 44, 74, 0.85);
+    --color-card-input: rgba(20, 32, 54, 0.85);
+    --color-card-border: rgba(255, 255, 255, 0.08);
+    --color-card-border-elevated: rgba(255, 255, 255, 0.14);
+    --color-card-border-focus: #0284C7;
+
+    --color-primary: #FFFFFF;
+    --color-secondary: #94A3B8;
+    --color-tertiary: #64748B;
+    --color-muted: #475569;
+
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #94A3B8;
+    --color-text-tertiary: #64748B;
+    --color-text-muted: #475569;
+
+    --color-accent-gold: #F59E0B;
+    --color-accent-gold-dark: #D97706;
+    --color-accent-gold-light: rgba(245, 158, 11, 0.15);
+    --color-accent-cyan: #38BDF8;
+    --color-accent-cyan-light: rgba(56, 189, 248, 0.15);
+    --color-accent-blue: #0284C7;
+
+    --color-success: #10B981;
+    --color-success-light: rgba(16, 185, 129, 0.15);
+    --color-warning: #FBBF24;
+    --color-warning-light: rgba(251, 191, 36, 0.15);
+    --color-error: #EF4444;
+    --color-error-light: rgba(239, 68, 68, 0.15);
+
+    --font-display: Spline Sans, Inter, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', sans-serif;
+  }
+}
+
+/* Platform-specific font families */
+@media android {
+  :root {
+    --font-mono: monospace;
+    --font-rounded: normal;
+    --font-serif: serif;
+    --font-sans: normal;
+  }
+}
+
+@media ios {
+  :root {
+    --font-mono: ui-monospace;
+    --font-serif: ui-serif;
+    --font-sans: system-ui;
+    --font-rounded: ui-rounded;
+  }
 }

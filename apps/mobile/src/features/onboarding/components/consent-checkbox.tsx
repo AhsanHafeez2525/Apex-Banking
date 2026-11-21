@@ -1,8 +1,7 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { View, Text, Pressable } from '@/tw';
 import { Check } from 'lucide-react-native';
 import * as WebBrowser from 'expo-web-browser';
-import { colors, radius, spacing } from '@/theme';
 
 interface ConsentCheckboxProps {
   checked: boolean;
@@ -44,10 +43,10 @@ export function ConsentCheckbox({
 
     if (linkText) {
       return (
-        <Text style={styles.text}>
+        <Text className="text-[13.5px] text-slate-400 leading-[19px]">
           {title}{' '}
           <Text
-            style={styles.link}
+            className="text-[#38BDF8] font-bold underline"
             onPress={() => handleOpenLink(linkUrl)}
             accessibilityRole="link"
           >
@@ -57,7 +56,7 @@ export function ConsentCheckbox({
             <>
               {' & '}
               <Text
-                style={styles.link}
+                className="text-[#38BDF8] font-bold underline"
                 onPress={() => handleOpenLink(secondaryLinkUrl)}
                 accessibilityRole="link"
               >
@@ -74,72 +73,36 @@ export function ConsentCheckbox({
     if (title?.includes('{PartnerBank}')) {
       const parts = title.split('{PartnerBank}');
       return (
-        <Text style={styles.text}>
+        <Text className="text-[13.5px] text-slate-400 leading-[19px]">
           {parts[0]}
-          <Text style={styles.partnerBank}>{partnerBankName}</Text>
+          <Text className="text-white font-bold">{partnerBankName}</Text>
           {parts[1]}.
         </Text>
       );
     }
 
-    return <Text style={styles.text}>{title}</Text>;
+    return <Text className="text-[13.5px] text-slate-400 leading-[19px]">{title}</Text>;
   };
 
   return (
     <Pressable
       onPress={() => onToggle(!checked)}
-      style={styles.container}
+      className="flex-row items-start gap-2.5 py-0.5 active:opacity-85"
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
       hitSlop={4}
     >
-      <View style={[styles.checkbox, checked && styles.checkboxChecked]}>
+      <View
+        className={`w-5 h-5 rounded-[5px] border-[1.5px] items-center justify-center mt-0.5 shrink-0 ${
+          checked
+            ? 'bg-[#38BDF8] border-[#38BDF8]'
+            : 'border-slate-400/40 bg-transparent'
+        }`}
+      >
         {checked && <Check size={13} color="#090E17" strokeWidth={3.5} />}
       </View>
 
-      <View style={styles.textContainer}>{renderContent()}</View>
+      <View className="flex-1">{renderContent()}</View>
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 10,
-    paddingVertical: 3,
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 5,
-    borderWidth: 1.5,
-    borderColor: 'rgba(148, 163, 184, 0.4)',
-    backgroundColor: 'transparent',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 1,
-    flexShrink: 0,
-  },
-  checkboxChecked: {
-    backgroundColor: '#38BDF8',
-    borderColor: '#38BDF8',
-  },
-  textContainer: {
-    flex: 1,
-  },
-  text: {
-    fontSize: 13.5,
-    color: '#94A3B8',
-    lineHeight: 19,
-  },
-  partnerBank: {
-    color: '#FFFFFF',
-    fontWeight: '700',
-  },
-  link: {
-    color: '#38BDF8',
-    fontWeight: '700',
-    textDecorationLine: 'underline',
-  },
-});

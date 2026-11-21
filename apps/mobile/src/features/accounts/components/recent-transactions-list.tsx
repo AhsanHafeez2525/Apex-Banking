@@ -1,7 +1,6 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { View, Text, Pressable } from '@/tw';
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react-native';
-import { colors, radius, spacing } from '@/theme';
 import { Transaction } from '../types';
 
 interface RecentTransactionsListProps {
@@ -13,7 +12,6 @@ interface RecentTransactionsListProps {
 export function RecentTransactionsList({
   transactions,
   onSelectTransaction,
-  onSeeAll,
 }: RecentTransactionsListProps) {
   const formatAmount = (val: string) => {
     const num = parseFloat(val);
@@ -25,7 +23,7 @@ export function RecentTransactionsList({
   };
 
   return (
-    <View style={styles.container}>
+    <View className="my-1">
       {transactions.map((txn, index) => {
         const isCredit = txn.direction === 'credit';
         const formattedAmount = formatAmount(txn.amount.amount);
@@ -34,20 +32,17 @@ export function RecentTransactionsList({
           <Pressable
             key={txn.id || index}
             onPress={() => onSelectTransaction(txn)}
-            style={({ pressed }) => [
-              styles.txnRow,
-              pressed && styles.txnRowPressed,
-              index < transactions.length - 1 && styles.borderBottom,
-            ]}
+            className={`flex-row items-center py-3.5 px-1 active:opacity-75 ${
+              index < transactions.length - 1 ? 'border-b border-white/[0.06]' : ''
+            }`}
             accessibilityRole="button"
             accessibilityLabel={`${txn.counterparty.name}, ${isCredit ? 'credit' : 'debit'} ${formattedAmount} rupees`}
           >
             {/* Left Square Icon Box */}
             <View
-              style={[
-                styles.iconBox,
-                isCredit ? styles.iconBoxCredit : styles.iconBoxDebit,
-              ]}
+              className={`w-11 h-11 rounded-[14px] items-center justify-center mr-3.5 ${
+                isCredit ? 'bg-[#062E20]' : 'bg-[#361219]'
+              }`}
             >
               {isCredit ? (
                 <ArrowDownLeft size={20} color="#10B981" strokeWidth={2.4} />
@@ -57,21 +52,20 @@ export function RecentTransactionsList({
             </View>
 
             {/* Middle Title & Subtitle */}
-            <View style={styles.infoCol}>
-              <Text style={styles.title} numberOfLines={1}>
+            <View className="flex-1 justify-center">
+              <Text className="text-[15px] font-bold text-white tracking-tight mb-0.5" numberOfLines={1}>
                 {txn.counterparty.name}
               </Text>
-              <Text style={styles.subtitle} numberOfLines={1}>
+              <Text className="text-xs font-medium text-slate-400" numberOfLines={1}>
                 {txn.description}
               </Text>
             </View>
 
             {/* Right Formatted Amount */}
             <Text
-              style={[
-                styles.amount,
-                isCredit ? styles.amountCredit : styles.amountDebit,
-              ]}
+              className={`text-[15px] font-bold tracking-tight ${
+                isCredit ? 'text-[#10B981]' : 'text-[#EF4444]'
+              }`}
             >
               {isCredit ? '+' : '-'} Rs {formattedAmount}
             </Text>
@@ -81,63 +75,3 @@ export function RecentTransactionsList({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    marginVertical: 4,
-  },
-  txnRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 14,
-    paddingHorizontal: 4,
-  },
-  txnRowPressed: {
-    opacity: 0.75,
-  },
-  borderBottom: {
-    borderBottomWidth: 0.5,
-    borderBottomColor: 'rgba(255, 255, 255, 0.06)',
-  },
-  iconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 14,
-  },
-  iconBoxCredit: {
-    backgroundColor: '#062E20',
-  },
-  iconBoxDebit: {
-    backgroundColor: '#361219',
-  },
-  infoCol: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    letterSpacing: -0.2,
-    marginBottom: 3,
-  },
-  subtitle: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#94A3B8',
-  },
-  amount: {
-    fontSize: 15,
-    fontWeight: '700',
-    letterSpacing: -0.2,
-  },
-  amountCredit: {
-    color: '#10B981',
-  },
-  amountDebit: {
-    color: '#EF4444',
-  },
-});

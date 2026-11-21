@@ -1,7 +1,6 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { View, Text, Pressable } from '@/tw';
 import { ArrowUpRight, FileText, Smartphone, Users } from 'lucide-react-native';
-import { colors, radius, spacing } from '@/theme';
 
 interface QuickActionsRowProps {
   onSendMoney?: () => void;
@@ -44,63 +43,23 @@ export function QuickActionsRow({
   ];
 
   return (
-    <View style={styles.container}>
+    <View className="flex-row justify-between items-start my-[18px] px-1">
       {actions.map((act) => (
         <Pressable
           key={act.key}
           onPress={act.onPress}
-          style={({ pressed }) => [
-            styles.actionItem,
-            pressed && styles.actionItemPressed,
-          ]}
+          className="items-center w-[76px] active:opacity-75"
           accessibilityRole="button"
           accessibilityLabel={act.label}
         >
-          <View style={styles.iconCircle}>{act.icon}</View>
-          <Text style={styles.actionLabel}>{act.label}</Text>
+          <View className="w-[58px] h-[58px] rounded-full bg-[#0F1A2E] border border-[#38BDF8]/20 items-center justify-center mb-2 shadow-md shadow-[#0284C7]/15">
+            {act.icon}
+          </View>
+          <Text className="text-xs font-medium text-slate-400 text-center leading-4">
+            {act.label}
+          </Text>
         </Pressable>
       ))}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginVertical: 18,
-    paddingHorizontal: 4,
-  },
-  actionItem: {
-    alignItems: 'center',
-    width: 76,
-  },
-  actionItemPressed: {
-    opacity: 0.75,
-    transform: [{ scale: 0.97 }],
-  },
-  iconCircle: {
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    backgroundColor: '#0F1A2E',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#0284C7',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
-    elevation: 4,
-    marginBottom: 8,
-  },
-  actionLabel: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: '#94A3B8',
-    textAlign: 'center',
-    lineHeight: 16,
-  },
-});
