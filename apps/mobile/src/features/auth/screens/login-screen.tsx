@@ -107,7 +107,7 @@ export function LoginScreen() {
       console.log('🎉 [Login Success] Customer:', res.customer?.fullName, 'IBAN:', res.customer?.iban);
 
       // Navigate to logged in destination
-      router.replace('/(auth)/welcome' as any);
+      router.replace('/(tabs)/home' as any);
     } catch (err: any) {
       setIsSubmitting(false);
       if (err instanceof ApiError) {
@@ -152,7 +152,7 @@ export function LoginScreen() {
 
       setIsSubmitting(false);
       console.log('🎉 [Biometric Login Success] Customer:', res.customer?.fullName);
-      router.replace('/(auth)/welcome' as any);
+      router.replace('/(tabs)/home' as any);
     } catch (err: any) {
       setIsSubmitting(false);
       setErrorMessage(err.message || 'Biometric authentication failed.');

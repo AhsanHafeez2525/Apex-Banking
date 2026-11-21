@@ -7,6 +7,7 @@ import { DevicesModule } from './modules/devices/devices.module.js';
 import { KycModule } from './modules/kyc/kyc.module.js';
 import { MessagingModule } from './modules/messaging/messaging.module.js';
 import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
+import { AccountsModule } from './modules/accounts/accounts.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
     KycModule,
     DevicesModule,
     AuthModule,
+    AccountsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

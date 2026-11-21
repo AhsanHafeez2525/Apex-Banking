@@ -73,6 +73,47 @@ export interface StoredCustomer {
   createdAt: Date;
 }
 
+export interface StoredAccount {
+  id: string;
+  customerId: string;
+  productCode: string;
+  name: string;
+  maskedIban: string;
+  fullIban: string;
+  accountNumber: string;
+  currency: string;
+  status: 'active' | 'blocked' | 'dormant';
+  availableBalance: string;
+  ledgerBalance: string;
+  asOf: string;
+  outgoingBlocked: boolean;
+  coolingOffUntil?: string | null;
+}
+
+export interface StoredTransaction {
+  id: string;
+  accountId: string;
+  customerId: string;
+  direction: 'credit' | 'debit';
+  amount: string;
+  currency: string;
+  counterpartyName: string;
+  counterpartyMasked?: string;
+  consumerNumber?: string;
+  bank?: string;
+  description: string;
+  rail: 'raast' | '1link' | '1bill' | 'internal';
+  type: 'transfer' | 'bill' | 'card' | 'topup';
+  categoryKey: string;
+  categoryLabel: string;
+  status: 'initiated' | 'pending' | 'completed' | 'failed' | 'reversed';
+  occurredAt: string;
+  postedAt: string;
+  rrn?: string;
+  stan?: string;
+  receiptAvailable: boolean;
+}
+
 @Injectable()
 export class InMemoryDbService {
   private otpChallenges = new Map<string, StoredOtpChallenge>();
@@ -83,6 +124,121 @@ export class InMemoryDbService {
   private devices = new Map<string, StoredDevice>();
   private customers = new Map<string, StoredCustomer>();
   private refreshTokens = new Map<string, { customerId: string; deviceId?: string; expiresAt: number }>();
+  private accounts = new Map<string, StoredAccount>();
+  private transactions: StoredTransaction[] = [];
+
+  constructor() {
+    this.seedDefaultAccountsAndTransactions();
+  }
+
+  private seedDefaultAccountsAndTransactions(): void {
+    const defaultAccountId = 'acc-0193f-current';
+    const defaultCustomerId = 'cust-hamza-01';
+
+    const account: StoredAccount = {
+      id: defaultAccountId,
+      customerId: defaultCustomerId,
+      productCode: 'CURRENT_PKR',
+      name: 'Current Account',
+      maskedIban: 'PK36 SCBL •• 6702',
+      fullIban: 'PK36SCBL0000001123456702',
+      accountNumber: '0000001123456702',
+      currency: 'PKR',
+      status: 'active',
+      availableBalance: '1849250.00',
+      ledgerBalance: '1899250.00',
+      asOf: new Date().toISOString(),
+      outgoingBlocked: false,
+      coolingOffUntil: null,
+    };
+    this.accounts.set(defaultAccountId, account);
+
+    this.transactions = [
+      {
+        id: 'txn-0193-lesco',
+        accountId: defaultAccountId,
+        customerId: defaultCustomerId,
+        direction: 'debit',
+        amount: '18450.00',
+        currency: 'PKR',
+        counterpartyName: 'LESCO Electricity Bill',
+        consumerNumber: '0928104819400',
+        description: '12 Nov 2026 · 1Bill Switch',
+        rail: '1bill',
+        type: 'bill',
+        categoryKey: 'utilities',
+        categoryLabel: 'Utilities',
+        status: 'completed',
+        occurredAt: '2026-11-12T11:15:00Z',
+        postedAt: '2026-11-12T11:15:02Z',
+        rrn: '602614857302',
+        stan: '849102',
+        receiptAvailable: true,
+      },
+      {
+        id: 'txn-0193-salary',
+        accountId: defaultAccountId,
+        customerId: defaultCustomerId,
+        direction: 'credit',
+        amount: '350000.00',
+        currency: 'PKR',
+        counterpartyName: 'Salary Credit',
+        counterpartyMasked: '•••• 1182',
+        bank: 'Systems Ltd',
+        description: '01 Nov 2026 · Systems Ltd',
+        rail: 'raast',
+        type: 'transfer',
+        categoryKey: 'income_salary',
+        categoryLabel: 'Salary',
+        status: 'completed',
+        occurredAt: '2026-11-01T09:00:00Z',
+        postedAt: '2026-11-01T09:00:05Z',
+        rrn: '602614857100',
+        stan: '849100',
+        receiptAvailable: true,
+      },
+      {
+        id: 'txn-0193-alfatah',
+        accountId: defaultAccountId,
+        customerId: defaultCustomerId,
+        direction: 'debit',
+        amount: '14280.00',
+        currency: 'PKR',
+        counterpartyName: 'Al-Fatah Supermarket',
+        description: '28 Oct 2026 · Card POS',
+        rail: '1link',
+        type: 'card',
+        categoryKey: 'groceries',
+        categoryLabel: 'Groceries',
+        status: 'completed',
+        occurredAt: '2026-10-28T16:20:00Z',
+        postedAt: '2026-10-28T16:20:01Z',
+        rrn: '602614856999',
+        stan: '849099',
+        receiptAvailable: true,
+      },
+      {
+        id: 'txn-0193-topup',
+        accountId: defaultAccountId,
+        customerId: defaultCustomerId,
+        direction: 'debit',
+        amount: '1000.00',
+        currency: 'PKR',
+        counterpartyName: 'Jazz Prepaid Top-Up',
+        description: '24 Oct 2026 · 1Bill Switch',
+        rail: '1bill',
+        type: 'topup',
+        categoryKey: 'topup',
+        categoryLabel: 'Top-Up',
+        status: 'completed',
+        occurredAt: '2026-10-24T12:00:00Z',
+        postedAt: '2026-10-24T12:00:01Z',
+        rrn: '602614856555',
+        stan: '849055',
+        receiptAvailable: true,
+      },
+    ];
+  }
 
   // --- OTP Methods ---
   saveOtpChallenge(challenge: StoredOtpChallenge): void {
@@ -215,6 +371,44 @@ export class InMemoryDbService {
 
   deleteRefreshToken(token: string): void {
     this.refreshTokens.delete(token);
+  }
+
+  // --- Accounts & Transactions (Module 05) ---
+  getAllAccounts(): StoredAccount[] {
+    return Array.from(this.accounts.values());
+  }
+
+  getAccountById(id: string): StoredAccount | undefined {
+    return this.accounts.get(id);
+  }
+
+  saveAccount(account: StoredAccount): void {
+    this.accounts.set(account.id, account);
+  }
+
+  getTransactions(accountId?: string, filters?: { q?: string; type?: string; limit?: number }): StoredTransaction[] {
+    let result = this.transactions;
+    if (accountId) {
+      result = result.filter((t) => t.accountId === accountId);
+    }
+    if (filters?.type && filters.type !== 'all') {
+      result = result.filter((t) => t.type === filters.type || t.direction === filters.type);
+    }
+    if (filters?.q) {
+      const q = filters.q.toLowerCase();
+      result = result.filter(
+        (t) =>
+          t.counterpartyName.toLowerCase().includes(q) ||
+          t.description.toLowerCase().includes(q) ||
+          t.categoryLabel.toLowerCase().includes(q),
+      );
+    }
+    const limit = filters?.limit || 30;
+    return result.slice(0, limit);
+  }
+
+  getTransactionById(id: string): StoredTransaction | undefined {
+    return this.transactions.find((t) => t.id === id);
   }
 
   // Helpers

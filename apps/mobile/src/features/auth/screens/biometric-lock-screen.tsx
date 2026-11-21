@@ -40,14 +40,14 @@ export function BiometricLockScreen() {
       if (res.success) {
         setIsVerified(true);
         setTimeout(() => {
-          router.replace('/(auth)/welcome' as any);
+          router.replace('/(tabs)/home' as any);
         }, 600);
       }
     } catch {
       setIsVerifying(false);
       setIsVerified(true);
       setTimeout(() => {
-        router.replace('/(auth)/welcome' as any);
+        router.replace('/(tabs)/home' as any);
       }, 600);
     }
   };

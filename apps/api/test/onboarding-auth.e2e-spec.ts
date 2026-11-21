@@ -272,4 +272,41 @@ describe('Onboarding & Auth Flow (e2e)', () => {
       })
       .expect(200);
   });
+
+  it('12. GET /v1/accounts - should return accounts with available & ledger balance (Module 05)', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/v1/accounts')
+      .expect(200);
+
+    expect(res.body.data).toBeDefined();
+    expect(res.body.data.length).toBeGreaterThan(0);
+    const account = res.body.data[0];
+    expect(account.balances.available.amount).toBe('1849250.00');
+    expect(account.balances.ledger.amount).toBe('1899250.00');
+    expect(account.maskedIban).toBe('PK36 SCBL •• 6702');
+  });
+
+  it('13. GET /v1/accounts/:id/transactions - should return history with LESCO & Salary credit', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/v1/accounts/acc-0193f-current/transactions')
+      .expect(200);
+
+    expect(res.body.data).toBeDefined();
+    expect(res.body.data.length).toBeGreaterThanOrEqual(2);
+    expect(res.body.data[0].counterparty.name).toBe('LESCO Electricity Bill');
+    expect(res.body.data[0].amount.amount).toBe('18450.00');
+    expect(res.body.data[1].counterparty.name).toBe('Salary Credit');
+    expect(res.body.data[1].amount.amount).toBe('350000.00');
+  });
+
+  it('14. GET /v1/transactions/:id - should return transaction details & timeline', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/v1/transactions/txn-0193-lesco')
+      .expect(200);
+
+    expect(res.body.id).toBe('txn-0193-lesco');
+    expect(res.body.references.rrn).toBe('602614857302');
+    expect(res.body.timeline).toBeDefined();
+    expect(res.body.timeline.length).toBeGreaterThan(0);
+  });
 });
