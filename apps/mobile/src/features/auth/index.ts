@@ -4,6 +4,7 @@ export * from './components/pin-dots-input';
 export * from './components/password-rules-checklist';
 export * from './components/lockout-timer-banner';
 export * from './components/biometric-button';
+export * from './components/face-id-modal';
 export * from './screens/login-screen';
 export * from './screens/forgot-password-screen';
 export * from './screens/change-password-screen';

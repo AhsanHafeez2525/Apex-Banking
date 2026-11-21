@@ -22,6 +22,7 @@ import { ApiError } from '@/services/api-client';
 import { PinDotsInput } from '../components/pin-dots-input';
 import { LockoutTimerBanner } from '../components/lockout-timer-banner';
 import { BiometricButton } from '../components/biometric-button';
+import { FaceIdModal } from '../components/face-id-modal';
 import { PakistanFlag, formatPakistaniMobile, cleanPhoneInput } from '@/features/onboarding/components/phone-input';
 import { formatCNIC } from '../utils/validation';
 
@@ -39,6 +40,7 @@ export function LoginScreen() {
   const [lockoutSeconds, setLockoutSeconds] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isFaceIdOpen, setIsFaceIdOpen] = useState(false);
 
   const isIdentifierValid =
     authMode === 'phone'
@@ -102,7 +104,12 @@ export function LoginScreen() {
     }
   };
 
-  const handleBiometricAuth = async () => {
+  const handleBiometricAuth = () => {
+    setIsFaceIdOpen(true);
+  };
+
+  const handleBiometricLoginSuccess = async () => {
+    setIsFaceIdOpen(false);
     setIsSubmitting(true);
     setErrorMessage(null);
 
@@ -376,6 +383,16 @@ export function LoginScreen() {
               </Text>
             </View>
           </KeyboardAwareScrollView>
+
+          {/* Authentic Native Face ID Modal */}
+          <FaceIdModal
+            visible={isFaceIdOpen}
+            title="Apex Face ID"
+            subtitle="Sign in with Face ID"
+            onSuccess={handleBiometricLoginSuccess}
+            onCancel={() => setIsFaceIdOpen(false)}
+            onFallbackPin={() => setIsFaceIdOpen(false)}
+          />
         </SafeAreaView>
       </Pressable>
   );

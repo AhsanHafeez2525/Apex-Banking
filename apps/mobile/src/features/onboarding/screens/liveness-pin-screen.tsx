@@ -16,6 +16,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { colors, radius, spacing, typography } from '@/theme';
 import { StepBadge } from '../components/step-badge';
+import { FaceIdModal } from '@/features/auth/components/face-id-modal';
 import { onboardingApi } from '../api/onboarding-api';
 import { useKeyboard } from '@/hooks';
 
@@ -37,6 +38,8 @@ export function LivenessPinScreen() {
   const [pin, setPin] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isFaceIdOpen, setIsFaceIdOpen] = useState(false);
+  const [isLivenessVerified, setIsLivenessVerified] = useState(false);
   const pinInputRef = useRef<any>(null);
 
   const cleanPin = pin.replace(/\D/g, '').slice(0, 6);
@@ -130,18 +133,49 @@ export function LivenessPinScreen() {
           </View>
 
           {/* Selfie Liveness Ring with glowing emerald border */}
-          <View style={styles.livenessSection}>
-            <View style={styles.livenessRing}>
+          <Pressable
+            onPress={() => setIsFaceIdOpen(true)}
+            style={styles.livenessSection}
+            accessibilityRole="button"
+            accessibilityLabel="Scan 3D Face ID Liveness"
+          >
+            <View
+              style={[
+                styles.livenessRing,
+                isLivenessVerified && styles.livenessRingVerified,
+              ]}
+            >
               <View style={styles.livenessInner}>
-                <User size={34} color="#38BDF8" strokeWidth={2} />
+                <User
+                  size={34}
+                  color={isLivenessVerified ? '#10B981' : '#38BDF8'}
+                  strokeWidth={2}
+                />
               </View>
             </View>
 
-            <View style={styles.kycProgressBadge}>
-              <Clock size={11} color="#F59E0B" />
-              <Text style={styles.kycProgressText}>KYC CHECKS IN PROGRESS ◷</Text>
+            <View
+              style={[
+                styles.kycProgressBadge,
+                isLivenessVerified && styles.kycProgressBadgeVerified,
+              ]}
+            >
+              <Clock
+                size={11}
+                color={isLivenessVerified ? '#10B981' : '#F59E0B'}
+              />
+              <Text
+                style={[
+                  styles.kycProgressText,
+                  isLivenessVerified && styles.kycProgressTextVerified,
+                ]}
+              >
+                {isLivenessVerified
+                  ? '3D LIVENESS MATCHED ✓'
+                  : 'KYC CHECKS IN PROGRESS ◷'}
+              </Text>
             </View>
-          </View>
+          </Pressable>
 
           {/* Asynchronous KYC Status Card */}
           <View style={styles.nadraStatusCard}>
@@ -286,6 +320,18 @@ export function LivenessPinScreen() {
             </Pressable>
           </View>
         </KeyboardAwareScrollView>
+
+        {/* 3D Facial Liveness Verification Modal */}
+        <FaceIdModal
+          visible={isFaceIdOpen}
+          title="3D Facial Liveness"
+          subtitle="Scanning 3D facial depth for KYC verification"
+          onSuccess={() => {
+            setIsFaceIdOpen(false);
+            setIsLivenessVerified(true);
+          }}
+          onCancel={() => setIsFaceIdOpen(false)}
+        />
       </SafeAreaView>
     </Pressable>
   );
@@ -383,6 +429,19 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#F59E0B',
     letterSpacing: 0.4,
+  },
+  livenessRingVerified: {
+    borderColor: '#10B981',
+    shadowColor: '#10B981',
+    shadowOpacity: 0.8,
+    shadowRadius: 24,
+  },
+  kycProgressBadgeVerified: {
+    backgroundColor: 'rgba(16, 185, 129, 0.16)',
+    borderColor: 'rgba(16, 185, 129, 0.4)',
+  },
+  kycProgressTextVerified: {
+    color: '#10B981',
   },
   nadraStatusCard: {
     backgroundColor: 'rgba(20, 32, 54, 0.85)',

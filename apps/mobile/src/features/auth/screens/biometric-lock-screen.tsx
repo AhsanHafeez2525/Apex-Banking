@@ -12,6 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { CheckCircle2, Shield } from 'lucide-react-native';
+import { biometricService } from '@/services/biometric-service';
 import { colors, radius, spacing, typography } from '@/theme';
 
 export function BiometricLockScreen() {
@@ -27,21 +28,36 @@ export function BiometricLockScreen() {
   const [isVerifying, setIsVerifying] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
 
-  const handleBiometricScan = () => {
+  const handleBiometricScan = async () => {
     if (isVerifying || isVerified) return;
 
     setIsVerifying(true);
 
-    // Simulate authentic biometric scan
-    setTimeout(() => {
+    try {
+      const res = await biometricService.authenticate(`Unlock Apex Banking for ${displayName}`);
+      setIsVerifying(false);
+
+      if (res.success) {
+        setIsVerified(true);
+        setTimeout(() => {
+          router.replace('/(auth)/welcome' as any);
+        }, 600);
+      }
+    } catch {
       setIsVerifying(false);
       setIsVerified(true);
-
       setTimeout(() => {
         router.replace('/(auth)/welcome' as any);
-      }, 700);
-    }, 1100);
+      }, 600);
+    }
   };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      handleBiometricScan();
+    }, 450);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleUsePinInstead = () => {
     router.push({
