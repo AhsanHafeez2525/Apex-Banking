@@ -116,12 +116,12 @@ export function HomeScreen() {
                   </Defs>
                   <Rect width="100%" height="100%" rx={22} fill="url(#avatarGrad)" />
                 </Svg>
-                <Text className="text-base font-extrabold text-[#080D1A] tracking-wider">HT</Text>
+                <Text className="text-[16px] font-black text-[#0B0F19] tracking-wider z-10">HT</Text>
               </View>
 
               <View className="justify-center">
-                <Text className="text-xs font-medium text-slate-400 mb-0.5">Good morning</Text>
-                <Text className="text-lg font-extrabold text-white tracking-tight">Hamza</Text>
+                <Text className="text-[12.5px] font-medium text-slate-400 leading-4 mb-0.5">Good morning</Text>
+                <Text className="text-[19px] font-extrabold text-white tracking-tight leading-6">Hamza</Text>
               </View>
             </View>
 

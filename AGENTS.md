@@ -41,9 +41,12 @@ Skills provide procedural runbooks, design guidelines, and framework best practi
 Whenever a user request, prompt, or task involves **UI, UX, frontend design, screen layout, mobile components, or styling**:
 
 1. **`ui-ux-pro-max`** (`.agents/skills/ui-ux-pro-max/SKILL.md`) **MUST** be loaded and applied for design intelligence, Fintech color palettes, typography scales, 4-point spacing grids, and pixel-perfect visual fidelity.
-2. **`expo-ui`** (`.agents/skills/expo-ui/SKILL.md`) **MUST** be loaded and applied when building or modifying screens, bottom sheets, native primitives, pickers, toggles, and form controls.
-3. Combine with **`expo-design-system`** for design token contracts and anti-slop guidelines.
-4. Always reference and mirror the visual specifications in `docs/design/` (ambient gradients, glow, corner radii, typography hierarchy, and spacing).
+2. **`frontend-design`** (`.agents/skills/frontend-design/SKILL.md`) **MUST** be loaded and applied for distinctive visual hierarchy, intentional aesthetic direction, and anti-slop typography.
+3. **`expo-tailwind-setup`** (`.agents/skills/expo-tailwind-setup/SKILL.md`) **MUST** be followed for universal Tailwind CSS styling via `@/tw` wrappers (`View`, `Text`, `Pressable`, `ScrollView`, etc.).
+4. **Mandatory Tailwind CSS Usage:** Whenever styling or building screens and components, **ALWAYS use Tailwind CSS** utility classes with theme design tokens instead of raw custom styles.
+5. **`expo-ui`** (`.agents/skills/expo-ui/SKILL.md`) **MUST** be loaded and applied when building or modifying screens, bottom sheets, native primitives, pickers, toggles, and form controls.
+6. Combine with **`expo-design-system`** for design token contracts and anti-slop guidelines.
+7. Always reference and mirror the visual specifications in `docs/design/` (ambient gradients, glow, corner radii, typography hierarchy, and spacing).
 
 ---
 

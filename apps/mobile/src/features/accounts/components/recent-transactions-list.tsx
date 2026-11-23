@@ -56,7 +56,7 @@ export function RecentTransactionsList({
               <Text className="text-[15px] font-bold text-white tracking-tight mb-0.5" numberOfLines={1}>
                 {txn.counterparty.name}
               </Text>
-              <Text className="text-xs font-medium text-slate-400" numberOfLines={1}>
+              <Text className="text-[12px] font-medium text-slate-400 leading-4" numberOfLines={1}>
                 {txn.description}
               </Text>
             </View>
