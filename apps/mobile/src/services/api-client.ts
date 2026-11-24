@@ -249,6 +249,12 @@ export const apiClient = {
     options?: { headers?: Record<string, string>; requiresAuth?: boolean },
   ) => request<T>(endpoint, { method: 'PUT', body, ...options }),
 
+  patch: <T = any>(
+    endpoint: string,
+    body?: any,
+    options?: { headers?: Record<string, string>; requiresAuth?: boolean },
+  ) => request<T>(endpoint, { method: 'PATCH', body, ...options }),
+
   delete: <T = any>(endpoint: string, options?: { headers?: Record<string, string>; requiresAuth?: boolean }) =>
     request<T>(endpoint, { method: 'DELETE', ...options }),
 

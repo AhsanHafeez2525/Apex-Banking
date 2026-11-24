@@ -1,5 +1,7 @@
 import React from 'react';
 import {
+  FlatList as RNFlatList,
+  FlatListProps as RNFlatListProps,
   Image as RNImage,
   Pressable as RNPressable,
   SafeAreaView as RNSafeAreaView,
@@ -112,3 +114,16 @@ export const TouchableOpacity = (props: TouchableOpacityProps) => {
   return useCssElement(RNTouchableOpacity as any, props, { className: 'style' });
 };
 TouchableOpacity.displayName = 'CSS(TouchableOpacity)';
+
+// CSS-enabled FlatList
+export type FlatListProps<T> = RNFlatListProps<T> & {
+  className?: string;
+  contentContainerClassName?: string;
+};
+export function FlatList<T>(props: FlatListProps<T>) {
+  return useCssElement(RNFlatList as any, props, {
+    className: 'style',
+    contentContainerClassName: 'contentContainerStyle',
+  });
+}
+FlatList.displayName = 'CSS(FlatList)';

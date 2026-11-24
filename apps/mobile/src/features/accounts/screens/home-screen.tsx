@@ -159,10 +159,10 @@ export function HomeScreen() {
 
           {/* 4 Quick Actions Row */}
           <QuickActionsRow
-            onSendMoney={() => handleQuickAction('Send Money')}
-            onPayBills={() => handleQuickAction('Pay Bills')}
-            onTopUp={() => handleQuickAction('Top-Up')}
-            onBeneficiaries={() => handleQuickAction('Beneficiaries')}
+            onSendMoney={() => router.push('/(tabs)/transfer')}
+            onPayBills={() => router.push('/bills')}
+            onTopUp={() => router.push('/topup')}
+            onBeneficiaries={() => router.push('/(tabs)/transfer')}
           />
 
           {/* Apex Titanium Debit Card Preview */}

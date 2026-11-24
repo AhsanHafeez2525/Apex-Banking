@@ -9,6 +9,9 @@ import { MessagingModule } from './modules/messaging/messaging.module.js';
 import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
 import { AccountsModule } from './modules/accounts/accounts.module.js';
 import { StatementsModule } from './modules/statements/statements.module.js';
+import { BeneficiariesModule } from './modules/beneficiaries/beneficiaries.module.js';
+import { TransfersModule } from './modules/transfers/transfers.module.js';
+import { BillsModule } from './modules/bills/bills.module.js';
 
 @Module({
   imports: [
@@ -20,6 +23,9 @@ import { StatementsModule } from './modules/statements/statements.module.js';
     AuthModule,
     AccountsModule,
     StatementsModule,
+    BeneficiariesModule,
+    TransfersModule,
+    BillsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
