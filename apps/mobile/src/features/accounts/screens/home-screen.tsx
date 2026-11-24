@@ -9,7 +9,7 @@ import {
 import { View, Text, Pressable, ScrollView, SafeAreaView } from '@/tw';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
-import { Bell, Settings } from 'lucide-react-native';
+import { Bell, FileText, Settings } from 'lucide-react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { accountsApi } from '../api/accounts-api';
 import { Account, Transaction } from '../types';
@@ -179,6 +179,19 @@ export function HomeScreen() {
               transactions={transactions}
               onSelectTransaction={(txn) => setSelectedTxn(txn)}
             />
+
+            {/* Design Spec Button: Download e-statement (PDF) */}
+            <Pressable
+              onPress={() => router.push('/statements')}
+              className="mt-3 py-3.5 px-4 rounded-2xl bg-slate-900/60 border border-white/[0.08] flex-row items-center justify-center active:opacity-75"
+              accessibilityRole="button"
+              accessibilityLabel="Download e-statement PDF"
+            >
+              <FileText size={17} color="#38BDF8" strokeWidth={2.2} />
+              <Text className="text-[14px] font-bold text-[#38BDF8] ml-2">
+                Download e-statement (PDF)
+              </Text>
+            </Pressable>
           </View>
         </ScrollView>
       </SafeAreaView>

@@ -8,6 +8,7 @@ import { KycModule } from './modules/kyc/kyc.module.js';
 import { MessagingModule } from './modules/messaging/messaging.module.js';
 import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
 import { AccountsModule } from './modules/accounts/accounts.module.js';
+import { StatementsModule } from './modules/statements/statements.module.js';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { AccountsModule } from './modules/accounts/accounts.module.js';
     DevicesModule,
     AuthModule,
     AccountsModule,
+    StatementsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
