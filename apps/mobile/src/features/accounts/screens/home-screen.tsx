@@ -18,21 +18,24 @@ import { QuickActionsRow } from '../components/quick-actions-row';
 import { CardPreviewBanner } from '../components/card-preview-banner';
 import { RecentTransactionsList } from '../components/recent-transactions-list';
 import { TransactionDetailModal } from '../components/transaction-detail-modal';
+import { notificationsApi } from '@/features/notifications';
 
 export function HomeScreen() {
   const router = useRouter();
 
   const [account, setAccount] = useState<Account | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [unreadNotifs, setUnreadNotifs] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [selectedTxn, setSelectedTxn] = useState<Transaction | null>(null);
 
   const loadData = async () => {
     try {
-      const [accRes, txnRes] = await Promise.all([
+      const [accRes, txnRes, unreadCount] = await Promise.all([
         accountsApi.getAccounts(),
         accountsApi.getTransactions('acc-0193f-current', { limit: 5 }),
+        notificationsApi.getUnreadCount(),
       ]);
 
       if (accRes?.data && accRes.data.length > 0) {
@@ -41,6 +44,7 @@ export function HomeScreen() {
       if (txnRes?.data) {
         setTransactions(txnRes.data);
       }
+      setUnreadNotifs(unreadCount);
     } catch (err: any) {
       console.warn('⚠️ [Home Load Error]:', err?.message);
     } finally {
@@ -128,14 +132,20 @@ export function HomeScreen() {
             {/* Right: Bell & Settings */}
             <View className="flex-row items-center gap-2.5">
               <Pressable
-                onPress={() => Alert.alert('Notifications', 'No unread notifications.')}
+                onPress={() => router.push('/notifications')}
                 className="w-10 h-10 rounded-full bg-[#0F1A2E] border border-white/[0.08] items-center justify-center relative active:opacity-75"
                 accessibilityRole="button"
                 accessibilityLabel="Notifications"
                 hitSlop={8}
               >
                 <Bell size={19} color="#FFFFFF" strokeWidth={2} />
-                <View className="absolute top-[9px] right-[10px] w-[7px] h-[7px] rounded-full bg-[#EF4444]" />
+                {unreadNotifs > 0 && (
+                  <View className="absolute top-[8px] right-[7px] min-w-[15px] h-[15px] px-1 rounded-full bg-[#EF4444] items-center justify-center border border-[#080D1A]">
+                    <Text className="text-[9px] font-black text-white">
+                      {unreadNotifs > 9 ? '9+' : unreadNotifs}
+                    </Text>
+                  </View>
+                )}
               </Pressable>
 
               <Pressable

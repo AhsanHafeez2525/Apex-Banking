@@ -13,6 +13,10 @@ import { BeneficiariesModule } from './modules/beneficiaries/beneficiaries.modul
 import { TransfersModule } from './modules/transfers/transfers.module.js';
 import { BillsModule } from './modules/bills/bills.module.js';
 import { CardsModule } from './modules/cards/cards.module.js';
+import { InsightsModule } from './modules/insights/insights.module.js';
+import { NotificationsModule } from './modules/notifications/notifications.module.js';
+import { SupportModule } from './modules/support/support.module.js';
+import { AdminModule } from './modules/admin/admin.module.js';
 
 @Module({
   imports: [
@@ -28,6 +32,10 @@ import { CardsModule } from './modules/cards/cards.module.js';
     TransfersModule,
     BillsModule,
     CardsModule,
+    InsightsModule,
+    NotificationsModule,
+    SupportModule,
+    AdminModule,
   ],
   controllers: [AppController],
   providers: [AppService],
