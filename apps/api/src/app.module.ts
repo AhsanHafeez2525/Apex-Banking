@@ -12,6 +12,7 @@ import { StatementsModule } from './modules/statements/statements.module.js';
 import { BeneficiariesModule } from './modules/beneficiaries/beneficiaries.module.js';
 import { TransfersModule } from './modules/transfers/transfers.module.js';
 import { BillsModule } from './modules/bills/bills.module.js';
+import { CardsModule } from './modules/cards/cards.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { BillsModule } from './modules/bills/bills.module.js';
     BeneficiariesModule,
     TransfersModule,
     BillsModule,
+    CardsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

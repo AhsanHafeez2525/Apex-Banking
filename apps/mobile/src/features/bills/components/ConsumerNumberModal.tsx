@@ -135,7 +135,7 @@ export const ConsumerNumberModal: React.FC<ConsumerNumberModalProps> = ({
                   <Text className="text-xs font-bold text-white mb-0.5">
                     {biller.consumerNoLabel}
                   </Text>
-                  <Text className="text-xs text-[#94A3B8] leading-relaxed">
+                  <Text className="text-xs text-[#94A3B8]" style={{ lineHeight: 18 }}>
                     {biller.consumerNoHint}
                   </Text>
                 </View>
