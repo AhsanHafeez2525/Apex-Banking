@@ -1,10 +1,30 @@
 import React from 'react';
 import { View, Text, Pressable, SafeAreaView } from '@/tw';
 import { useRouter } from 'expo-router';
-import { User, FileText, ChevronRight, Shield, Bell, HelpCircle } from 'lucide-react-native';
+import { User, FileText, ChevronRight, Shield, LogOut } from 'lucide-react-native';
+import { secureStorage } from '@/services/secure-storage';
+import { Alert } from 'react-native';
 
 export default function ProfileTab() {
   const router = useRouter();
+
+  const handleLogout = () => {
+    Alert.alert(
+      'Sign Out',
+      'Are you sure you want to sign out of your account?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Sign Out',
+          style: 'destructive',
+          onPress: async () => {
+            await secureStorage.clearTokens();
+            router.replace('/(auth)/welcome' as any);
+          },
+        },
+      ],
+    );
+  };
 
   return (
     <View className="flex-1 bg-[#080D1A]">
@@ -56,6 +76,18 @@ export default function ProfileTab() {
             </View>
             <Text className="text-[12px] font-bold text-[#10B981]">Active</Text>
           </View>
+          {/* Sign Out Button */}
+          <Pressable
+            onPress={handleLogout}
+            className="flex-row items-center justify-center p-4 bg-[#361219]/70 border border-[#EF4444]/30 rounded-2xl active:opacity-75 mt-6"
+            accessibilityRole="button"
+            accessibilityLabel="Sign Out"
+          >
+            <LogOut size={18} color="#EF4444" strokeWidth={2.2} />
+            <Text className="text-[15px] font-bold text-[#EF4444] ml-2">
+              Sign Out
+            </Text>
+          </Pressable>
         </View>
       </SafeAreaView>
     </View>
