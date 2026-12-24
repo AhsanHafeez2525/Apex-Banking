@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  ScrollView,
   RefreshControl,
   ActivityIndicator,
   Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { View, Text, Pressable } from '@/tw';
+import { View, Text, Pressable, ScrollView } from '@/tw';
 import {
   ArrowLeft,
   Search,

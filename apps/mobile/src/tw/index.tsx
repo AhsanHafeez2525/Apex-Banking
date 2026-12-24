@@ -3,6 +3,7 @@ import {
   FlatList as RNFlatList,
   FlatListProps as RNFlatListProps,
   Image as RNImage,
+  KeyboardAvoidingView as RNKeyboardAvoidingView,
   Pressable as RNPressable,
   SafeAreaView as RNSafeAreaView,
   ScrollView as RNScrollView,
@@ -114,6 +115,15 @@ export const TouchableOpacity = (props: TouchableOpacityProps) => {
   return useCssElement(RNTouchableOpacity as any, props, { className: 'style' });
 };
 TouchableOpacity.displayName = 'CSS(TouchableOpacity)';
+
+// CSS-enabled KeyboardAvoidingView
+export type KeyboardAvoidingViewProps = React.ComponentProps<typeof RNKeyboardAvoidingView> & {
+  className?: string;
+};
+export const KeyboardAvoidingView = (props: KeyboardAvoidingViewProps) => {
+  return useCssElement(RNKeyboardAvoidingView as any, props, { className: 'style' });
+};
+KeyboardAvoidingView.displayName = 'CSS(KeyboardAvoidingView)';
 
 // CSS-enabled FlatList
 export type FlatListProps<T> = RNFlatListProps<T> & {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Modal, ScrollView } from 'react-native';
-import { View, Text, Pressable } from '@/tw';
+import { Modal } from 'react-native';
+import { View, Text, Pressable, ScrollView } from '@/tw';
 import { X, Check, Tag } from 'lucide-react-native';
 import { GradientButton } from '@/components/ui/gradient-button';
 import { InsightCategoryMeta } from '../types';

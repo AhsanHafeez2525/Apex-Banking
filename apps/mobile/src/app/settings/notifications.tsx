@@ -1,8 +1,7 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { View, Text, Pressable } from '@/tw';
+import { View, Text, Pressable, ScrollView } from '@/tw';
 import {
   ArrowLeft,
   ShieldCheck,

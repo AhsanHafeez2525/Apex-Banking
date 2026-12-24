@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   ActivityIndicator,
   RefreshControl,
-  KeyboardAvoidingView,
   Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -13,6 +12,7 @@ import {
   Pressable,
   FlatList,
   SafeAreaView,
+  KeyboardAvoidingView,
 } from '@/tw';
 import {
   Send,

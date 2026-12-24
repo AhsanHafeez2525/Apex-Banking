@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { FlatList, RefreshControl, ScrollView } from 'react-native';
+import { RefreshControl } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { View, Text, Pressable } from '@/tw';
+import { View, Text, Pressable, ScrollView, FlatList } from '@/tw';
 import {
   ArrowLeft,
   MapPin,

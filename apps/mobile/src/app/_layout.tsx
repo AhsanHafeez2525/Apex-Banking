@@ -1,7 +1,8 @@
 import '../global.css';
 import React, { useEffect } from 'react';
 import { LogBox } from 'react-native';
-import { Stack, DarkTheme, ThemeProvider } from 'expo-router';
+import { Stack } from 'expo-router';
+import { DarkTheme, ThemeProvider } from '@react-navigation/native';
 import * as SplashScreen from 'expo-splash-screen';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { colors } from '@/theme';

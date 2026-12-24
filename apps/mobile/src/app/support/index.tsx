@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { ScrollView, TextInput, Linking } from 'react-native';
+import { Linking } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { View, Text, Pressable } from '@/tw';
+import { View, Text, Pressable, ScrollView, TextInput } from '@/tw';
 import {
   ArrowLeft,
   Search,
