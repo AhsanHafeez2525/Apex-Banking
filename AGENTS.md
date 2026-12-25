@@ -33,6 +33,7 @@ Skills provide procedural runbooks, design guidelines, and framework best practi
 | **nestjs-best-practices** | NestJS best practices, DI, security, performance & architecture patterns | `.agents/skills/nestjs-best-practices/SKILL.md` | [skills.sh/Kadajett/agent-nestjs-skills](https://skills.sh/Kadajett/agent-nestjs-skills)<br>([GitHub](https://github.com/kadajett/agent-nestjs-skills)) |
 | **postgresql-best-practices** | PostgreSQL development best practices for schema design, query optimization & DBA | `.agents/skills/postgresql-best-practices/SKILL.md` | [skills.sh/Mindrally/skills](https://skills.sh/Mindrally/skills)<br>([GitHub](https://github.com/mindrally/skills)) |
 | **expo-tailwind-setup** | Tailwind CSS v4 in Expo with react-native-css and NativeWind for universal styling | `.agents/skills/expo-tailwind-setup/SKILL.md` | [skills.sh/expo/skills/expo-tailwind-setup](https://skills.sh/expo/skills/expo-tailwind-setup)<br>([GitHub](https://github.com/expo/skills/tree/main/plugins/expo/skills)) |
+| **supabase-postgres-best-practices** | Postgres performance rules, schema design, indexes, and connection optimization | `.agents/skills/supabase-postgres-best-practices/SKILL.md` | [skills.sh/supabase/agent-skills](https://skills.sh/supabase/agent-skills)<br>([GitHub](https://github.com/supabase/agent-skills)) |
 
 ---
 
@@ -46,7 +47,9 @@ Whenever a user request, prompt, or task involves **UI, UX, frontend design, scr
 4. **Mandatory Tailwind CSS Usage:** Whenever styling or building screens and components, **ALWAYS use Tailwind CSS** utility classes with theme design tokens instead of raw custom styles.
 5. **`expo-ui`** (`.agents/skills/expo-ui/SKILL.md`) **MUST** be loaded and applied when building or modifying screens, bottom sheets, native primitives, pickers, toggles, and form controls.
 6. Combine with **`expo-design-system`** for design token contracts and anti-slop guidelines.
-7. Always reference and mirror the visual specifications in `docs/design/` (ambient gradients, glow, corner radii, typography hierarchy, and spacing).
+7. **Mandatory Virtualized List (FlatList & Pagination):** For all long, repetitive, or dynamic lists (transactions, e-statements, beneficiaries, logs), **ALWAYS implement `FlatList` with pagination** (loading 10 by 10 items on scroll to bottom via `onEndReached` with a bottom activity indicator), avoiding raw `ScrollView + map()`.
+8. Always reference and mirror the visual specifications in `docs/design/` (ambient gradients, glow, corner radii, typography hierarchy, and spacing).
+9. **No Arrow Icons on Buttons:** **NEVER** add arrow icons (`ArrowRight`, `ChevronRight`, `->`, `→`) inside buttons or action CTAs. Keep button text clean, centered, and self-contained.
 
 ---
 

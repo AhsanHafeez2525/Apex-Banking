@@ -41,13 +41,13 @@
     "typescript": "~5.9.3"
   },
   "scripts": {
-    "dev": "expo start",
-    "start": "expo start",
+    "dev": "node init && expo start",
+    "start": "node init && expo start",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "run:android": "expo run:android",
-    "run:ios": "expo run:ios",
+    "run:android": "node init && expo run:android",
+    "run:ios": "node init && expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint"
   },

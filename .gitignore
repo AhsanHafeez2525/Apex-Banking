@@ -25,7 +25,6 @@ build/
 *.orig.*
 
 # Environment variables
-.env
 .env*.local
 
 # Logs
@@ -37,3 +36,6 @@ pnpm-debug.log*
 # OS
 .DS_Store
 *.pem
+__pycache__/
+*.pyc
+config.bat
